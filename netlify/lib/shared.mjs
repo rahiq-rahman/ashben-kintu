@@ -487,7 +487,11 @@ export function cleanPrice(v) {
 }
 
 /** Fields that belong to the business, never to the guest page. */
-export const PRIVATE_FIELDS = ["notes", "price", "listPrice", "discount", "paid", "createdBy", "createdByName", "publishedAt", "expiresAt"];
+export const PRIVATE_FIELDS = ["notes", "price", "listPrice", "discount", "paid", "createdBy", "createdByName", "publishedAt", "expiresAt", "repliesKey"];
+
+// Replies link: /replies/#<slug>.<repliesKey> lets the customer read (never change) their guest replies.
+// The key is long and random, lives only on the invitation, and is never shown on the invitation page.
+export const REPLIES_KEY_RE = /^[a-f0-9]{32}$/;
 
 // ---------- Link lifetime ----------
 // A guest link stays open for LINK_MONTHS from the first time it is published

@@ -73,6 +73,7 @@ RSVP is off by default. To use it, open the invitation's **RSVP** section and ti
 - **Reply by** closes the form after that day. **Most people per reply** caps the head count of one reply.
 - A guest can change their reply later from the same phone.
 - Replies appear in the same section of the builder: people coming, replies that can't come, a head count per event, and each reply with its message. **Download CSV** gives you a spreadsheet for the venue or caterer. **Remove** deletes a spam or duplicate reply.
+- **Replies link for the customer:** after you save with RSVP on, the RSVP section shows a private link (`/replies/#…`) with **Copy link** and **Send on WhatsApp**. Send it to the family, not to guests. It shows the same totals and replies, with search, a Coming / Can't come filter and a download for Excel, and refreshes itself every minute. It is read-only: the family can't remove or change replies. If the link reaches the wrong people, **Make a new link** and save; the old one stops working at once.
 - Replies are kept separately from the invitation, so editing and saving the invitation never touches them. Deleting the invitation deletes its replies.
 - Spam protection: only published, unexpired invitations with RSVP on take replies. A hidden trap field catches bots, and one connection can send at most 20 replies an hour to an invitation.
 - The builder's preview shows the form, but replies sent there aren't saved.

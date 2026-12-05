@@ -201,6 +201,8 @@
     return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.UTC(y, m - 1, d));
   };
   const linkFor = (slug) => `${location.origin}/i/${slug}`;
+  // The customer's read-only replies page. The key sits after "#", so it never reaches a server log.
+  const repliesLinkFor = (slug, key) => `${location.origin}/replies/#${slug}.${key}`;
 
   let INVITES = [];
   async function fetchInvites() { INVITES = (await api("/api/invites")).invites; return INVITES; }
@@ -393,7 +395,39 @@
 
   // ---------------------------------------------------------------- RSVP replies
   let REPLIES = [];
+  // The link the customer keeps to see their replies. The server makes the key on the first save with RSVP on.
+  function renderRepliesLink() {
+    const box = $("#replies-link");
+    const on = !isNew && state.rsvp.enabled;
+    box.hidden = !on && !(state.repliesKey && !isNew);
+    if (box.hidden) return;
+    if (state.resetRepliesKey) {
+      box.replaceChildren(h("p", { class: "hint" }, "A new replies link will be made when you save. The old one stops working then."),
+        h("button", { type: "button", class: "btn-text small", onclick: () => { delete state.resetRepliesKey; renderRepliesLink(); } }, "Keep the current link"));
+      return;
+    }
+    if (!state.repliesKey) {
+      box.replaceChildren(h("p", { class: "hint" }, "Save to make a private link where the customer can see their guests' replies."));
+      return;
+    }
+    const url = repliesLinkFor(state.slug, state.repliesKey);
+    box.replaceChildren(
+      h("h3", null, "Replies link for the customer"),
+      h("p", { class: "hint" }, "Send this to the family, not to guests. Anyone with it can read the replies, but nobody can change them."),
+      h("p", { class: "share-link" }, h("a", { href: url, target: "_blank", rel: "noopener" }, url.replace(/^https?:\/\//, ""))),
+      h("div", { class: "rl-tools" },
+        h("button", { type: "button", class: "btn btn-small", onclick: () => copyText(url, "Replies link copied") }, "Copy link"),
+        h("a", { class: "btn btn-small btn-line", target: "_blank", rel: "noopener",
+          href: `https://wa.me/?text=${encodeURIComponent(`See who's coming to ${titleOf()}. Replies update as guests answer:
+${url}`)}` }, "Send on WhatsApp"),
+        h("button", { type: "button", class: "btn-text small", onclick: () => {
+          if (!confirm("Make a new replies link? The old link stops working once you save.")) return;
+          state.resetRepliesKey = true; markDirty(); renderRepliesLink();
+        } }, "Make a new link")));
+  }
+
   async function loadReplies() {
+    renderRepliesLink();
     const box = $("#rsvp-replies");
     box.hidden = isNew;
     if (isNew) return;
@@ -590,6 +624,7 @@
     $("#music-yt").hidden = state.music.type !== "youtube";
     $("#reception-fields").classList.toggle("off", !state.reception.enabled);
     $("#rsvp-fields").classList.toggle("off", !state.rsvp.enabled);
+    renderRepliesLink();
   }
 
   // generic inputs
@@ -997,6 +1032,7 @@
       state = Object.assign(blank(), saved);
       state.wishes = wishesToText(saved.wishes);
       renderDiscount();
+      renderRepliesLink();
       loadedCover = coverSrc();
       dirty = false;
       status.textContent = saved.published ? "Saved. The invitation is live." : "Saved as a draft. Only you can open it.";

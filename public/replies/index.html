@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Guest replies</title>
+  <meta name="theme-color" content="#5c1a22">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baumans&family=Cantarell:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/replies/replies.css">
+  <script src="/site.config.js"></script>
+  <script src="/replies/replies.js" defer></script>
+</head>
+<body class="rp">
+  <!-- The customer's private, read-only list of guest replies. Opened from /replies/#<slug>.<key>. -->
+  <header class="rp-top">
+    <span class="rp-brand" data-site="brand">Ashben Kintu</span>
+    <span class="rp-private">Private: only people with this link can see it</span>
+  </header>
+
+  <main class="rp-main">
+    <p class="eyebrow">Guest replies</p>
+    <h1 id="rp-title">Loading…</h1>
+    <p class="rp-status" id="rp-status"></p>
+
+    <div id="rp-body" hidden>
+      <div class="rp-tiles" id="rp-tiles"></div>
+
+      <div class="rp-tools">
+        <div class="rp-filter" role="group" aria-label="Show">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="yes" aria-pressed="false">Coming</button>
+          <button type="button" data-f="no" aria-pressed="false">Can't come</button>
+        </div>
+        <label class="rp-search"><span class="sr-only">Search by name</span><input id="rp-q" type="search" placeholder="Search by name" autocomplete="off"></label>
+        <button type="button" class="btn btn-small btn-line" id="rp-csv">Download for Excel</button>
+      </div>
+
+      <div class="rp-list" id="rp-list" aria-live="polite"></div>
+      <p class="rp-updated muted" id="rp-updated"></p>
+    </div>
+  </main>
+</body>
+</html>

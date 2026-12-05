@@ -401,3 +401,10 @@ table.site-stats input.start-in:focus { outline: 2px solid var(--accent); outlin
 
 /* Song library: listen before choosing */
 #lib-listen { display: block; width: 100%; height: 36px; margin-top: 8px; }
+
+/* replies link for the customer (RSVP section) */
+.replies-link { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+.replies-link h3 { margin: 0 0 4px; font-size: 18px; }
+.replies-link .share-link { margin: 8px 0; word-break: break-all; font-size: 14px; }
+.replies-link .hint { margin: 0; }
+.rl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

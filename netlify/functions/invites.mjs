@@ -10,7 +10,7 @@
 import { purgeCache } from "@netlify/cache";
 import {
   json, error, requireUser, isAdminUser, canAccess, invitesStore, mediaStore, sanitizeInvite, referencedMedia,
-  updateIndex, loadIndex, loadPrices, cleanPrice, summary, SLUG_RE,
+  updateIndex, loadIndex, loadPrices, cleanPrice, summary, SLUG_RE, randomId,
   loadOffers, autoDiscount, discountAmount, cleanInviteDiscount,
   publishedAtOf, expiresAtOf, cleanExpiry, addMonths, LINK_MONTHS, occasionOf, deleteReplies,
 } from "../lib/shared.mjs";
@@ -106,8 +106,14 @@ export default async (req) => {
     if (!expiresAt && publishedAt) expiresAt = addMonths(publishedAt, LINK_MONTHS);
     if (admin && body.expiresAt !== undefined && cleanExpiry(body.expiresAt)) expiresAt = cleanExpiry(body.expiresAt);
 
+    // ----- replies link key: made once RSVP is on; "resetRepliesKey" makes a new one (the old link stops working) -----
+    let repliesKey = existing?.repliesKey || null;
+    if (body.resetRepliesKey === true && existing?.repliesKey) repliesKey = null;
+    if (!repliesKey && sanitized.rsvp?.enabled) repliesKey = randomId(16);
+
     const invite = {
       ...sanitized,
+      repliesKey,
       price,
       listPrice,
       discount,

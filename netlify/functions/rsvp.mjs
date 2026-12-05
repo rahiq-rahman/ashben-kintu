@@ -2,13 +2,17 @@
 // POST   /api/rsvp/:slug       -> a guest sends or changes their reply (public)
 // GET    /api/rsvp/:slug       -> all replies for an invitation (signed in; staff: only their own invitations)
 // DELETE /api/rsvp/:slug/:id   -> remove one reply, e.g. spam or a duplicate (signed in)
+// GET    /api/rsvp/:slug  + header "x-replies-key"
+//                              -> the customer's read-only view (the /replies page): the invitation's
+//                                 title and the replies, without the ids guests use to edit their own reply
 //
 // Each reply is its own blob (rsvps/<slug>/<id>), so many guests answering at the
 // same moment never overwrite each other. The reply id is random and long; the
 // guest's browser keeps it, which lets that guest change their own reply later.
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import {
   json, error, requireUser, canAccess, invitesStore, metaStore, rsvpStore, clientIp, randomId, isExpired, SLUG_RE, rsvpClosed,
+  REPLIES_KEY_RE, displayTitle,
 } from "../lib/shared.mjs";
 
 const ID_RE = /^[a-f0-9]{20}$/;
@@ -29,6 +33,24 @@ async function loadReplies(slug) {
 
 /** Names guests can tick: the invitation's events plus the reception. */
 const eventNames = (inv) => [...inv.events.map((e) => e.name), inv.reception?.enabled ? inv.reception.note || "Reception" : null].filter(Boolean);
+
+/** The customer's replies page. Wrong key, unknown invitation or RSVP never set up: the same "not found". */
+async function customerView(req, slug) {
+  const key = req.headers.get("x-replies-key") || "";
+  const inv = REPLIES_KEY_RE.test(key) ? await invitesStore().get(`${slug}.json`, { type: "json" }) : null;
+  const a = Buffer.from(key), b = Buffer.from(inv?.repliesKey || "");
+  if (!inv || a.length !== b.length || !timingSafeEqual(a, b)) return error("This replies link isn't valid. Ask us for a new one.", 404);
+  const replies = (await loadReplies(slug)).map(({ id, ...r }) => r);
+  return json({
+    title: displayTitle(inv),
+    rsvpOn: inv.rsvp?.enabled === true,
+    deadline: inv.rsvp?.deadline || "",
+    closed: rsvpClosed(inv),
+    askEvents: inv.rsvp?.askEvents === true,
+    events: eventNames(inv),
+    replies,
+  }, 200, { "cache-control": "no-store" });
+}
 
 async function rateLimited(slug, req, context) {
   const ip = createHash("sha256").update(String(clientIp(req, context))).digest("hex").slice(0, 24);
@@ -99,6 +121,7 @@ export default async (req, context) => {
   if (!SLUG_RE.test(slug)) return error("Not found", 404);
 
   if (req.method === "POST" && !id) return guestReply(req, context, slug);
+  if (req.method === "GET" && !id && req.headers.has("x-replies-key")) return customerView(req, slug);
 
   const { user, denied } = await requireUser(req);
   if (denied) return denied;

@@ -47,3 +47,12 @@
   for = "/music/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# The customer's replies page: private, never indexed, never framed, never cached.
+[[headers]]
+  for = "/replies/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
