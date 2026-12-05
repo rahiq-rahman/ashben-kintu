@@ -17,7 +17,7 @@ Please copy this message, fill in your details after each line and send it back.
 ━━━━━━━━━━━━━━━━
 Design code (e.g. GB-19):
 Colour option (if any):
-Language (English / Bangla / Hindi):
+Language (English / Bangla):
 Top of the card (Bismillah / your initials / nothing):
 
 ━━━━━━━━━━━━━━━━

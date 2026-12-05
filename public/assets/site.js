@@ -261,7 +261,7 @@
   }
 
   // ---------------------------------------------------------------- preview dialog
-  const dlg = $("#design-dialog");
+  const dlg = $("#design-dialog"), info = $("#dlg-info");
   let current = -1;
   function openDesign(id, palette) {
     let i = VIEW.findIndex((t) => t.id === id);
@@ -283,6 +283,9 @@
     $("#dlg-content").replaceChildren(
       h("div", { class: "dhead" }, h("h2", { id: "dlg-title" }, t.name),
         h("button", { class: "code", type: "button", "aria-label": `Copy design code ${t.code}`, onclick: async () => { await copy(t.code); toast(`Copied ${t.code}`); } }, t.code)),
+      h("button", { type: "button", class: "dlg-more", "aria-expanded": String(info.classList.contains("more")), "aria-controls": "dlg-content",
+        onclick: (e) => { const on = info.classList.toggle("more"); e.currentTarget.setAttribute("aria-expanded", String(on)); e.currentTarget.textContent = on ? "Fewer details" : "More about this design"; } },
+        info.classList.contains("more") ? "Fewer details" : "More about this design"),
       h("p", { class: "dlg-style" }, `${t.style}. The demo is in ${t.demoLang}.`),
       h("p", null, t.description),
       pals.length > 1 ? h("div", { class: "dlg-colours" },
@@ -309,8 +312,10 @@
   // Size the preview phone to the room the dialog has, so the dialog itself never scrolls.
   // The demo is 390×844; .phone adds a 10px frame on each side.
   const stage = $(".dlg-stage"), dlgPhone = $(".dlg-phone"), replay = $("#dlg-replay");
+  // On phones (CSS: max-width 600px) the demo fills the screen at its real size, so there is nothing to fit.
+  const fullBleed = matchMedia("(max-width: 600px)");
   function fitPhone() {
-    if (!dlg.open) return;
+    if (!dlg.open || fullBleed.matches) return;
     const cs = getComputedStyle(stage);
     const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
@@ -327,7 +332,9 @@
   $("#dlg-prev").addEventListener("click", () => showAt(current - 1));
   $("#dlg-next").addEventListener("click", () => showAt(current + 1));
   $("#dlg-close").addEventListener("click", () => dlg.close());
-  $("#dlg-replay").addEventListener("click", () => { const f = $("#dlg-frame"); f.src = f.src; });
+  const replayDemo = () => { const f = $("#dlg-frame"); f.src = f.src; };
+  $("#dlg-replay").addEventListener("click", replayDemo);
+  $("#dlg-replay-mini").addEventListener("click", replayDemo);
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
   dlg.addEventListener("keydown", (e) => {
     if (e.target.closest("input, select, textarea")) return;

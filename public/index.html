@@ -109,17 +109,18 @@
     <!-- Design preview -->
     <dialog class="dlg" id="design-dialog" aria-labelledby="dlg-title">
       <div class="dlg-body">
+        <div class="dlg-nav">
+          <button type="button" class="icon-round" id="dlg-prev" aria-label="Previous design">‹</button>
+          <span id="dlg-pos" class="muted"></span>
+          <button type="button" class="icon-round" id="dlg-next" aria-label="Next design">›</button>
+          <button type="button" class="icon-round dlg-replay-mini" id="dlg-replay-mini" aria-label="Replay the opening">↻</button>
+          <button type="button" class="icon-round dlg-close" id="dlg-close" aria-label="Close">✕</button>
+        </div>
         <div class="dlg-stage">
           <div class="phone dlg-phone"><div class="phone-screen"><iframe id="dlg-frame" title="Live design demo" loading="lazy"></iframe></div></div>
-          <button type="button" class="btn-text" id="dlg-replay">Replay the opening</button>
+          <button type="button" class="btn-text dlg-replay" id="dlg-replay">↻ Replay the opening</button>
         </div>
-        <div class="dlg-info">
-          <div class="dlg-nav">
-            <button type="button" class="icon-round" id="dlg-prev" aria-label="Previous design">‹</button>
-            <span id="dlg-pos" class="muted"></span>
-            <button type="button" class="icon-round" id="dlg-next" aria-label="Next design">›</button>
-            <button type="button" class="icon-round dlg-close" id="dlg-close" aria-label="Close">✕</button>
-          </div>
+        <div class="dlg-info" id="dlg-info">
           <div id="dlg-content"></div>
         </div>
       </div>

@@ -406,40 +406,95 @@ code { font-family: var(--body); font-weight: 700; background: var(--paper-2); p
 .muted { color: var(--soft); }
 
 /* preview dialog: always fits the screen. The window never scrolls; the phone is sized
-   (by site.js, fitPhone) to the height available, and only the text column scrolls if it must. */
-.dlg { width: min(1040px, calc(100vw - 24px)); height: min(860px, calc(100dvh - 24px)); max-height: none; padding: 0; border: 0; border-radius: 20px;
-  background: var(--paper); color: var(--text); box-shadow: 0 40px 100px -30px rgba(0,0,0,.5); overflow: hidden; }
-.dlg[open] { display: flex; }
-.dlg::backdrop { background: rgba(40,10,16,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.dlg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; padding: 20px; }
-.dlg-stage { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; border-radius: 14px; background: var(--taupe); }
-.dlg-phone { --pw: 280px; --s: .7179; flex: none; }
-.dlg-stage .btn-text { flex: none; padding: 2px 8px; }
+   (by site.js, fitPhone) to the height available, and only the text column scrolls if it must.
+   Phones (600px and under) get a full-screen preview instead: see the block at the end. */
+html:has(.dlg[open]) { overflow: hidden; }
+.dlg { width: min(1060px, calc(100vw - 32px)); height: min(880px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 22px;
+  background: var(--paper); color: var(--text); box-shadow: 0 50px 120px -30px rgba(0,0,0,.6); overflow: hidden; }
+.dlg[open] { display: flex; animation: dlg-in .45s cubic-bezier(.2,.8,.2,1); }
+.dlg::backdrop { background: rgba(30,8,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+.dlg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "stage nav" "stage info"; column-gap: 36px; padding: 18px; }
+.dlg-stage { grid-area: stage; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px 28px;
+  border-radius: 16px; background: radial-gradient(120% 80% at 50% 0%, #3a1720 0%, #1f0a0f 70%); }
+.dlg-phone { --pw: 280px; --s: .7179; flex: none; box-shadow: 0 0 0 1.5px #3a1a20 inset, 0 40px 70px -30px rgba(0,0,0,.9), 0 0 0 7px rgba(255,255,255,.07); }
+.dlg-stage .dlg-replay { flex: none; padding: 6px 14px; border-radius: 999px; color: rgba(255,255,255,.8); font-weight: 600; transition: background .2s, color .2s; }
+.dlg-stage .dlg-replay:hover { background: rgba(255,255,255,.1); color: #fff; }
 /* The nav (prev / next / close) stays put; only the text under it scrolls. */
-.dlg-info { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 8px 0 8px 0; }
-.dlg-nav { flex: none; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-right: 8px; }
-#dlg-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; }
-.dlg-nav #dlg-pos { font-size: 13px; letter-spacing: .1em; }
-.icon-round { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.dlg-nav { grid-area: nav; display: flex; align-items: center; gap: 8px; padding: 6px 4px 14px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.dlg-nav #dlg-pos { min-width: 4.5em; text-align: center; font-size: 13px; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.dlg-replay-mini, .dlg-more { display: none; }
+.dlg-info { grid-area: info; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#dlg-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 4px 0; }
+.icon-round { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; transition: border-color .2s, background .2s; }
 .icon-round:hover { border-color: var(--ink); }
 .dlg-close { margin-left: auto; font-size: 16px; }
-.dlg h2 { font-size: clamp(30px, 3.6vw, 42px); }
+.dlg h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; }
 .dlg-style { color: var(--soft); margin: 6px 0 0; }
 #dlg-content > p { margin: 12px 0 0; }
-.dlg-price { display: grid; gap: 2px; margin: 16px 0 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.dlg-price b { font-family: var(--display); font-weight: 400; font-size: 28px; color: var(--ink); font-variant-numeric: lining-nums; }
+.dlg-price { display: grid; gap: 4px; margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.dlg-price b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
 .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .dlg-tip { font-size: 14px; margin: 12px 0 0; }
 @media (max-width: 820px) {
   .dlg { width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: 18px; }
-  /* phones: details on top (scrolling within themselves), the phone fills the rest */
-  .dlg-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 12px; gap: 12px; }
-  .dlg-info { order: -1; max-height: 36dvh; padding: 0 4px 0 0; }
-  .dlg-nav { margin-bottom: 8px; }
+  /* tablets: details on top (scrolling within themselves), the phone fills the rest */
+  .dlg-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "nav" "info" "stage"; padding: 12px; }
+  .dlg-nav { padding: 0 0 10px; margin-bottom: 10px; }
+  .dlg-info { max-height: 34dvh; margin-bottom: 12px; }
   .dlg h2 { font-size: 28px; }
   .dlg-tip { display: none; }
-  .dlg-stage { padding: 10px; }
+  .dlg-stage { padding: 12px; }
 }
+/* phones: the design fills the screen at its real size, the way a guest sees it. A slim bar on top
+   (prev / next / replay / close) and a short sheet at the bottom (name, price, colours, Choose).
+   "More about this design" opens the rest of the details inside the sheet. */
+@media (max-width: 600px) {
+  .dlg { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
+  .dlg[open] { animation: dlg-up .4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes dlg-up { from { transform: translateY(40px); opacity: 0; } }
+  .dlg-body { display: flex; flex-direction: column; padding: 0; }
+  .dlg-nav { order: 0; flex: none; gap: 6px; margin: 0; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); border: 0; background: #1f0a0f; }
+  .dlg-nav .icon-round { width: 36px; height: 36px; font-size: 18px; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: #fff; }
+  .dlg-nav .dlg-close { font-size: 15px; }
+  .dlg-nav #dlg-pos { color: rgba(255,255,255,.75); }
+  .dlg-replay-mini { display: inline-block; margin-left: auto; }
+  .dlg-replay-mini + .dlg-close { margin-left: 0; }
+  .dlg-stage { order: 1; flex: 1; min-height: 0; padding: 0; border-radius: 0; background: #1f0a0f; }
+  .dlg-stage .dlg-replay { display: none; }
+  .dlg-phone { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .dlg-phone::before { display: none; }
+  .dlg-phone .phone-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .dlg-phone .phone-screen iframe { width: 100%; height: 100%; transform: none; }
+  .dlg-info { order: 2; flex: none; max-height: none; margin: 0; padding: 14px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; margin-top: -18px; position: relative; z-index: 1; background: var(--paper); box-shadow: 0 -12px 30px -12px rgba(0,0,0,.45); }
+  #dlg-content { display: flex; flex-direction: column; max-height: 30dvh; padding: 0; -webkit-mask-image: none; mask-image: none; }
+  .dlg-info.more #dlg-content { max-height: 62dvh; }
+  /* the short sheet: name and code, price, colours, the toggle, then Choose (pinned to the bottom of the sheet) */
+  #dlg-content > * { order: 5; }
+  #dlg-content > .dhead { order: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .dlg h2 { font-size: 22px; }
+  #dlg-content > .dlg-price { order: 1; margin: 6px 0 0; padding: 0; border: 0; background: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .dlg-price b { font-size: 22px; }
+  .dlg-price .muted { display: none; }
+  #dlg-content > .dlg-colours { order: 2; margin: 10px 0 0; }
+  .dlg-colours-label { display: none; }
+  .dlg-colour-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .dlg-colour-row::-webkit-scrollbar { display: none; }
+  .dlg-colour-row .colour-opt { flex: none; }
+  #dlg-content > .dlg-more { order: 3; display: block; align-self: flex-start; margin: 8px 0 0; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  #dlg-content > .dlg-style, #dlg-content > p, #dlg-content > .tpl-features { display: none; }
+  .dlg-info.more #dlg-content > .dlg-style, .dlg-info.more #dlg-content > p, .dlg-info.more #dlg-content > .tpl-features { display: block; }
+  .dlg-info.more #dlg-content > .tpl-features { display: flex; }
+  .dlg-info.more .dlg-price .muted { display: block; flex-basis: 100%; }
+  #dlg-content > .dlg-tip { display: none !important; }
+  #dlg-content > .dlg-actions { order: 9; position: sticky; bottom: 0; margin-top: 12px; padding-top: 4px; background: var(--paper); }
+  .dlg-actions .btn { flex: 1 1 100%; }
+  .dlg-actions .btn-line { display: none; }
+  .dlg-info.more .dlg-actions .btn-line { display: inline-flex; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
 
 /* ---------- gallery: phone layout + small fixes ---------- */
 .btn-text { background: none; border: 0; padding: 6px 8px; font: inherit; font-size: 14px; font-weight: 700; color: var(--accent); cursor: pointer; }
@@ -580,8 +635,6 @@ s.was { color: var(--soft); font-weight: 400; text-decoration-thickness: 1px; ma
   .brand-en { display: none; }
 }
 @media (max-width: 760px) {
-  /* Design window: the text panel scrolls; fade its edge instead of slicing a line in half. */
-  #dlg-content { padding-bottom: 26px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), transparent); }
   .dlg-actions .btn { flex: 1 1 100%; padding: 0 14px; letter-spacing: .06em; white-space: nowrap; }
 }
 @media (max-width: 359px) { .dlg-actions .btn { white-space: normal; line-height: 1.25; padding-top: 6px; padding-bottom: 6px; } }
