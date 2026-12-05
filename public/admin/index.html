@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invitation builder</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baumans&family=Cantarell:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;500;600&family=Playfair+Display:wght@500&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/site.config.js"></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="view-login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1>Invitation builder</h1>
+      <p>Sign in with your username and password. The owner uses <b>admin</b> and the password set on Netlify.</p>
+      <label for="user">Username</label>
+      <input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- App shell -->
+  <div id="view-app" hidden>
+    <header class="bar">
+      <a class="brand" href="#/" aria-label="Ashben Kintu Studio"><svg class="brand-mark" aria-hidden="true" focusable="false" viewBox="960.4 144.6 480.2 611.4"><circle cx="1200.0" cy="168.3" r="12.9" fill="#e8a33d"/><path d="M1011.0 740.4 V390.4 A189.0 189.0 0 0 1 1389.0 390.4 V740.4" fill="none" stroke="currentColor" stroke-width="21.7"/><line x1="979.0" y1="740.4" x2="1421.0" y2="740.4" stroke="currentColor" stroke-width="20.7" stroke-linecap="round"/><path d="M1054.4 730.1 V399.7 A145.6 145.6 0 0 1 1345.6 399.7 V730.1" fill="none" stroke="#e8a33d" stroke-width="5.2"/><g fill="#e8a33d"><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(0 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(45 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(90 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(135 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(180 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(225 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(270 1200.0 497.8)"/><ellipse cx="1200.0" cy="427.6" rx="26.9" ry="70.2" transform="rotate(315 1200.0 497.8)"/></g><g fill="currentColor"><circle cx="1200.0" cy="372.8" r="7.2"/><circle cx="1247.8" cy="382.3" r="6.2"/><circle cx="1288.4" cy="409.4" r="7.2"/><circle cx="1315.5" cy="450.0" r="6.2"/><circle cx="1325.0" cy="497.8" r="7.2"/><circle cx="1315.5" cy="545.6" r="6.2"/><circle cx="1288.4" cy="586.2" r="7.2"/><circle cx="1247.8" cy="613.3" r="6.2"/><circle cx="1200.0" cy="622.8" r="7.2"/><circle cx="1152.2" cy="613.3" r="6.2"/><circle cx="1111.6" cy="586.2" r="7.2"/><circle cx="1084.5" cy="545.6" r="6.2"/><circle cx="1075.0" cy="497.8" r="7.2"/><circle cx="1084.5" cy="450.0" r="6.2"/><circle cx="1111.6" cy="409.4" r="7.2"/><circle cx="1152.2" cy="382.3" r="6.2"/></g><circle cx="1200.0" cy="497.8" r="35.1" fill="currentColor"/><circle cx="1200.0" cy="497.8" r="11.4" style="fill:var(--mark-dot,#fbf3e4)"/><path d="M1107.1 657.8 L1200.0 703.3 L1292.9 657.8" fill="none" stroke="#e8a33d" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Studio</span></a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#/" data-tab="dash" class="admin-only">Dashboard</a>
+        <a href="#/cards" data-tab="cards">Invitations</a>
+        <a href="#/team" data-tab="team" class="admin-only">Team</a>
+        <a href="#/prices" data-tab="prices" class="admin-only">Prices</a>
+      </nav>
+      <span class="who" id="who"></span>
+      <a class="bar-link hide-sm" href="/" target="_blank" rel="noopener">Website</a>
+      <button class="bar-link" id="logout" type="button">Sign out</button>
+    </header>
+
+    <!-- Dashboard (admins) -->
+    <main id="view-dash" class="page" hidden>
+      <div class="list-head">
+        <h1>Dashboard</h1>
+        <div class="seg" role="group" aria-label="Period" id="dash-period">
+          <button type="button" data-p="month" aria-pressed="false">This month</button>
+          <button type="button" data-p="3m" aria-pressed="false">3 months</button>
+          <button type="button" data-p="year" aria-pressed="false">This year</button>
+          <button type="button" data-p="all" aria-pressed="true">All time</button>
+        </div>
+      </div>
+      <div id="dash" class="dash"><p class="muted">Loading…</p></div>
+    </main>
+
+    <!-- List -->
+    <main id="view-list" class="page" hidden>
+      <div class="list-head">
+        <h1 id="list-title">Invitations</h1>
+        <a class="btn" href="#/new">New invitation</a>
+      </div>
+      <div class="filters" id="list-filters">
+        <input id="q" type="search" placeholder="Search names or link" aria-label="Search invitations">
+        <select id="f-by" class="admin-only" aria-label="Made by"><option value="">Everyone</option></select>
+        <select id="f-status" aria-label="Status">
+          <option value="">Any status</option><option value="live">Live</option><option value="draft">Draft</option>
+          <option value="unpaid" class="admin-opt">Payment due</option><option value="paid" class="admin-opt">Paid</option>
+          <option value="soon">Link ends within 30 days</option><option value="expired">Link ended</option>
+        </select>
+        <select id="f-sort" aria-label="Sort">
+          <option value="updated">Recently edited</option><option value="created">Newest first</option><option value="date">Event date</option><option value="price" class="admin-opt">Highest price</option><option value="expires">Link ends soonest</option>
+        </select>
+      </div>
+      <p class="list-sum" id="list-sum"></p>
+      <div id="invite-list" class="invite-list"></div>
+    </main>
+
+    <!-- Team (admins) -->
+    <main id="view-team" class="page" hidden>
+      <div class="list-head"><h1>Team</h1></div>
+      <p class="lead muted">Staff can create invitations and edit the ones they made. They can't see anyone else's, change prices or delete anything. Admins can do everything.</p>
+      <div id="team-list" class="team-list"></div>
+      <form id="team-form" class="card-form" autocomplete="off">
+        <h2>Add a team member</h2>
+        <div class="grid2">
+          <div class="field"><label for="t-name">Name</label><input id="t-name" maxlength="60" required placeholder="Nusrat"></div>
+          <div class="field"><label for="t-user">Username</label><input id="t-user" maxlength="32" required autocapitalize="none" spellcheck="false" placeholder="nusrat"></div>
+          <div class="field"><label for="t-pw">Password</label>
+            <div class="pw-row"><input id="t-pw" minlength="8" maxlength="200" required autocomplete="new-password"><button type="button" class="btn-text small" id="t-gen">Generate</button></div></div>
+          <div class="field"><label for="t-role">Role</label>
+            <select id="t-role"><option value="staff">Staff: makes and edits own invitations</option><option value="admin">Admin: everything, incl. revenue and team</option></select></div>
+        </div>
+        <p class="form-error" id="team-error" role="alert"></p>
+        <button class="btn" type="submit">Add account</button>
+      </form>
+    </main>
+
+    <!-- Prices (admins) -->
+    <main id="view-prices" class="page" hidden>
+      <div class="list-head"><h1>Prices</h1></div>
+      <form id="prices-form">
+        <h2 class="sub-h">Packages</h2>
+        <p class="lead muted">The four packages on the website's Prices section. Leave a price empty to show "Price on request". The advance is what customers pay by bKash to book.</p>
+        <div id="package-prices" class="price-list"></div>
+        <div class="sub-row"><h2 class="sub-h">Design prices</h2><input id="price-search" type="search" placeholder="Find a design" aria-label="Find a design" autocomplete="off"></div>
+        <p class="lead muted">Each new invitation takes its design's price automatically, and that price counts as revenue. Changing a price here doesn't change invitations already made. Leave one empty to show "Message us for price".</p>
+        <div id="price-list" class="price-list"></div>
+        <div class="sub-row"><h2 class="sub-h">Offers and discounts</h2><button class="btn btn-small btn-line" type="button" id="add-offer">Add an offer</button></div>
+        <p class="lead muted"><b>Public</b> offers show on the website, crossed-out price and all, and apply automatically to new invitations while they run. <b>Private</b> offers (e.g. friends &amp; family) are only used when an admin picks one on an invitation. For a one-off discount, open the invitation and choose <b>Custom discount</b> under Price. Editing an offer never changes invitations already made.</p>
+        <div id="offer-list" class="offer-list"></div>
+        <div class="row-end"><p class="save-status" id="prices-status" role="status"></p><button class="btn" type="submit">Save prices</button></div>
+      </form>
+    </main>
+
+    <!-- Editor -->
+    <main id="view-edit" class="editor" hidden>
+      <form id="edit-form" class="form" novalidate autocomplete="off">
+        <div class="form-top">
+          <a href="#/cards" class="back">All invitations</a>
+          <h1 id="edit-title">New invitation</h1>
+        </div>
+
+        <fieldset>
+          <legend>Design</legend>
+          <div class="pick-tools"><input id="tpl-search" type="search" placeholder="Search designs by name, code or ceremony" aria-label="Search designs" autocomplete="off"><span id="tpl-count" class="hint"></span></div>
+          <div id="template-pick" class="template-pick" role="radiogroup" aria-label="Design"></div>
+          <div class="field" id="palette-field" hidden>
+            <span class="label" id="lbl-palette">Colours</span>
+            <div id="palette-pick" class="palette-pick" role="radiogroup" aria-labelledby="lbl-palette"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="f-lang">Language of headings and buttons</label>
+              <select id="f-lang" name="lang"><option value="en">English</option><option value="bn">বাংলা (Bangla)</option></select></div>
+            <div class="field"><label for="f-emblem">Emblem at the top</label>
+              <select id="f-emblem" name="emblem">
+                <option value="bismillah">Bismillah (بِسْمِ ٱللَّٰهِ)</option><option value="monogram">Couple's initials</option><option value="none">None</option><option value="custom">Upload my own image</option>
+              </select></div>
+          </div>
+          <div class="field" id="emblem-upload" hidden>
+            <label for="f-emblem-file">Emblem image (PNG with transparent background works best)</label>
+            <input id="f-emblem-file" type="file" accept="image/png,image/webp,image/jpeg">
+            <img id="emblem-prev" class="emblem-prev" alt="" hidden>
+          </div>
+        </fieldset>
+
+        <fieldset id="pricing">
+          <legend>Price</legend>
+          <div class="grid2">
+            <div class="field"><label for="f-price">Price before discount (<span class="cur"></span>)</label>
+              <input id="f-price" name="listPrice" type="number" min="0" max="10000000" step="1" inputmode="numeric">
+              <p class="hint" id="price-hint"></p></div>
+            <div class="field"><label for="f-discount">Discount</label>
+              <select id="f-discount" aria-describedby="discount-hint"></select>
+              <p class="hint" id="discount-hint"></p></div>
+          </div>
+          <div class="grid3 disc-custom" id="disc-custom" hidden>
+            <div class="field"><label for="f-disc-type">Kind</label>
+              <select id="f-disc-type"><option value="percent">% off</option><option value="amount">Amount off</option></select></div>
+            <div class="field"><label for="f-disc-value">How much</label>
+              <input id="f-disc-value" type="number" min="1" max="10000000" step="1" inputmode="numeric"></div>
+            <div class="field"><label for="f-disc-name">Reason (only your team sees it)</label>
+              <input id="f-disc-name" type="text" maxlength="60" placeholder="e.g. Repeat customer"></div>
+          </div>
+          <div class="pay-row">
+            <p class="pay-total" id="pay-total" aria-live="polite"></p>
+            <label class="check admin-only"><input type="checkbox" name="paid"> Paid in full</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="fs-couple">
+          <legend id="lg-couple">Couple</legend>
+          <div class="grid2">
+            <div class="field"><label for="f-gname" id="lbl-gname">Groom's name</label><input id="f-gname" name="couple.groom.name" maxlength="80"></div>
+            <div class="field"><label for="f-bname" id="lbl-bname">Bride's name</label><input id="f-bname" name="couple.bride.name" maxlength="80"></div>
+            <div class="field wedding-only"><label for="f-gpar">Groom's parents</label><input id="f-gpar" name="couple.groom.parents" maxlength="160" placeholder="Mr. Mahbubur & Mrs. Farhana Rahman"></div>
+            <div class="field wedding-only"><label for="f-bpar">Bride's parents</label><input id="f-bpar" name="couple.bride.parents" maxlength="160" placeholder="Mr. Shahriar & Mrs. Nusrat Karim"></div>
+          </div>
+          <label class="check" id="lbl-bridefirst"><input type="checkbox" name="couple.brideFirst"> Show the bride's name first</label>
+        </fieldset>
+
+        <fieldset id="fs-celebrant" hidden>
+          <legend>Birthday person</legend>
+          <div class="grid2">
+            <div class="field"><label for="f-cname">Name</label><input id="f-cname" name="celebrant.name" maxlength="80" placeholder="Ayra"></div>
+            <div class="field"><label for="f-cage">Age they're turning (optional)</label><input id="f-cage" name="celebrant.age" type="number" min="1" max="129" inputmode="numeric" placeholder="5"></div>
+          </div>
+          <div class="field"><label for="f-cline">Line under the name (optional)</label><input id="f-cline" name="celebrant.line" maxlength="160" placeholder="Leave empty for &quot;is turning 5!&quot;"></div>
+        </fieldset>
+
+        <fieldset id="fs-letter" hidden>
+          <legend>Letter and wishes</legend>
+          <div class="field"><label for="f-letter">A letter to the birthday person (optional)</label>
+            <textarea id="f-letter" name="letter" rows="7" maxlength="3000" placeholder="Dear Ayra,&#10;&#10;Five years ago you arrived and turned our whole house upside down…"></textarea>
+            <p class="hint">Leave a blank line between paragraphs. It's signed with the family sign-off below.</p></div>
+          <div class="field"><label for="f-wishes">Wishes from family (optional)</label>
+            <textarea id="f-wishes" name="wishes" rows="5" placeholder="Nanu: Happy birthday, my little moon.&#10;Chachu: Save me the biggest slice of cake."></textarea>
+            <p class="hint">One wish per line, with the person's name, a colon, then the message. Up to 24.</p></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Link</legend>
+          <div class="field"><label for="f-slug">Link name</label>
+            <div class="slug-row"><span id="slug-prefix">/i/</span><input id="f-slug" name="slug" maxlength="60" placeholder="ayaan-weds-ayesha" inputmode="url" spellcheck="false"></div>
+            <p class="hint" id="slug-hint">Lowercase letters, numbers and dashes. This can't be changed after the first save.</p></div>
+          <label class="check"><input type="checkbox" name="published" checked> Published: guests can open the link</label>
+          <div class="expiry" id="expiry-box" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset id="fs-rsvp">
+          <legend>RSVP</legend>
+          <label class="check"><input type="checkbox" name="rsvp.enabled"> Ask guests to reply (optional)</label>
+          <p class="hint">Adds a reply form to the invitation. Guests say if they're coming and how many, and you see the answers here.</p>
+          <div id="rsvp-fields">
+            <div class="grid2">
+              <div class="field"><label for="f-rsvp-by">Reply by (optional)</label><input id="f-rsvp-by" type="date" name="rsvp.deadline">
+                <p class="hint">The form closes after this day.</p></div>
+              <div class="field"><label for="f-rsvp-max">Most people per reply</label><input id="f-rsvp-max" type="number" name="rsvp.maxGuests" min="1" max="20" step="1" inputmode="numeric"></div>
+            </div>
+            <label class="check"><input type="checkbox" name="rsvp.askEvents"> Let guests tick which events they'll come to</label>
+          </div>
+          <div id="rsvp-replies" class="rsvp-replies" hidden></div>
+        </fieldset>
+
+        <fieldset>
+          <legend id="lg-main">Main ceremony</legend>
+          <div class="grid2">
+            <div class="field"><label for="f-wtitle" id="lbl-wtitle">Name of the ceremony</label><input id="f-wtitle" name="wedding.title" maxlength="60" placeholder="Nikah, Biye, Wedding…"></div>
+            <div class="field"><label for="f-tz">Time zone</label>
+              <select id="f-tz" name="wedding.tz"><option value="+06:00">Bangladesh (UTC+6)</option><option value="+05:30">India (UTC+5:30)</option><option value="+05:45">Nepal (UTC+5:45)</option><option value="+05:00">Pakistan (UTC+5)</option><option value="+04:00">UAE (UTC+4)</option><option value="+03:00">Saudi Arabia, Qatar (UTC+3)</option><option value="+00:00">UK winter (UTC+0)</option><option value="+01:00">UK summer, Central Europe (UTC+1)</option><option value="-05:00">US Eastern (UTC−5)</option><option value="+10:00">Australia East (UTC+10)</option></select></div>
+            <div class="field"><label for="f-wdate">Date</label><input id="f-wdate" type="date" name="wedding.date"></div>
+            <div class="field"><label for="f-wtime">Time</label><input id="f-wtime" type="time" name="wedding.time"></div>
+          </div>
+          <div class="field"><label for="f-venue">Venue name</label><input id="f-venue" name="wedding.venue" maxlength="120"></div>
+          <div class="field"><label for="f-addr">Full address</label><input id="f-addr" name="wedding.address" maxlength="300"></div>
+          <div class="field"><label for="f-maps">Google Maps link</label><input id="f-maps" name="wedding.mapsUrl" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…">
+            <p class="hint">Without a link, "Get directions" searches the venue name and address.</p></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Events</legend>
+          <p class="hint">Each event becomes a swipeable card. Add them in order.</p>
+          <div id="events" class="events"></div>
+          <div class="preset-row" id="event-presets"></div>
+        </fieldset>
+
+        <fieldset id="fs-reception">
+          <legend>Reception</legend>
+          <label class="check"><input type="checkbox" name="reception.enabled"> Show a reception card</label>
+          <div id="reception-fields" class="grid2">
+            <div class="field"><label for="f-rnote">Small label above the title (optional)</label><input id="f-rnote" name="reception.note" maxlength="200" placeholder="Walima, Bou-bhaat…"></div>
+            <div class="field"><label for="f-rplace">Place</label><input id="f-rplace" name="reception.place" maxlength="200"></div>
+            <div class="field"><label for="f-rdate">Date</label><input id="f-rdate" type="date" name="reception.date"></div>
+            <div class="field"><label for="f-rtime">Time</label><input id="f-rtime" type="time" name="reception.time"></div>
+            <div class="field"><label for="f-rdress">Dress code</label><input id="f-rdress" name="reception.dress" maxlength="80"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Photos</legend>
+          <p class="hint">Up to 12 photos. Portrait photos look best. They're resized automatically before upload. The cover photo appears on the first page and in link previews.</p>
+          <label class="drop" id="photo-drop">
+            <input id="f-photos" type="file" accept="image/*" multiple>
+            <span><b>Add photos</b> or drop them here</span>
+          </label>
+          <div id="photos" class="photos"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Music</legend>
+          <div class="radios">
+            <label class="check"><input type="radio" name="music.type" value="none" checked> No music</label>
+            <label class="check"><input type="radio" name="music.type" value="library"> Choose from our songs</label>
+            <label class="check"><input type="radio" name="music.type" value="mp3"> Upload a song (MP3, up to 15 MB)</label>
+            <label class="check"><input type="radio" name="music.type" value="youtube"> YouTube link (opens as an "Our song" button)</label>
+          </div>
+          <div class="field" id="music-lib" hidden>
+            <label for="f-libsong">Song</label>
+            <select id="f-libsong" name="music.src"></select>
+            <audio id="lib-listen" controls preload="none"></audio>
+            <p class="hint">Each design comes with a suggested song. It starts softly when the guest opens the invitation.</p>
+          </div>
+          <div class="field" id="music-mp3" hidden><input id="f-song" type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a"><p class="hint" id="song-name"></p></div>
+          <div class="field" id="music-yt" hidden><label for="f-yt">YouTube link</label><input id="f-yt" name="music.youtube" type="url" inputmode="url" placeholder="https://youtu.be/…"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Wording</legend>
+          <div class="field"><label for="f-invite">Invitation line (optional)</label><input id="f-invite" name="inviteLine" maxlength="240" placeholder="Leave empty to use the standard line for the language"></div>
+          <div class="field"><label for="f-closing" id="lbl-closing">Family sign-off</label><input id="f-closing" name="closingLine" maxlength="160" placeholder="With duas, the Rahman & Karim families"></div>
+          <div class="field"><label for="f-notes">Private notes (never shown to guests)</label><textarea id="f-notes" name="notes" rows="3" maxlength="1000" placeholder="Customer's phone, payment, requests…"></textarea></div>
+        </fieldset>
+
+        <p class="made-by muted" id="made-by"></p>
+        <div class="danger admin-only" id="danger" hidden>
+          <button type="button" class="btn-text danger-btn" id="delete-btn">Delete this invitation</button>
+        </div>
+
+        <div class="save-bar">
+          <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-line mobile-only" id="preview-toggle">Preview</button>
+          <button type="submit" class="btn" id="save-btn">Save</button>
+        </div>
+      </form>
+
+      <aside class="preview" id="preview" aria-label="Live preview">
+        <div class="preview-head">
+          <span>Live preview</span>
+          <button type="button" class="btn-text" id="replay">Replay opening</button>
+          <button type="button" class="btn-text mobile-only" id="preview-close">Close</button>
+        </div>
+        <div class="pv-phone"><div class="pv-screen"><iframe id="pv-frame" title="Invitation preview"></iframe></div></div>
+        <div class="share" id="share" hidden>
+          <p class="share-link"><a id="share-url" href="#" target="_blank" rel="noopener"></a></p>
+          <div class="share-actions">
+            <button type="button" class="btn btn-small" id="copy-link">Copy link</button>
+            <a class="btn btn-small btn-line" id="wa-link" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

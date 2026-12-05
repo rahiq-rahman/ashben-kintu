@@ -1,0 +1,94 @@
+/* Qubool: sandstone, peach courtyard, ivory voile, antique gold, rose pink */
+.t-qubool {
+  --paper: #f6e6cf;
+  --paper-2: #efd9bb;
+  --accent: #6e5536;
+  --ink: #4d3c28;
+  --muted: #86704f;
+  --gold: #a8874f;
+  --gold-2: #e9d3a0;
+  --card: #fbf1e1;
+  --btn-bg: #9c8262;
+  --btn-ink: #fffaf1;
+  --font-script: "Great Vibes", cursive;
+  background: radial-gradient(90% 60% at 50% 20%, #fbf0dd, #f3e0c4 60%, #ead2b0) fixed, #f6e6cf;
+}
+.t-qubool #loader { background: #f6e6cf; }
+
+/* ---------- courtyard ---------- */
+.qb-court { position: absolute; inset: 0; overflow: hidden; }
+.qb-sky { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 38%, #fff4e2, #f8e2c6 55%, #efd2ae); }
+.qb-cur { position: absolute; top: 15%; bottom: 13%; width: 36%; height: 72%; opacity: .95; }
+.qb-cur.l { left: 4%; } .qb-cur.r { right: 4%; transform: scaleX(-1); }
+.qb-bal { position: absolute; left: 0; right: 0; bottom: 9%; width: 100%; height: 7%; object-fit: cover; }
+.qb-urn { position: absolute; bottom: 10%; width: 22%; } .qb-urn.l { left: 7%; } .qb-urn.r { right: 7%; }
+.qb-grass { position: absolute; left: 0; right: 0; bottom: 3%; height: 7%; background: linear-gradient(180deg, #6f9a4a, #4d7a32); }
+.qb-peacock { position: absolute; bottom: 5%; right: 16%; width: 24%; }
+.qb-border { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 6%; object-fit: cover; }
+.qb-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; z-index: 5; pointer-events: none; filter: drop-shadow(0 0 14px rgba(70,50,20,.35)); }
+
+/* ---------- intro ---------- */
+.qb-intro { --intro-bg: #f6e6cf; --hint: #6e5536; }
+.qb-intro .ma-cur { top: 15%; height: 72%; bottom: auto; }
+.qb-intro .qb-frame { z-index: 4; }
+.qb-intro-c { position: absolute; left: 0; right: 0; top: 40%; z-index: 5; display: grid; place-items: center; pointer-events: none; transition: opacity .6s; }
+.qb-intro.opening .qb-intro-c { opacity: 0; }
+.qb-intro-t { font-family: var(--font-script); font-size: 54px; color: #6e5536; margin: 0; }
+.qb-emb { color: #6e5536; }
+.qb-emb .arabic { font-size: clamp(30px, 9vw, 40px); }
+
+/* ---------- stage ---------- */
+.qb-stage { --copy-top: 33%; --pg-h: 230px; }
+.qb-stage .na-copy { padding: 0 54px; }
+.qb-stage .pg { --pg-ink: #5a4428; --pg-soft: #7d6747; }
+.qb-ring { position: relative; display: grid; place-items: center; width: 220px; height: 220px; }
+.qb-glit { position: absolute; inset: 0; }
+.qb-ring .arabic { font-size: 30px; }
+.qb-q { font-size: 40px; color: #5a4428; }
+.na-page.on .qb-write .na-ar { animation: qb-write 2.4s ease-out both; }
+@keyframes qb-write { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+.na-page.on .qb-write .na-tr { animation: qb-fade 1s ease 2s both; }
+@keyframes qb-fade { from { opacity: 0; } }
+.qb-hands { left: 8%; width: 84%; top: 50%; z-index: 3; aspect-ratio: 220 / 160; }
+.qb-hands img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: transform 2s cubic-bezier(.2,.8,.2,1), opacity 1s ease; }
+.qb-hands .hl { clip-path: inset(0 50% 0 0); transform: translateX(-40%); }
+.qb-hands .hr { clip-path: inset(0 0 0 50%); transform: translateX(40%); }
+.qb-stage[data-step="qubool"] .qb-hands img { opacity: 1; transform: none; }
+.qb-couple { left: 29%; width: 42%; bottom: 8%; z-index: 3; opacity: 0; transform: translateY(30px) scale(1.15); transition: opacity 1.4s ease, transform 2.2s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 8px 12px rgba(70,50,20,.3)); }
+.qb-stage[data-step="couple"] .qb-couple { opacity: 1; transform: none; }
+.qb-stage[data-step="couple"] { --copy-top: 27%; }
+.qb-spark { z-index: 4; opacity: 0; transition: opacity 1s; }
+.qb-stage[data-step="couple"] .qb-spark, .qb-stage[data-step="bism"] .qb-spark { opacity: 1; }
+.qb-stage .na-dots i { background: rgba(110,85,54,.3); } .qb-stage .na-dots i.on { background: #9c8262; }
+
+/* ---------- invitation card ---------- */
+.qb-card { position: relative; margin: 0 auto; max-width: 340px; padding: 0 0 70px; border-radius: 6px; overflow: hidden; background: #fbf1e1;
+  box-shadow: 0 30px 50px -30px rgba(70,50,20,.5), inset 0 0 0 1px #d8c3a0; }
+.qb-card-head { width: 100%; height: 120px; display: block; }
+.qb-card-top { position: absolute; left: 0; right: 0; top: 46px; display: grid; place-items: center; }
+.qb-emb.small .arabic { font-size: 22px; color: #fbf1e1; }
+.qb-card-top .emblem { color: #fbf1e1; }
+.qb-card-in { padding: 20px 26px 10px; display: grid; gap: 4px; justify-items: center; }
+.qb-card-in p { margin: 0; }
+.qb-parents { font-family: var(--font-display); font-size: 18px; font-style: italic; color: #6e5536; }
+.qb-cord { font-size: 13px; color: #6e5536; max-width: 250px; }
+.qb-cname { font-family: var(--font-script); font-size: 40px; line-height: 1.1; color: #7a5f3e; }
+body[data-lang="bn"] .qb-cname, body[data-lang="hi"] .qb-cname { font-family: var(--font-display); font-size: 30px; }
+.qb-with { font-family: var(--font-script); font-size: 24px; color: #a8874f; }
+.qb-rel { font-size: 12px; font-style: italic; color: #86704f; }
+.qb-card-bal { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50px; object-fit: cover; }
+
+/* ---------- save the date ---------- */
+.qb-std { width: min(84vw, 320px); margin: 0 auto; padding: 18px 0 22px; border-radius: 120px 120px 10px 10px; background: #fbf1e1; box-shadow: inset 0 0 0 1.5px #c4ab88, inset 0 0 0 7px #fbf1e1, inset 0 0 0 8px rgba(196,171,136,.6); }
+.qb-std .ma-month-banner { background: #9c8262; font-family: var(--font-script); }
+.qb-std .ma-month { --accent: #7a5f3e; }
+.qb-std-time { margin: 0; font-weight: 600; letter-spacing: .1em; color: #7a5f3e; }
+.qb-std-venue { margin: 2px 0 0; font-family: var(--font-display); font-size: 19px; color: #5a4428; }
+.qb-std-addr { margin: 0; font-size: 12px; color: #86704f; }
+
+/* ---------- sections ---------- */
+.t-qubool .sec-title { color: #7a5f3e; }
+.t-qubool .na-reception { --rc-bg: linear-gradient(180deg, #fbf1e1, #f1dfc2); --rc-ink: #4d3c28; --rc-edge: #f6e6cf; }
+.qb-rc { bottom: -10px; width: 90px; } .qb-rc.l { left: -10px; } .qb-rc.r { right: -10px; }
+.qb-jazak { margin: 0 0 4px; font-family: "Amiri", var(--font-script); font-size: 34px; color: #7a5f3e; }
+.qb-duas { margin: 0 0 20px; font-style: italic; color: #86704f; }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset=".55" stop-color="#f6c56b"/><stop offset="1" stop-color="#c2571a"/></linearGradient>
+<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe8" stop-opacity="1"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></radialGradient>
+<filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<rect width="900" height="1200" fill="url(#s)"/>
+<circle cx="450" cy="640" r="360" fill="url(#g)"/><path d="M0 1080 Q450 1020 900 1080 V1200 H0Z" fill="#6b2a0a" opacity=".9"/><g fill="#6b2a0a" transform="translate(0 0)">
+  <circle cx="400" cy="600" r="44"/>
+  <path d="M342 660 Q400 640 458 660 L476 820 L456 830 L452 1200 L412 1200 L404 900 L396 1200 L356 1200 L350 830 L326 820Z"/>
+  <path d="M458 670 Q490 700 500 760 L488 766 Q474 716 452 700Z"/>
+  <circle cx="512" cy="618" r="38"/><circle cx="540" cy="596" r="18"/>
+  <path d="M478 668 Q512 652 548 668 L560 760 Q600 980 660 1200 L380 1200 Q440 980 470 760 Z"/>
+  <path d="M480 680 Q470 730 494 770 L504 762 Q490 728 496 690Z"/>
+</g></svg>

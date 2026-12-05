@@ -1,0 +1,103 @@
+/* Mehndi designs: shared pieces (see mehndi-art.js). Each design sets its colours and choreography. */
+.ma-svg { line-height: 0; }
+.ma-svg > svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ma-lights .bulb { animation: ma-twinkle 2.2s ease-in-out infinite; filter: drop-shadow(0 0 2px #ffe08a); }
+@keyframes ma-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.ma-glitter .gd { animation: ma-twinkle 1.8s ease-in-out infinite; }
+.ma-svg .flame { animation: flicker 1.3s ease-in-out infinite; transform-origin: center bottom; transform-box: fill-box; }
+.ma-svg .glow { animation: ma-glow 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes ma-glow { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.06); } }
+@keyframes flicker { 0%,100% { transform: scale(1, 1); opacity: 1; } 40% { transform: scale(.92, 1.08); opacity: .85; } 70% { transform: scale(1.05, .95); } }
+
+/* ---------- stage: a scene with a camera that moves between steps ---------- */
+.ma-stage { position: relative; overflow: hidden; height: 100svh; min-height: 600px; isolation: isolate; }
+.ma-cam { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 3.4s var(--ease-io); will-change: transform; }
+.ma-layer { position: absolute; pointer-events: none; }
+.ma-stage .na-copy { position: absolute; left: 0; right: 0; z-index: 8; padding: 0 28px; top: var(--copy-top, 18%); transition: top 2s var(--ease-io); }
+.ma-stage .na-pages { min-height: var(--pg-h, 230px); }
+.ma-stage .na-dots { margin-top: 2px; }
+.ma-fw { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+.ma-stage .scroll-cue { z-index: 9; }
+
+/* fade-in helpers driven by data-step on the stage: [data-show~="step"] shows on those steps */
+.ma-stage [data-show] { opacity: 0; transition: opacity 1.6s var(--ease-soft), transform 2s var(--ease-out); }
+
+/* ---------- curtain intro ---------- */
+.ma-cintro { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; background: var(--intro-bg, #111); overflow: hidden; cursor: pointer; display: block; transition: opacity 1.3s var(--ease-soft); }
+.ma-cintro.gone { opacity: 0; }
+.ma-cur { position: absolute; top: 0; bottom: 0; width: 54%; height: 100%; z-index: 3; transition: transform 2.4s cubic-bezier(.7,0,.2,1); filter: drop-shadow(0 0 18px rgba(0,0,0,.45)); }
+.ma-cur.l { left: -2%; }
+.ma-cur.r { right: -2%; transform: scaleX(-1); }
+.ma-cintro.opening .ma-cur.l { transform: translateX(-68%) scaleX(.45); }
+.ma-cintro.opening .ma-cur.r { transform: translateX(68%) scaleX(-.45); }
+.ma-cintro .na-hint { z-index: 6; }
+.ma-cintro.opening .na-hint { opacity: 0; animation: none; }
+
+/* ---------- soft light blob behind text ---------- */
+.ma-glow { position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,236,170,.75) 0%, rgba(255,220,140,.35) 40%, rgba(255,220,140,0) 70%); filter: blur(4px); animation: ma-breathe 5s ease-in-out infinite; }
+@keyframes ma-breathe { 0%, 100% { transform: scale(.94); opacity: .85; } 50% { transform: scale(1.05); opacity: 1; } }
+
+/* ---------- bokeh & sparkles ---------- */
+.ma-bokeh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ma-bokeh i { position: absolute; border-radius: 50%; animation: ma-float 10s ease-in-out infinite alternate; }
+@keyframes ma-float { from { transform: translate(-10px, 10px); opacity: .6; } to { transform: translate(12px, -16px); opacity: 1; } }
+.ma-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.ma-sparkles i { position: absolute; width: 10px; height: 10px; animation: ma-spark 3s ease-in-out infinite;
+  background: radial-gradient(circle, #fff 0 1.2px, transparent 2px), conic-gradient(from 45deg, transparent 0 20%, rgba(255,240,190,.9) 25%, transparent 30% 45%, rgba(255,240,190,.9) 50%, transparent 55% 70%, rgba(255,240,190,.9) 75%, transparent 80% 95%, rgba(255,240,190,.9));
+  -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 60%); mask: radial-gradient(circle, #000 0 30%, transparent 60%); }
+@keyframes ma-spark { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* ---------- signpost, hanging sign, easel ---------- */
+.ma-signpost { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 6px; }
+.ma-sp-umb { width: 76%; margin-bottom: -30%; position: relative; z-index: 2; }
+.ma-sp-pole { position: absolute; top: 20px; bottom: -10px; left: 50%; width: 4px; margin-left: -2px; background: linear-gradient(90deg, #5a3510, #8a5a24, #5a3510); }
+.ma-sp-board { position: relative; z-index: 1; display: block; padding: 3px 12px; font-family: var(--font-script); font-size: 13px; line-height: 1.2; white-space: nowrap;
+  border-radius: 3px; box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+.ma-sp-board.l { transform: rotate(-4deg); clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 50%); padding-left: 16px; }
+.ma-sp-board.r { transform: rotate(3deg); clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); padding-right: 16px; }
+.ma-hsign { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding-top: 70px; transform-origin: 50% 0; animation: ma-sway 4s ease-in-out infinite; }
+.ma-hsign .rope { position: absolute; top: 0; width: 2px; height: 76px; background: repeating-linear-gradient(180deg, #c9a46a 0 4px, #8a6a3a 4px 6px); }
+.ma-hsign .rope.l { left: 22%; transform: rotate(10deg); transform-origin: top; } .ma-hsign .rope.r { right: 22%; transform: rotate(-10deg); transform-origin: top; }
+.ma-hsign .board { position: relative; display: block; padding: 10px 26px; font-family: var(--font-display); font-size: 26px; color: #fff8e6; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 14px), linear-gradient(180deg, #b47a3e, #8a5424 55%, #6b3e18); border-radius: 4px; box-shadow: 0 6px 12px rgba(0,0,0,.35), inset 0 0 0 2px rgba(0,0,0,.18); }
+@keyframes ma-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.ma-easel { position: absolute; width: 84px; height: 130px; }
+.ma-easel-board { position: absolute; left: 6px; right: 6px; top: 0; height: 84px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; padding: 6px;
+  background: #f6805a; border: 3px solid #fff3e0; box-shadow: 0 0 0 2px #c2462e, 0 4px 6px rgba(0,0,0,.3); font-family: var(--font-script); font-size: 12px; line-height: 1.1; color: #fff8e6; text-align: center; z-index: 2; }
+.ma-easel .leg { position: absolute; width: 4px; background: #8a5424; bottom: 0; height: 120px; }
+.ma-easel .leg.l { left: 18px; transform: rotate(8deg); } .ma-easel .leg.r { right: 18px; transform: rotate(-8deg); } .ma-easel .leg.b { left: 50%; margin-left: -2px; height: 110px; transform: rotate(0); opacity: .7; }
+
+/* ---------- info rows ---------- */
+.ma-info { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 !important; font-size: 14px; }
+.ma-info .ico { width: 18px; height: 18px; flex: none; color: var(--gold); }
+.ma-info .ico svg { width: 100%; height: 100%; }
+
+/* ---------- month calendar ---------- */
+.ma-month { width: min(78vw, 280px); margin: 0 auto; padding: 16px 14px 18px; text-align: center; color: var(--ink); }
+.ma-month-banner { display: inline-block; margin-bottom: 6px; padding: 4px 22px; font-family: var(--font-script); font-size: 24px; color: #fff; background: var(--accent); border-radius: 30px 30px 6px 6px; }
+.ma-month-name { margin: 0 0 10px; font-family: var(--font-script); font-size: 30px; color: var(--accent); }
+.ma-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; font-size: 13px; }
+.ma-month-grid em { font-style: normal; font-weight: 600; font-size: 11px; color: var(--muted); padding-bottom: 4px; border-bottom: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); margin-bottom: 4px; }
+.ma-month-grid span { position: relative; display: grid; place-items: center; height: 26px; }
+.ma-month-grid span.on { font-weight: 700; color: var(--accent); }
+.ma-month-grid b { position: absolute; inset: -6px; color: var(--accent); pointer-events: none; }
+.ma-month-grid b svg { width: 100%; height: 100%; overflow: visible; }
+.mk-circle path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
+.ma-month.marked .mk-circle path { stroke-dashoffset: 0; }
+.mk-heart { opacity: 0; transform: scale(.4); transition: opacity .6s, transform .8s cubic-bezier(.3,1.6,.5,1); }
+.ma-month.marked .mk-heart { opacity: 1; transform: scale(1.15); animation: ma-beat 1.6s ease-in-out 1s infinite; }
+@keyframes ma-beat { 0%, 100% { transform: scale(1.15); } 50% { transform: scale(1.3); } }
+
+/* ---------- title helpers ---------- */
+.pg-hon { font-family: var(--font-script); font-size: clamp(42px, 13vw, 60px); line-height: 1; color: var(--pg-ink); }
+.pg-hon i { display: block; font-style: normal; font-size: .6em; margin: 2px 0; }
+.pg-hon .hon-t { display: block; }
+body[data-lang="bn"] .pg-hon, body[data-lang="hi"] .pg-hon { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 10vw, 46px); }
+.pg-line { font-family: var(--font-script); font-size: 26px; line-height: 1.25; color: var(--pg-ink); max-width: 260px; }
+body[data-lang="bn"] .pg-line, body[data-lang="hi"] .pg-line { font-family: var(--font-display); font-size: 21px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-cam { transition: none; }
+  .ma-hsign, .ma-glow, .ma-bokeh i { animation: none; }
+}

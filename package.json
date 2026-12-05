@@ -1,0 +1,18 @@
+{
+  "name": "wedding-invite-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive wedding invitation templates, showcase site and admin builder for Netlify.",
+  "scripts": {
+    "dev": "npx netlify-cli@latest dev",
+    "deploy": "npx netlify-cli@latest deploy --prod"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/cache": "^4.2.2"
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /i/
+Disallow: /api/
+Disallow: /media/

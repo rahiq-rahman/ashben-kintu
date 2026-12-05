@@ -1,0 +1,1700 @@
+{
+  "songs": [
+    {
+      "id": "beautiful-in-white",
+      "title": "Beautiful in White",
+      "by": "Instrumental orchestra",
+      "mood": "Romantic",
+      "src": "/music/beautiful-in-white.m4a"
+    },
+    {
+      "id": "a-thousand-years",
+      "title": "A Thousand Years",
+      "by": "Orchestral",
+      "mood": "Romantic",
+      "src": "/music/a-thousand-years.m4a"
+    },
+    {
+      "id": "perfect",
+      "title": "Perfect",
+      "by": "Instrumental",
+      "mood": "Romantic",
+      "src": "/music/perfect.m4a"
+    },
+    {
+      "id": "a-promise-of-tomorrow",
+      "title": "A Promise of Tomorrow",
+      "by": "Instrumental",
+      "mood": "Romantic",
+      "src": "/music/a-promise-of-tomorrow.m4a"
+    },
+    {
+      "id": "wildest-dreams",
+      "title": "Wildest Dreams",
+      "by": "Duomo, string quartet",
+      "mood": "Elegant",
+      "src": "/music/wildest-dreams.m4a"
+    },
+    {
+      "id": "dandelions",
+      "title": "Dandelions",
+      "by": "Violin",
+      "mood": "Soft",
+      "src": "/music/dandelions.m4a"
+    },
+    {
+      "id": "until-i-found-you",
+      "title": "Until I Found You",
+      "by": "Violin",
+      "mood": "Soft",
+      "src": "/music/until-i-found-you.m4a"
+    },
+    {
+      "id": "mehndi-hai-rachnewali",
+      "title": "Mehndi Hai Rachnewali",
+      "by": "Alka Yagnik",
+      "mood": "Mehndi",
+      "src": "/music/mehndi-hai-rachnewali.m4a"
+    },
+    {
+      "id": "mehndi-laga-ke-rakhna",
+      "title": "Mehndi Laga Ke Rakhna",
+      "by": "Lata Mangeshkar, Udit Narayan",
+      "mood": "Mehndi",
+      "src": "/music/mehndi-laga-ke-rakhna.m4a"
+    },
+    {
+      "id": "gud-naalon-ishq-mitha",
+      "title": "Gud Naalon Ishq Mitha",
+      "by": "Punjabi",
+      "mood": "Dholki",
+      "src": "/music/gud-naalon-ishq-mitha.m4a"
+    },
+    {
+      "id": "sadi-gali",
+      "title": "Sadi Gali",
+      "by": "Tanu Weds Manu",
+      "mood": "Dance",
+      "src": "/music/sadi-gali.m4a"
+    },
+    {
+      "id": "navrai-maajhi",
+      "title": "Navrai Maajhi",
+      "by": "English Vinglish",
+      "mood": "Dance",
+      "src": "/music/navrai-maajhi.m4a"
+    },
+    {
+      "id": "holud-bato-mendi-bato",
+      "title": "Holud Bato Mendi Bato",
+      "by": "Traditional",
+      "mood": "Gaye Holud",
+      "src": "/music/holud-bato-mendi-bato.m4a"
+    },
+    {
+      "id": "noya-daman",
+      "title": "Noya Daman",
+      "by": "Muza & Tosiba",
+      "mood": "Biye",
+      "src": "/music/noya-daman.m4a"
+    },
+    {
+      "id": "happy-birthday",
+      "title": "Happy Birthday",
+      "by": "Piano",
+      "mood": "Birthday",
+      "src": "/music/happy-birthday.m4a"
+    }
+  ],
+  "templates": [
+    {
+      "id": "emerald-nikah",
+      "code": "EN-03",
+      "name": "Emerald Nikah",
+      "tagline": "Mughal arch doors and glowing lanterns",
+      "description": "Arched jali doors swing open under the stars. Tap the lantern to light it and reveal the date. Elegant emerald and champagne gold.",
+      "style": "Elegant, for Nikah and Walima",
+      "category": "Elegant",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#0d3b30",
+        "#c9a34e",
+        "#f4e2a8",
+        "#fbf7ec"
+      ],
+      "palettes": [
+        {
+          "id": "emerald",
+          "name": "Emerald & Gold",
+          "colors": [
+            "#0d3b30",
+            "#c9a34e",
+            "#f4e2a8",
+            "#fbf7ec"
+          ]
+        },
+        {
+          "id": "midnight",
+          "name": "Midnight & Gold",
+          "colors": [
+            "#0d1b3b",
+            "#c9a34e",
+            "#f4e2a8",
+            "#fbf7ec"
+          ],
+          "shift": [
+            {
+              "from": 166,
+              "to": 222,
+              "range": 40
+            }
+          ]
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon & Gold",
+          "colors": [
+            "#3b0d19",
+            "#c9a34e",
+            "#f4e2a8",
+            "#fbf7ec"
+          ],
+          "shift": [
+            {
+              "from": 166,
+              "to": 345,
+              "range": 40
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Arch doors opening",
+        "Tap-to-light lantern",
+        "Bismillah calligraphy",
+        "Arched photo carousel",
+        "Twinkling stars"
+      ],
+      "price": 1250,
+      "ordersStart": 126,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": true,
+      "added": "2026-11-20",
+      "song": "beautiful-in-white"
+    },
+    {
+      "id": "royal-velvet",
+      "code": "RV-01",
+      "name": "Royal Velvet",
+      "tagline": "A wine-velvet book that opens in 3D",
+      "description": "Guests tap a gold-trimmed velvet book, the cover swings open and rose petals fall. Pull the tassel to unroll the Save the Date scroll.",
+      "style": "Classic, for the Biye and Walima",
+      "category": "Classic",
+      "ceremonies": [
+        "Biye",
+        "Walima",
+        "Nikah"
+      ],
+      "colors": [
+        "#6e1f2f",
+        "#c9a34e",
+        "#f6e3de",
+        "#fbf3ee"
+      ],
+      "palettes": [
+        {
+          "id": "wine",
+          "name": "Wine & Gold",
+          "colors": [
+            "#6e1f2f",
+            "#c9a34e",
+            "#f6e3de",
+            "#fbf3ee"
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Plum & Gold",
+          "colors": [
+            "#5e1f6e",
+            "#c9a34e",
+            "#f6def1",
+            "#fbeeee"
+          ],
+          "shift": [
+            {
+              "from": 348,
+              "to": 288,
+              "range": 42
+            }
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy & Gold",
+          "colors": [
+            "#253968",
+            "#c9a34e",
+            "#f6e3de",
+            "#fbf3ee"
+          ],
+          "shift": [
+            {
+              "from": 348,
+              "to": 222,
+              "range": 42,
+              "sat": 0.85,
+              "maxLight": 0.9
+            }
+          ]
+        }
+      ],
+      "features": [
+        "3D book opening",
+        "Pull-the-tassel scroll",
+        "Bismillah emblem",
+        "Hanging stars & crescents",
+        "Rose petal rain"
+      ],
+      "price": 1250,
+      "ordersStart": 148,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": true,
+      "added": "2026-11-10",
+      "song": "wildest-dreams"
+    },
+    {
+      "id": "holud-utsav",
+      "code": "HU-02",
+      "name": "Holud Utshov",
+      "tagline": "Marigolds, bunting and a wax-sealed envelope",
+      "description": "A bright festive invite: break the wax seal, the card rises out of the envelope and marigolds shower down. Scratch the gold ticket to reveal the date.",
+      "style": "Festive, for Gaye Holud and Mehendi",
+      "category": "Festive",
+      "ceremonies": [
+        "Gaye Holud",
+        "Mehendi"
+      ],
+      "colors": [
+        "#b0154f",
+        "#e09a00",
+        "#f59e0b",
+        "#fff7e3"
+      ],
+      "palettes": [
+        {
+          "id": "magenta",
+          "name": "Magenta & Marigold",
+          "colors": [
+            "#b0154f",
+            "#e09a00",
+            "#f59e0b",
+            "#fff7e3"
+          ]
+        },
+        {
+          "id": "leaf",
+          "name": "Leaf Green & Marigold",
+          "colors": [
+            "#25a14d",
+            "#e09a00",
+            "#f59e0b",
+            "#fff7e3"
+          ],
+          "shift": [
+            {
+              "from": 338,
+              "to": 140,
+              "range": 30,
+              "sat": 0.8
+            }
+          ]
+        },
+        {
+          "id": "violet",
+          "name": "Violet & Marigold",
+          "colors": [
+            "#6615b0",
+            "#e09a00",
+            "#f59e0b",
+            "#fff7e3"
+          ],
+          "shift": [
+            {
+              "from": 338,
+              "to": 272,
+              "range": 30
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Wax-seal envelope",
+        "Scratch-to-reveal date",
+        "Marigold wreath photo frame",
+        "Polaroid story",
+        "Bunting & garlands"
+      ],
+      "price": 1250,
+      "ordersStart": 97,
+      "demoLang": "বাংলা",
+      "package": "wedding",
+      "featured": true,
+      "added": "2026-11-01",
+      "song": "holud-bato-mendi-bato"
+    },
+    {
+      "id": "shamiana",
+      "code": "SH-04",
+      "name": "Shamiana",
+      "tagline": "Pull the rope and the canopy curtains part",
+      "description": "Teal and ivory canopy stripes gather to the sides to reveal the stage, with strings of tuberose and fairy lights. Guests switch the lights on to reveal the date.",
+      "style": "Warm and traditional, for the Biye and Bou Bhat",
+      "category": "Traditional",
+      "ceremonies": [
+        "Biye",
+        "Bou Bhat",
+        "Nikah"
+      ],
+      "colors": [
+        "#0b4a4e",
+        "#e8a23a",
+        "#f7f1e3",
+        "#fbf6ea"
+      ],
+      "palettes": [
+        {
+          "id": "teal",
+          "name": "Teal & Saffron",
+          "colors": [
+            "#0b4a4e",
+            "#e8a23a",
+            "#f7f1e3",
+            "#fbf6ea"
+          ]
+        },
+        {
+          "id": "maroon",
+          "name": "Maroon & Saffron",
+          "colors": [
+            "#4e0b17",
+            "#e8a23a",
+            "#f7f1e3",
+            "#fbf6ea"
+          ],
+          "shift": [
+            {
+              "from": 184,
+              "to": 350,
+              "range": 35
+            }
+          ]
+        },
+        {
+          "id": "royal",
+          "name": "Royal Blue & Saffron",
+          "colors": [
+            "#0b1b4e",
+            "#e8a23a",
+            "#f7f1e3",
+            "#fbf6ea"
+          ],
+          "shift": [
+            {
+              "from": 184,
+              "to": 226,
+              "range": 35
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Canopy curtains that gather open",
+        "Tuberose strings",
+        "Switch-on fairy lights",
+        "Scalloped canopy edge",
+        "Bismillah emblem"
+      ],
+      "price": 1250,
+      "ordersStart": 41,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "noya-daman"
+    },
+    {
+      "id": "nakshi-kantha",
+      "code": "NK-05",
+      "name": "Nakshi Kantha",
+      "tagline": "A hand-stitched quilt that unfolds",
+      "description": "A folded kantha opens flap by flap to show your names among stitched shapla, fish, paisley and boat motifs. Guests tap to stitch the date into place.",
+      "style": "Folk and handmade, for the Gaye Holud and Mehendi",
+      "category": "Folk",
+      "ceremonies": [
+        "Gaye Holud",
+        "Mehendi",
+        "Aqd"
+      ],
+      "colors": [
+        "#1e2b63",
+        "#b8322a",
+        "#e3a21b",
+        "#f7f0e1"
+      ],
+      "palettes": [
+        {
+          "id": "indigo",
+          "name": "Indigo & Red",
+          "colors": [
+            "#1e2b63",
+            "#b8322a",
+            "#e3a21b",
+            "#f7f0e1"
+          ]
+        },
+        {
+          "id": "green",
+          "name": "Bottle Green & Red",
+          "colors": [
+            "#1e6342",
+            "#b8322a",
+            "#e3a21b",
+            "#f7f0e1"
+          ],
+          "shift": [
+            {
+              "from": 229,
+              "to": 152,
+              "range": 35
+            }
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Plum & Red",
+          "colors": [
+            "#591e63",
+            "#b8322a",
+            "#e3a21b",
+            "#f7f0e1"
+          ],
+          "shift": [
+            {
+              "from": 229,
+              "to": 292,
+              "range": 35
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Quilt that unfolds",
+        "Running-stitch motifs",
+        "Stitch-to-reveal date",
+        "Patchwork photo story",
+        "Beautiful in Bangla"
+      ],
+      "price": 1250,
+      "ordersStart": 38,
+      "demoLang": "বাংলা",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "noya-daman"
+    },
+    {
+      "id": "memory-box",
+      "code": "MB-06",
+      "name": "Memory Box",
+      "tagline": "Untie the ribbon, lift the lid, find your years together",
+      "description": "The bow unties, the keepsake box opens and polaroids of the two of you rise out. The date waits in a sealed letter your guests unfold.",
+      "style": "Warm and personal, for anniversaries",
+      "category": "Keepsake",
+      "ceremonies": [
+        "Anniversary",
+        "Milad"
+      ],
+      "colors": [
+        "#22304a",
+        "#e59a9a",
+        "#cdb491",
+        "#fbf7f0"
+      ],
+      "palettes": [
+        {
+          "id": "navy",
+          "name": "Navy & Rose",
+          "colors": [
+            "#22304a",
+            "#e59a9a",
+            "#cdb491",
+            "#fbf7f0"
+          ]
+        },
+        {
+          "id": "forest",
+          "name": "Forest & Rose",
+          "colors": [
+            "#224a36",
+            "#e59a9a",
+            "#cdb491",
+            "#fbf7f0"
+          ],
+          "shift": [
+            {
+              "from": 219,
+              "to": 150,
+              "range": 35
+            }
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Plum & Rose",
+          "colors": [
+            "#4a224a",
+            "#e59a9a",
+            "#cdb491",
+            "#fbf7f0"
+          ],
+          "shift": [
+            {
+              "from": 219,
+              "to": 300,
+              "range": 35
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Keepsake box that opens",
+        "Rising polaroids",
+        "Sealed letter with the date",
+        "Handwritten captions",
+        "Anniversary wording"
+      ],
+      "price": 950,
+      "ordersStart": 24,
+      "demoLang": "English",
+      "package": "anniversary",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "until-i-found-you"
+    },
+    {
+      "id": "candle-wish",
+      "code": "BD-07",
+      "name": "Candle Wish",
+      "tagline": "Blow out the candles to open it",
+      "description": "Guests blow out the candles on the cake to open the invitation, pop a balloon for the date, read your letter, flip six photo memories and see wishes from the family.",
+      "style": "Bright and playful, for birthdays",
+      "category": "Playful",
+      "ceremonies": [
+        "Birthday"
+      ],
+      "colors": [
+        "#3d1f4a",
+        "#ff7a59",
+        "#ffc94d",
+        "#fff8ef"
+      ],
+      "palettes": [
+        {
+          "id": "grape",
+          "name": "Grape & Coral",
+          "colors": [
+            "#3d1f4a",
+            "#ff7a59",
+            "#ffc94d",
+            "#fff8ef"
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy & Coral",
+          "colors": [
+            "#1f2c4a",
+            "#ff7a59",
+            "#ffc94d",
+            "#fff8ef"
+          ],
+          "shift": [
+            {
+              "from": 282,
+              "to": 222,
+              "range": 35
+            }
+          ]
+        },
+        {
+          "id": "teal",
+          "name": "Teal & Coral",
+          "colors": [
+            "#1f474a",
+            "#ff7a59",
+            "#ffc94d",
+            "#fff8ef"
+          ],
+          "shift": [
+            {
+              "from": 282,
+              "to": 185,
+              "range": 35
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Blow out the candles",
+        "Pop-the-balloon date",
+        "A letter from you",
+        "Six flip-over memories",
+        "Wishes from family"
+      ],
+      "price": 800,
+      "ordersStart": 56,
+      "demoLang": "English",
+      "package": "birthday",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "happy-birthday"
+    },
+    {
+      "id": "jharokha",
+      "code": "JH-08",
+      "name": "Jharokha",
+      "tagline": "A haveli's carved windows open one by one",
+      "description": "Lattice shutters swing open across a rose-sandstone haveli front and the windows light up, with your names in the middle one. Guests roll up a bamboo blind to find the date.",
+      "style": "Grand and old-world, for the Nikah and Walima",
+      "category": "Heritage",
+      "ceremonies": [
+        "Nikah",
+        "Walima",
+        "Biye"
+      ],
+      "colors": [
+        "#5c2a1f",
+        "#c8755a",
+        "#d4a24c",
+        "#f8efe6"
+      ],
+      "palettes": [
+        {
+          "id": "sandstone",
+          "name": "Rose Sandstone",
+          "colors": [
+            "#5c2a1f",
+            "#c8755a",
+            "#d4a24c",
+            "#f8efe6"
+          ]
+        },
+        {
+          "id": "blue",
+          "name": "Blue City",
+          "colors": [
+            "#1f3d5c",
+            "#5a88c8",
+            "#d4a24c",
+            "#f8efe6"
+          ],
+          "shift": [
+            {
+              "from": 12,
+              "to": 212,
+              "range": 24,
+              "maxLight": 0.9
+            }
+          ]
+        },
+        {
+          "id": "jade",
+          "name": "Jade Haveli",
+          "colors": [
+            "#255649",
+            "#65bdab",
+            "#d4a24c",
+            "#f8efe6"
+          ],
+          "shift": [
+            {
+              "from": 12,
+              "to": 165,
+              "range": 24,
+              "sat": 0.8,
+              "maxLight": 0.9
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Lattice shutters that open",
+        "Cusped Mughal arches",
+        "Roll-up blind date reveal",
+        "Sandstone and marble",
+        "Bismillah emblem"
+      ],
+      "price": 1250,
+      "ordersStart": 33,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "perfect"
+    },
+    {
+      "id": "purnima",
+      "code": "PU-09",
+      "name": "Purnima",
+      "tagline": "Clouds part and the full moon rises",
+      "description": "A night garden of tuberose under a cloudy sky: guests tap and the clouds drift apart as the moon rises. The date appears in the moon's reflection on a pond of floating candles.",
+      "style": "Quiet and luminous, for an evening Nikah or Walima",
+      "category": "Night",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#121a36",
+        "#e9d9a6",
+        "#f6efd6",
+        "#2b4a86"
+      ],
+      "palettes": [
+        {
+          "id": "midnight",
+          "name": "Midnight Blue",
+          "colors": [
+            "#121a36",
+            "#e9d9a6",
+            "#f6efd6",
+            "#2b4a86"
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Twilight Plum",
+          "colors": [
+            "#271236",
+            "#e9d9a6",
+            "#f6efd6",
+            "#552b86"
+          ],
+          "shift": [
+            {
+              "from": 227,
+              "to": 275,
+              "range": 35
+            }
+          ]
+        },
+        {
+          "id": "teal",
+          "name": "Deep Teal",
+          "colors": [
+            "#123036",
+            "#e9d9a6",
+            "#f6efd6",
+            "#2b8286"
+          ],
+          "shift": [
+            {
+              "from": 227,
+              "to": 190,
+              "range": 35
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Moon rising through clouds",
+        "Tuberose garden",
+        "Reflection date reveal",
+        "Floating candles",
+        "Starlit sections"
+      ],
+      "price": 1250,
+      "ordersStart": 29,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-11-27",
+      "song": "a-promise-of-tomorrow"
+    },
+    {
+      "id": "gulnar",
+      "code": "GU-10",
+      "name": "Gulnar",
+      "tagline": "A rose-painted gatefold tied with ribbon",
+      "description": "An ivory card painted with rose vines, tied with a satin bow and a gold seal. It opens onto a chandelier, a Qur'an verse and the couple seated by a floral arch, with the text appearing page by page.",
+      "style": "Romantic, for Nikah and Walima",
+      "category": "Elegant",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#7a2430",
+        "#b8913f",
+        "#7d8f6c",
+        "#fbf7ef"
+      ],
+      "palettes": [
+        {
+          "id": "garnet",
+          "name": "Garnet & Ivory",
+          "colors": [
+            "#7a2430",
+            "#b8913f",
+            "#7d8f6c",
+            "#fbf7ef"
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Plum & Ivory",
+          "colors": [
+            "#6d247a",
+            "#b8913f",
+            "#7d8f6c",
+            "#fbf7ef"
+          ],
+          "shift": [
+            {
+              "from": 353,
+              "to": 292,
+              "range": 30
+            }
+          ]
+        },
+        {
+          "id": "emerald",
+          "name": "Emerald & Ivory",
+          "colors": [
+            "#2d7153",
+            "#b8913f",
+            "#7d8f6c",
+            "#fbf7ef"
+          ],
+          "shift": [
+            {
+              "from": 353,
+              "to": 155,
+              "range": 30,
+              "sat": 0.8
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Gatefold card with ribbon and seal",
+        "Illustrated couple and floral arch",
+        "Qur'an verse with translation",
+        "Text that appears page by page",
+        "Falling rose petals"
+      ],
+      "price": 1250,
+      "ordersStart": 22,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "until-i-found-you"
+    },
+    {
+      "id": "mehrab",
+      "code": "MH-11",
+      "name": "Mehrab",
+      "tagline": "A carved arch, maroon velvet and a chandelier",
+      "description": "A carved ivory horseshoe arch over maroon velvet. Tap the chandelier: it lowers and lights, the arch glows and the couple walk in. The words fade in one page at a time.",
+      "style": "Grand, for Nikah and Walima",
+      "category": "Heritage",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#5a0f1c",
+        "#d4ae62",
+        "#f0a9b8",
+        "#f6e4c8"
+      ],
+      "palettes": [
+        {
+          "id": "maroon",
+          "name": "Maroon Velvet",
+          "colors": [
+            "#5a0f1c",
+            "#d4ae62",
+            "#f0a9b8",
+            "#f6e4c8"
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy Velvet",
+          "colors": [
+            "#0f265a",
+            "#d4ae62",
+            "#f0a9b8",
+            "#f6e4c8"
+          ],
+          "shift": [
+            {
+              "from": 350,
+              "to": 222,
+              "range": 28,
+              "maxLight": 0.5
+            }
+          ]
+        },
+        {
+          "id": "emerald",
+          "name": "Emerald Velvet",
+          "colors": [
+            "#17533e",
+            "#d4ae62",
+            "#f0a9b8",
+            "#f6e4c8"
+          ],
+          "shift": [
+            {
+              "from": 350,
+              "to": 160,
+              "range": 28,
+              "sat": 0.8,
+              "maxLight": 0.5
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Tap-to-light chandelier",
+        "Carved ivory arch",
+        "Couple walking in",
+        "Text that appears page by page",
+        "Blush florals"
+      ],
+      "price": 1250,
+      "ordersStart": 19,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "a-thousand-years"
+    },
+    {
+      "id": "banafsha",
+      "code": "BF-12",
+      "name": "Banafsha",
+      "tagline": "Wisteria, lilac and a palace sketched in ink",
+      "description": "A cream gatefold under wisteria with a lilac wax seal. Inside, curtains draw back in a scalloped Mughal arch and a palace drawing sketches itself line by line. Palace doors open to show the date.",
+      "style": "Soft pastel, for Nikah and Walima",
+      "category": "Elegant",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#6e5a86",
+        "#b9a3d8",
+        "#cfe5d6",
+        "#faf7f2"
+      ],
+      "palettes": [
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "colors": [
+            "#6e5a86",
+            "#b9a3d8",
+            "#cfe5d6",
+            "#faf7f2"
+          ]
+        },
+        {
+          "id": "blush",
+          "name": "Blush Pink",
+          "colors": [
+            "#865a68",
+            "#d8a3b6",
+            "#cfe5d6",
+            "#faf7f2"
+          ],
+          "shift": [
+            {
+              "from": 268,
+              "to": 342,
+              "range": 40
+            }
+          ]
+        },
+        {
+          "id": "sage",
+          "name": "Sage Green",
+          "colors": [
+            "#617f70",
+            "#abd0bc",
+            "#cfe5d6",
+            "#faf7f2"
+          ],
+          "shift": [
+            {
+              "from": 268,
+              "to": 150,
+              "range": 40,
+              "sat": 0.7
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Gatefold with wax seal",
+        "Palace that draws itself",
+        "Palace doors reveal the date",
+        "Swaying wisteria",
+        "Text that appears page by page"
+      ],
+      "price": 1250,
+      "ordersStart": 17,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "dandelions"
+    },
+    {
+      "id": "darwaza",
+      "code": "DZ-13",
+      "name": "Darwaza",
+      "tagline": "Ivory doors open onto candlelight",
+      "description": "Embossed ivory double doors with gold handles swing open onto an ivory arch: a chandelier, gold candelabras, burgundy and white roses, falling petals and your photo. Light the candles to show the date.",
+      "style": "Classic, for Nikah and Walima",
+      "category": "Classic",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#6b1a2b",
+        "#b8954a",
+        "#d9cfc2",
+        "#fffcf6"
+      ],
+      "palettes": [
+        {
+          "id": "burgundy",
+          "name": "Burgundy & Ivory",
+          "colors": [
+            "#6b1a2b",
+            "#b8954a",
+            "#d9cfc2",
+            "#fffcf6"
+          ]
+        },
+        {
+          "id": "emerald",
+          "name": "Emerald & Ivory",
+          "colors": [
+            "#226347",
+            "#b8954a",
+            "#d9cfc2",
+            "#fffcf6"
+          ],
+          "shift": [
+            {
+              "from": 348,
+              "to": 155,
+              "range": 30,
+              "sat": 0.8,
+              "maxLight": 0.6
+            }
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy & Ivory",
+          "colors": [
+            "#1a336b",
+            "#b8954a",
+            "#d9cfc2",
+            "#fffcf6"
+          ],
+          "shift": [
+            {
+              "from": 348,
+              "to": 222,
+              "range": 30,
+              "maxLight": 0.6
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Opening double doors",
+        "Your photo in the arch",
+        "Tap-to-light candelabras",
+        "Chandelier and falling petals",
+        "Text that appears page by page"
+      ],
+      "price": 1250,
+      "ordersStart": 15,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "a-promise-of-tomorrow"
+    },
+    {
+      "id": "shaam-e-mehndi",
+      "code": "SM-14",
+      "name": "Shaam-e-Mehndi",
+      "tagline": "A watercolour Mehndi night that plays like a film",
+      "description": "Orange and pink drapes, a chandelier and fairy lights over a marigold-and-sunflower stage. The camera moves in as friends apply the bride's mehndi, glowing words drift past, then the details appear by a welcome easel and chhatri signpost.",
+      "style": "Festive, for the Mehndi and Dholki",
+      "category": "Festive",
+      "ceremonies": [
+        "Mehndi",
+        "Dholki"
+      ],
+      "colors": [
+        "#141c33",
+        "#ec3f86",
+        "#f2a72a",
+        "#a8d65a"
+      ],
+      "palettes": [
+        {
+          "id": "navy",
+          "name": "Navy Night",
+          "colors": [
+            "#141c33",
+            "#ec3f86",
+            "#f2a72a",
+            "#a8d65a"
+          ]
+        },
+        {
+          "id": "plum",
+          "name": "Plum Night",
+          "colors": [
+            "#2a1433",
+            "#ec3f86",
+            "#f2a72a",
+            "#a8d65a"
+          ],
+          "shift": [
+            {
+              "from": 225,
+              "to": 285,
+              "range": 25,
+              "maxLight": 0.4
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Drapes that part on tap",
+        "Camera moves through the scene",
+        "Glowing text pages",
+        "Bride and friends illustrated",
+        "Welcome easel and signpost"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "mehndi-hai-rachnewali"
+    },
+    {
+      "id": "gendaphool",
+      "code": "GP-15",
+      "name": "Gendaphool",
+      "tagline": "Marigold canopy, dancing girls and fireworks",
+      "description": "A night garden under strands of marigolds and warm bulbs. A wooden sign swings in with your event, two girls dance between rose bushes, the couple appear in a pink jharokha, fireworks go up and the details glow in gold.",
+      "style": "Festive, for the Mehndi",
+      "category": "Festive",
+      "ceremonies": [
+        "Mehndi",
+        "Dholki"
+      ],
+      "colors": [
+        "#1f3a1a",
+        "#f59e0b",
+        "#e8577e",
+        "#ffe7a6"
+      ],
+      "palettes": [
+        {
+          "id": "garden",
+          "name": "Night Garden",
+          "colors": [
+            "#1f3a1a",
+            "#f59e0b",
+            "#e8577e",
+            "#ffe7a6"
+          ]
+        },
+        {
+          "id": "midnight",
+          "name": "Midnight Blue",
+          "colors": [
+            "#1a2a3a",
+            "#f59e0b",
+            "#e8577e",
+            "#ffe7a6"
+          ],
+          "shift": [
+            {
+              "from": 105,
+              "to": 215,
+              "range": 30,
+              "maxLight": 0.45
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Swinging wooden sign",
+        "Dancing girls and rose bushes",
+        "Couple in a pink jharokha",
+        "Fireworks",
+        "Neon-gold title"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "mehndi-laga-ke-rakhna"
+    },
+    {
+      "id": "jhoola",
+      "code": "JL-16",
+      "name": "Jhoola",
+      "tagline": "Sage, rose and a couple on a swing",
+      "description": "A Dholki card in cream, sage and rose pink. A lace mandala turns behind a sage banner while the couple sway on a jhoola beside garlanded dhols; the banner grows into a tall arch that holds the details.",
+      "style": "Soft, for the Dholki and Mehndi",
+      "category": "Elegant",
+      "ceremonies": [
+        "Dholki",
+        "Mehndi"
+      ],
+      "colors": [
+        "#8f9a72",
+        "#f2709a",
+        "#fbf5e6",
+        "#d9a441"
+      ],
+      "palettes": [
+        {
+          "id": "sage",
+          "name": "Sage & Rose",
+          "colors": [
+            "#8f9a72",
+            "#f2709a",
+            "#fbf5e6",
+            "#d9a441"
+          ]
+        },
+        {
+          "id": "lilac",
+          "name": "Sage & Lilac",
+          "colors": [
+            "#8f9a72",
+            "#b27ad6",
+            "#fbf5e6",
+            "#d9a441"
+          ],
+          "shift": [
+            {
+              "from": 340,
+              "to": 285,
+              "range": 28
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Swaying swing couple",
+        "Turning lace mandala",
+        "Banner that grows into an arch",
+        "Garlanded dhols and chhatris"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "gud-naalon-ishq-mitha"
+    },
+    {
+      "id": "qubool",
+      "code": "QB-17",
+      "name": "Qubool",
+      "tagline": "A carved arch, two hands and \"Qubool hai\"",
+      "description": "Sheer curtains open inside a carved sandstone Mughal arch. Bismillah glows in a ring, the verse writes itself, two hennaed hands meet at \"Qubool hai\" and the couple walk in. Then a carved invitation card, a calendar with the day circled and a closing dua.",
+      "style": "Elegant, for the Nikah",
+      "category": "Heritage",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#c4ab88",
+        "#f6e6cf",
+        "#f19fb5",
+        "#6e5536"
+      ],
+      "palettes": [
+        {
+          "id": "sandstone",
+          "name": "Sandstone",
+          "colors": [
+            "#c4ab88",
+            "#f6e6cf",
+            "#f19fb5",
+            "#6e5536"
+          ]
+        }
+      ],
+      "features": [
+        "Curtains open in a carved arch",
+        "Verse that writes itself",
+        "Hands meeting at Qubool hai",
+        "Calendar with the day circled",
+        "Closing dua"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "a-thousand-years"
+    },
+    {
+      "id": "lifafa",
+      "code": "LF-18",
+      "name": "Lifafa",
+      "tagline": "A red damask envelope with a wax seal",
+      "description": "Break the wax seal on a deep-red damask envelope. The flap lifts on a garden where the couple stand under a great arch of roses, then ivory cards edged in gold flourishes slide up: the Nikah, then the reception.",
+      "style": "Classic, for the Nikah and Reception",
+      "category": "Classic",
+      "ceremonies": [
+        "Nikah",
+        "Walima",
+        "Reception"
+      ],
+      "colors": [
+        "#8e1420",
+        "#b8954a",
+        "#fffaf0",
+        "#f5a9be"
+      ],
+      "palettes": [
+        {
+          "id": "oxblood",
+          "name": "Oxblood & Gold",
+          "colors": [
+            "#8e1420",
+            "#b8954a",
+            "#fffaf0",
+            "#f5a9be"
+          ]
+        },
+        {
+          "id": "emerald",
+          "name": "Emerald & Gold",
+          "colors": [
+            "#14603a",
+            "#b8954a",
+            "#fffaf0",
+            "#f5a9be"
+          ],
+          "shift": [
+            {
+              "from": 355,
+              "to": 150,
+              "range": 18,
+              "maxLight": 0.55
+            }
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy & Gold",
+          "colors": [
+            "#1a2e6b",
+            "#b8954a",
+            "#fffaf0",
+            "#f5a9be"
+          ],
+          "shift": [
+            {
+              "from": 355,
+              "to": 225,
+              "range": 18,
+              "maxLight": 0.55
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Wax-seal envelope opening",
+        "Couple under a rose arch",
+        "Gold-flourish cards",
+        "Nikah and reception cards"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "wildest-dreams"
+    },
+    {
+      "id": "gulabi",
+      "code": "GB-19",
+      "name": "Gulabi",
+      "tagline": "Blush voile, candles and a ribboned card",
+      "description": "An embossed blush card tied with satin ribbon and a bow seal. Inside, white voile and tiny lights under a ceiling of roses: the couple sit either side of a floral arch among candles, then stand together at \"Qubool hai\". A blush arch holds the invitation and a calendar with a beating heart.",
+      "style": "Romantic, for the Nikah",
+      "category": "Elegant",
+      "ceremonies": [
+        "Nikah",
+        "Walima"
+      ],
+      "colors": [
+        "#f8eeee",
+        "#c45d7c",
+        "#ecbec8",
+        "#c49a7a"
+      ],
+      "palettes": [
+        {
+          "id": "blush",
+          "name": "Blush",
+          "colors": [
+            "#f8eeee",
+            "#c45d7c",
+            "#ecbec8",
+            "#c49a7a"
+          ]
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac",
+          "colors": [
+            "#f3eef8",
+            "#8a5dc4",
+            "#d4c0ec",
+            "#c49a7a"
+          ],
+          "shift": [
+            {
+              "from": 345,
+              "to": 275,
+              "range": 30
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Ribbon and bow-seal opening",
+        "Seated couple and floral arch",
+        "Candles and fairy lights",
+        "Calendar with a beating heart",
+        "Thank-you page"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "perfect"
+    },
+    {
+      "id": "dholak",
+      "code": "DK-20",
+      "name": "Dholak",
+      "tagline": "Yellow curtains, dhols and a glitter ring",
+      "description": "Marigold-yellow curtains part on a dark-green stage under a fringe of marigolds and bells. Dhols and bowls of haldi and henna sit on the boards, and a ring of glitter changes its words: you're invited, the ceremony, the couple, the details.",
+      "style": "Festive, for the Mehndi",
+      "category": "Festive",
+      "ceremonies": [
+        "Mehndi",
+        "Gaye Holud"
+      ],
+      "colors": [
+        "#10301c",
+        "#f6c21c",
+        "#e2266b",
+        "#b5651d"
+      ],
+      "palettes": [
+        {
+          "id": "green",
+          "name": "Bottle Green",
+          "colors": [
+            "#10301c",
+            "#f6c21c",
+            "#e2266b",
+            "#b5651d"
+          ]
+        },
+        {
+          "id": "royal",
+          "name": "Royal Blue",
+          "colors": [
+            "#10203a",
+            "#f6c21c",
+            "#e2266b",
+            "#b5651d"
+          ],
+          "shift": [
+            {
+              "from": 140,
+              "to": 220,
+              "range": 30,
+              "maxLight": 0.45
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Curtains that part on tap",
+        "Spinning glitter ring",
+        "Dhols, haldi and henna",
+        "Couple and welcome signpost"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "navrai-maajhi"
+    },
+    {
+      "id": "mayoon",
+      "code": "MY-21",
+      "name": "Mayoon",
+      "tagline": "Golden hour, lanterns and a flower swing",
+      "description": "Golden-hour bokeh under a canopy of leaves, yellow blooms, beads and swaying lanterns. The bride sits on a flower swing in haldi yellow; her name rises in gold, the event in green, then the day, time and place.",
+      "style": "Bright, for the Mayoon and Haldi",
+      "category": "Festive",
+      "ceremonies": [
+        "Mayoon",
+        "Gaye Holud",
+        "Haldi"
+      ],
+      "colors": [
+        "#fbf1d2",
+        "#f5d66a",
+        "#2f6b2a",
+        "#c99a1c"
+      ],
+      "palettes": [
+        {
+          "id": "gold",
+          "name": "Golden Hour",
+          "colors": [
+            "#fbf1d2",
+            "#f5d66a",
+            "#2f6b2a",
+            "#c99a1c"
+          ]
+        }
+      ],
+      "features": [
+        "Floating golden bokeh",
+        "Swaying lanterns",
+        "Bride on a flower swing",
+        "Gold and green titles"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "holud-bato-mendi-bato"
+    },
+    {
+      "id": "dulha",
+      "code": "DL-22",
+      "name": "Dulha",
+      "tagline": "The groom's Mehndi, with dhol and marigolds",
+      "description": "For the groom's side. Yellow curtains frame a wooden stage where the groom dances beside a dhol and bowls of haldi; then it melts into deep green under marigold bunting and jasmine strings, an orange mandala turns and the details appear beside a welcome signpost.",
+      "style": "Festive, for the groom's Mehndi",
+      "category": "Festive",
+      "ceremonies": [
+        "Mehndi",
+        "Gaye Holud"
+      ],
+      "colors": [
+        "#1d4a26",
+        "#f6c21c",
+        "#d9822b",
+        "#e2266b"
+      ],
+      "palettes": [
+        {
+          "id": "green",
+          "name": "Leaf Green",
+          "colors": [
+            "#1d4a26",
+            "#f6c21c",
+            "#d9822b",
+            "#e2266b"
+          ]
+        },
+        {
+          "id": "navy",
+          "name": "Navy",
+          "colors": [
+            "#1a2a4a",
+            "#f6c21c",
+            "#d9822b",
+            "#e2266b"
+          ],
+          "shift": [
+            {
+              "from": 130,
+              "to": 220,
+              "range": 30,
+              "maxLight": 0.45
+            }
+          ]
+        }
+      ],
+      "features": [
+        "Curtains that part on tap",
+        "Dancing groom",
+        "Turning mandala",
+        "Marigold bunting and jasmine strings",
+        "Welcome signpost"
+      ],
+      "price": 1250,
+      "ordersStart": 0,
+      "demoLang": "English",
+      "package": "wedding",
+      "featured": false,
+      "added": "2026-12-03",
+      "song": "sadi-gali"
+    }
+  ]
+}

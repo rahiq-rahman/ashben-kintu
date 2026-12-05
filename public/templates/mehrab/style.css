@@ -1,0 +1,99 @@
+/* Mehrab — maroon velvet, carved ivory, blush flowers, gold */
+.t-mehrab {
+  --paper: #3d0a13;
+  --paper-2: #521220;
+  --accent: #f6e4c8;
+  --ink: #f6e9dc;
+  --muted: #d9b9ae;
+  --gold: #d4ae62;
+  --gold-2: #f3dcb0;
+  --card: #4d1019;
+  --btn-bg: #d4ae62;
+  --btn-ink: #3d0a13;
+  --font-script: "Great Vibes", cursive;
+  --velvet: radial-gradient(120% 70% at 50% 30%, #7c1828 0%, #5a0f1c 45%, #34070f 100%);
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 22px, rgba(255,255,255,.025) 22px 24px, transparent 24px 46px), var(--velvet) fixed, #3d0a13;
+}
+.t-mehrab #loader { background: #3d0a13; }
+.t-mehrab #loader .loader-text { color: var(--gold-2); }
+
+/* ---------- velvet & arch ---------- */
+.mh-scene, .mh-hero { position: relative; overflow: hidden; }
+.mh-scene { position: absolute; inset: 0; transition: opacity .8s ease; }
+.mh-scene.gone { opacity: 0; }
+.mh-velvet { position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 3px, transparent 3px 26px, rgba(255,255,255,.04) 26px 29px, transparent 29px 52px), var(--velvet); }
+.mh-glow { position: absolute; left: 50%; top: 16%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; opacity: .15; transition: opacity 1.4s ease;
+  background: radial-gradient(circle, rgba(255,221,160,.55) 0%, rgba(255,200,140,.15) 45%, transparent 70%); pointer-events: none; }
+.mh-glow.on, .lit .mh-glow { opacity: 1; }
+.mh-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; z-index: 4; pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(0,0,0,.5)); }
+.mh-flowers { position: absolute; bottom: -30px; width: 190px; z-index: 5; pointer-events: none; }
+.mh-flowers.f-l { left: -54px; transform: rotate(10deg); }
+.mh-flowers.f-r { right: -54px; transform: scaleX(-1) rotate(10deg); }
+
+/* ---------- chandelier ---------- */
+.mh-chand-wrap { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; pointer-events: none; transform: translateY(-70px); transition: transform 1.6s cubic-bezier(.3,1.25,.4,1); }
+.mh-chand-wrap.on, .lit .mh-chand-wrap { transform: translateY(0); }
+.mh-chand-wrap .chand { --chand-w: 150px; width: var(--chand-w); margin-top: 96px; filter: brightness(.6) saturate(.7); transition: filter 1s ease; }
+.mh-chand-wrap.on .chand, .lit .mh-chand-wrap .chand { filter: brightness(1.05) drop-shadow(0 0 14px rgba(255,214,140,.75)); }
+.mh-chand-wrap .chand .flame { opacity: 0; }
+.mh-chand-btn { border: 0; padding: 0; background: none; cursor: pointer; display: block; pointer-events: auto; }
+.mh-scene:not(.lit) .mh-chand-btn { animation: mh-nudge 2.2s ease-in-out infinite; }
+@keyframes mh-nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.mh-scene .na-hint { --hint: var(--gold-2); z-index: 6; bottom: max(40px, 6svh); }
+
+/* ---------- couple walking in, seen from behind ---------- */
+.mh-couple { position: absolute; left: 50%; bottom: 7%; width: min(38vw, 160px); margin-left: calc(min(38vw, 160px) / -2); z-index: 2; opacity: 0;
+  transform: translateY(40px) scale(1.15); transition: opacity 1.4s ease, transform 2s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
+.walk .mh-couple, .mh-couple.in { opacity: 1; transform: none; }
+.mh-hero .mh-couple { width: min(30vw, 128px); margin-left: calc(min(30vw, 128px) / -2); bottom: 5%; animation: mh-couple-in 2s cubic-bezier(.2,.7,.2,1) .4s both; }
+@keyframes mh-couple-in { from { opacity: 0; transform: translateY(30px) scale(1.1); } }
+.mh-intro-names { position: absolute; left: 0; right: 0; top: 46%; z-index: 2; display: flex; flex-direction: column; align-items: center; font-family: var(--font-script);
+  font-size: 46px; line-height: 1.05; color: var(--gold-2); opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease .5s, transform 1.2s ease .5s; }
+.mh-intro-names i { font-family: var(--font-display); font-size: 22px; color: var(--gold); }
+.lit .mh-intro-names { opacity: 1; transform: none; }
+body[data-lang="bn"] .mh-intro-names, body[data-lang="hi"] .mh-intro-names { font-family: var(--font-display); font-size: 36px; }
+
+/* ---------- hero ---------- */
+.mh-hero { --copy-top: max(250px, 31svh); --pg-h: 250px; }
+.mh-hero .na-copy { z-index: 3; padding-left: 60px; padding-right: 60px; }
+.mh-hero .pg { --pg-ink: #f8ead2; --pg-soft: #e0c6b6; }
+.mh-hero .pg-name { color: var(--gold-2); }
+.mh-hero .na-ar { color: var(--gold-2); }
+.mh-hero .emblem { color: var(--gold-2); }
+
+/* ---------- save the date ---------- */
+.mh-std { position: relative; display: flex; flex-direction: column; align-items: center; }
+.mh-std-chand { position: relative; z-index: 2; border: 0; background: none; padding: 0; cursor: pointer; }
+.mh-std-chand .chand { --chand-w: 120px; filter: brightness(.6) saturate(.7); transition: filter .8s ease; }
+.mh-std-chand .chand .flame { opacity: 0; transition: opacity .6s; }
+.mh-std.lit .mh-std-chand .chand { filter: drop-shadow(0 0 14px rgba(255,214,140,.8)); }
+.mh-std.lit .chand .flame, .mh-chand-wrap.on .chand .flame, .lit .mh-chand-wrap .chand .flame { opacity: 1; }
+.mh-std-rays { position: absolute; top: 20px; left: 50%; width: 380px; height: 380px; margin-left: -190px; border-radius: 50%; opacity: 0; transition: opacity 1s ease;
+  background: radial-gradient(circle, rgba(255,214,140,.35), transparent 65%); pointer-events: none; }
+.mh-std.lit .mh-std-rays { opacity: 1; }
+.mh-std-arch { position: relative; margin-top: 8px; width: min(78vw, 290px); padding: 60px 20px 30px; text-align: center;
+  border-radius: 50% 50% 14px 14px / 30% 30% 14px 14px; background: rgba(255,240,220,.05); border: 1.5px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(61,10,19,.8), 0 0 0 7px rgba(212,174,98,.5);
+  opacity: .15; filter: blur(4px); transform: translateY(10px); transition: opacity 1s ease .3s, filter 1s ease .3s, transform 1s ease .3s; }
+.mh-std.lit .mh-std-arch { opacity: 1; filter: none; transform: none; }
+.t-mehrab .date-week, .t-mehrab .date-day, .t-mehrab .date-month { color: #f8ead2; }
+.t-mehrab .std-hint { color: var(--gold-2); }
+.t-mehrab .cd-cell { background: rgba(255,255,255,.05); border-color: rgba(212,174,98,.45); }
+
+/* ---------- reception ---------- */
+.t-mehrab .na-reception { --rc-bg: linear-gradient(180deg, #f7efe2, #eadcc4); --rc-ink: #4a0d17; --rc-edge: #f3e8d6; }
+.t-mehrab .na-reception .rc-place, .t-mehrab .na-reception .rc-dress { color: #6b3a3a; }
+.na-reception .mh-flowers { width: 150px; bottom: auto; top: -36px; opacity: 0; transition: opacity 1s ease, transform 1.4s cubic-bezier(.2,.9,.2,1.1); }
+.na-reception .mh-flowers.rc-l { left: -46px; transform: translateX(-30px) rotate(160deg); }
+.na-reception .mh-flowers.rc-r { right: -46px; transform: translateX(30px) scaleX(-1) rotate(160deg); }
+.na-reception.bloomed .mh-flowers { opacity: 1; }
+.na-reception.bloomed .mh-flowers.rc-l { transform: rotate(160deg); }
+.na-reception.bloomed .mh-flowers.rc-r { transform: scaleX(-1) rotate(160deg); }
+
+/* ---------- closing ---------- */
+.closing-chand { --chand-w: 110px; display: block; margin: -40px auto 10px; filter: drop-shadow(0 0 12px rgba(255,214,140,.6)); }
+.t-mehrab .closing-msg { color: #f8ead2; }
+.t-mehrab .closing .emblem { color: var(--gold-2); }
+.mh-hero .na-ar { font-size: 26px; }

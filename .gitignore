@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.env
+.DS_Store
+
+# Raw song sources (the site uses public/music)
+songs/

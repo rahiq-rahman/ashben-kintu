@@ -1,0 +1,82 @@
+/* Dulha: leaf green, marigold yellow, haldi orange, dhol red, jasmine white */
+.t-dulha {
+  --paper: #1d4a26;
+  --paper-2: #225530;
+  --accent: #ffe08a;
+  --ink: #fbf6e6;
+  --muted: #d0e0c4;
+  --gold: #f6c21c;
+  --gold-2: #ffe7a0;
+  --card: #225530;
+  --btn-bg: #f6c21c;
+  --btn-ink: #1d4a26;
+  --font-script: "Sacramento", "Great Vibes", cursive;
+  --green: radial-gradient(60% 45% at 50% 40%, #2a6234, #1d4a26 60%, #14361b), repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.03) 0 1px, transparent 1px 5px);
+  background: var(--green) fixed, #1d4a26;
+}
+.t-dulha #loader { background: #1d4a26; }
+.t-dulha #loader .loader-text { color: var(--gold-2); }
+.dl-green { position: absolute; inset: 0; background: var(--green); }
+
+/* ---------- step 1: the room ---------- */
+.dl-room { inset: 0; z-index: 5; transition: opacity 1.6s ease, transform 2s ease; }
+.dl-wall { position: absolute; inset: 0; background: linear-gradient(180deg, #2f6b36, #1f5028); }
+.dl-pillar { position: absolute; top: 8%; height: 62%; width: 9%; } .dl-pillar.l { left: 22%; } .dl-pillar.r { right: 22%; }
+.dl-cur { position: absolute; top: 0; height: 80%; width: 40%; } .dl-cur.l { left: -4%; } .dl-cur.r { right: -4%; transform: scaleX(-1); }
+.dl-rfringe { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 11%; object-fit: cover; object-position: top; }
+.dl-boards { position: absolute; left: 0; right: 0; bottom: 0; height: 24%;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 50px), linear-gradient(180deg, #d4a060, #b07a3c 60%, #8a5a26); }
+.dl-boards::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 12px; background: #c9a12a; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.dl-groom { position: absolute; left: 30%; width: 40%; bottom: 17%; aspect-ratio: 120 / 220; }
+.dl-groom > svg { animation: gp-bob 1.2s ease-in-out infinite; }
+.dl-groom .arms { transform-origin: 50% 30%; transform-box: view-box; animation: dl-arms 1.2s ease-in-out infinite; }
+@keyframes gp-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes dl-arms { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.dl-dhol { position: absolute; left: 2%; bottom: 6%; width: 36%; }
+.dl-plates { position: absolute; right: 0; bottom: 4%; width: 56%; }
+.dl-stage[data-step="invite"] .dl-room { opacity: 0; transform: scale(1.08); pointer-events: none; }
+
+/* ---------- step 2: green ---------- */
+.dl-top { left: 0; right: 0; top: 0; height: 30%; z-index: 3; }
+.dl-bunting { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 30%; object-fit: cover; object-position: top; z-index: 2; }
+.dl-jasmine { position: absolute; inset: 0; opacity: .7; }
+.dl-mandala { left: 50%; top: 40%; width: 300px; height: 300px; margin: -150px 0 0 -150px; opacity: .55; z-index: 1; }
+.dl-mandala > svg { animation: jh-spin 60s linear infinite; }
+@keyframes jh-spin { to { transform: rotate(360deg); } }
+.dl-g { bottom: 0; width: 9%; z-index: 3; } .dl-g.g1 { left: 6%; height: 34%; } .dl-g.g2 { left: 15%; height: 27%; }
+.dl-sign { right: 5%; bottom: 3%; width: 120px; z-index: 3; }
+.dl-sign .ma-sp-board { font-family: "Dancing Script", cursive; font-weight: 600; font-size: 15px; }
+
+.dl-stage { --copy-top: 11%; --pg-h: 200px; }
+.dl-stage[data-step="invite"] { --copy-top: 22%; }
+.dl-stage .na-copy { padding: 0 34px; }
+.dl-stage .na-dots { display: none; }
+.dl-stage .pg-hon { color: #fffaf0; font-size: clamp(54px, 16vw, 70px); text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.dl-join { font-family: var(--font-display); font-size: 17px; color: #fbf6e6; }
+.dl-title { font-family: "Great Vibes", cursive; font-size: clamp(42px, 13vw, 54px); line-height: 1.05; color: #fffaf0; }
+.dl-of { font-family: "Great Vibes", cursive; font-size: 24px; color: #fbf6e6; }
+.dl-name { font-family: var(--font-display); font-weight: 600; font-size: 28px; color: #fffaf0; }
+body[data-lang="bn"] .dl-title, body[data-lang="hi"] .dl-title { font-family: var(--font-display); font-size: 34px; }
+.dl-pill { display: inline-block; margin: 10px 0 6px !important; padding: 3px 14px; border-radius: 4px; background: #f6c21c; color: #1d4a26; font-weight: 600; font-size: 13px; }
+.dl-det { font-weight: 500; font-size: 15px; color: #fbf6e6; }
+
+/* ---------- intro ---------- */
+.dl-intro { --intro-bg: var(--green); --hint: #fff6d0; }
+.dl-ifringe { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 11%; object-fit: cover; object-position: top; z-index: 5; }
+.dl-intro-t { position: absolute; left: 0; right: 0; top: 38%; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; transition: opacity .6s; }
+.dl-intro-t p { margin: 0; font-family: var(--font-script); font-size: 72px; line-height: 1; color: #fffaf0; text-shadow: 0 3px 12px rgba(120,60,0,.6); }
+.dl-intro-t i { font-family: var(--font-caps); font-style: normal; letter-spacing: .4em; text-transform: uppercase; color: #fffaf0; text-shadow: 0 2px 8px rgba(120,60,0,.6); }
+.dl-intro.opening .dl-intro-t { opacity: 0; }
+
+/* ---------- sections ---------- */
+.dl-std { position: relative; width: 300px; height: 300px; margin: 0 auto; display: grid; place-items: center; }
+.dl-std-m { position: absolute; inset: 0; opacity: .5; }
+.dl-std-m > svg { animation: jh-spin 60s linear infinite; }
+.dl-std-in { position: relative; }
+.t-dulha .date-day, .t-dulha .date-month, .t-dulha .date-week { color: #fffaf0; }
+.t-dulha .sec-title { color: #ffe08a; }
+.t-dulha .cd-cell { background: rgba(255,255,255,.05); border-color: rgba(246,194,28,.45); }
+.t-dulha .na-reception { --rc-bg: var(--green); --rc-ink: #fbf6e6; --rc-edge: #1d4a26; padding-top: 100px; }
+.dl-rc { left: 0; right: 0; top: 0; width: 100%; height: 70px; object-fit: cover; object-position: top; }
+.dl-close-dhol { width: 150px; margin: -40px auto 10px; }
+.t-dulha .closing-msg { color: #fbf6e6; }

@@ -1,0 +1,83 @@
+/* Gulnar — ivory paper, garnet roses, sage leaves, antique gold */
+.t-gulnar {
+  --paper: #fbf7ef;
+  --paper-2: #f1e8d8;
+  --accent: #7a2430;
+  --ink: #3b2a26;
+  --muted: #7d6a5f;
+  --gold: #b8913f;
+  --gold-2: #ecd9a4;
+  --card: #fffdf8;
+  --btn-bg: #7a2430;
+  --btn-ink: #fbf3e4;
+  --sage: #7d8f6c;
+  --font-script: "Great Vibes", cursive;
+  background: radial-gradient(120% 60% at 50% 0%, #fffdf8 0%, var(--paper) 60%, #f6efe2 100%) fixed, var(--paper);
+}
+.t-gulnar #loader { background: var(--paper); }
+.t-gulnar #loader .loader-text { color: var(--accent); }
+
+/* ---------- intro: the gatefold ---------- */
+.gl-gate { background: radial-gradient(circle at 50% 40%, #f6efe3 0%, #e9dfcd 60%, #d9ccb5 100%); --hint: var(--accent); }
+.gl-gate .gl-roses { position: absolute; width: 230px; pointer-events: none; opacity: .9; }
+.gate-c1 { left: -60px; top: -40px; transform: rotate(160deg); }
+.gate-c2 { right: -60px; bottom: -30px; transform: rotate(-20deg); }
+.gl-peek { display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #fffdf8, #f3ebdc); }
+.gl-peek-names { display: flex; flex-direction: column; align-items: center; font-family: var(--font-script); font-size: 40px; line-height: 1.1; color: var(--accent); }
+.gl-peek-names i { font-family: var(--font-display); font-size: 20px; color: var(--gold); }
+.gl-gate .face { background-size: 170px 198px, cover; border: 1px solid #e3d6bf; }
+.gl-band { background: linear-gradient(180deg, #fffdf8, #efe5d3 55%, #d8c9ae); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.gl-band::before, .gl-band::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: #d2c2a6; }
+.gl-band::before { top: 4px; } .gl-band::after { bottom: 4px; }
+.gl-gate .na-bow { width: 220px; margin: -96px 0 0 -110px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+.gl-gate .na-seal { margin-top: -4px; }
+
+/* ---------- hero: the page inside ---------- */
+.gl-hero { background: radial-gradient(90% 55% at 50% 30%, #fffdf8 0%, #f8f1e4 60%, #efe4cf 100%); --copy-top: max(150px, 19svh); --pg-h: 260px; }
+.gl-edge { position: absolute; top: 0; bottom: 0; width: 38px; background-size: 60px 70px; background-repeat: repeat-y; opacity: .8; z-index: 1; }
+.gl-edge.l { left: 0; background-position: -14px 0; }
+.gl-edge.r { right: 0; background-position: -8px 30px; transform: scaleX(-1); }
+.gl-frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.gl-frame .gl-roses { position: absolute; width: 170px; }
+.c-tl { left: -54px; top: -46px; transform: rotate(150deg); }
+.c-tr { right: -54px; top: -46px; transform: rotate(-150deg) scaleX(-1); }
+.c-tm { display: none; }
+.c-bl { left: -66px; bottom: -40px; transform: rotate(20deg); width: 150px !important; }
+.c-br { right: -66px; bottom: -40px; transform: scaleX(-1) rotate(20deg); width: 150px !important; }
+.gl-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; }
+.gl-top .chand { --chand-w: 132px; width: var(--chand-w); margin-top: -18px; filter: drop-shadow(0 8px 14px rgba(120,90,40,.25)); }
+.gl-stage { position: absolute; left: 0; right: 0; bottom: 0; height: min(38svh, 330px); z-index: 3; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+.gl-stage img { display: block; height: auto; }
+.gl-arch { width: 40%; max-width: 170px; margin: 0 -9%; position: relative; z-index: 0; animation: gl-rise 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.gl-bride, .gl-groom { position: relative; z-index: 1; width: 36%; max-width: 156px; animation: gl-in 1.4s cubic-bezier(.2,.8,.2,1) .5s both; }
+.gl-groom { --from: 30px; }
+.gl-bride { --from: -30px; }
+@keyframes gl-in { from { opacity: 0; transform: translateX(var(--from)); } }
+@keyframes gl-rise { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+.gl-hero .na-pages-wrap { max-width: 320px; }
+.gl-hero .pg { --pg-ink: var(--accent); }
+
+/* ---------- save the date: card tied with ribbon ---------- */
+.gl-card { position: relative; margin: 0 auto; width: min(80vw, 300px); min-height: 340px; border-radius: 8px; overflow: hidden; background: var(--card);
+  box-shadow: 0 0 0 1px #e3d6bf, 0 0 0 8px var(--card), 0 0 0 9px color-mix(in srgb, var(--gold) 55%, transparent), 0 30px 50px -30px rgba(90,50,30,.45); }
+.gl-card-in { position: relative; display: grid; place-content: center; gap: 2px; min-height: 340px; padding: 30px 20px; text-align: center; }
+.gl-card-cover { position: absolute; inset: 0; background-size: 170px 198px, cover; transition: transform 1.2s cubic-bezier(.6,0,.2,1) .25s, opacity 1s ease .4s; }
+.gl-card.open .gl-card-cover { transform: translateY(-104%); opacity: 0; }
+.gl-tie { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; z-index: 2; transition: opacity .6s ease, transform .8s ease; }
+.gl-tie-band { position: absolute; left: 0; right: 0; top: 50%; height: 30px; margin-top: -15px; background: linear-gradient(180deg, #fffdf8, #efe5d3 55%, #d8c9ae); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.gl-tie .na-seal { animation: seal-pulse 2.4s ease-in-out infinite; }
+.gl-card.open .gl-tie { opacity: 0; transform: scale(1.2); pointer-events: none; }
+
+/* ---------- reception ---------- */
+.t-gulnar .na-reception { --rc-bg: radial-gradient(120% 80% at 50% 0%, #9a3442 0%, #7a2430 45%, #4f1219 100%); --rc-ink: #fbf0dd; --rc-edge: #7a2430; }
+.t-gulnar .na-reception .rc-note { color: var(--gold-2); }
+.na-reception .gl-roses { width: 150px; top: -40px; opacity: 0; }
+.na-reception .rc-l { left: -40px; transform: translate(-40px, -30px) rotate(150deg); }
+.na-reception .rc-r { right: -40px; transform: translate(40px, -30px) rotate(-150deg) scaleX(-1); }
+.na-reception.bloomed .gl-roses { opacity: 1; }
+.na-reception.bloomed .rc-l { transform: rotate(150deg); }
+.na-reception.bloomed .rc-r { transform: rotate(-150deg) scaleX(-1); }
+
+/* ---------- closing ---------- */
+.t-gulnar .closing { background: linear-gradient(180deg, transparent, #f3eadb); }
+.closing-chand { --chand-w: 110px; display: block; margin: -40px auto 10px; }

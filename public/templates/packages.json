@@ -1,0 +1,189 @@
+{
+  "packages": [
+    {
+      "id": "wedding",
+      "tag": "Wedding",
+      "name": "Wedding Invitation",
+      "tagline": "Up to 6 events, all included",
+      "price": 1250,
+      "advance": 500,
+      "accent": "#f2a516",
+      "soft": "#fff1d6",
+      "features": [
+        "Gaye Holud, Biye, Bou-bhat, and more.",
+        "A cinematic tap-to-open cover.",
+        "Countdown, maps, and calendar links.",
+        "Soft music after the opening.",
+        "Headings in Bangla or English.",
+        "Guest RSVP with a live head count."
+      ],
+      "compare": {
+        "events": "Up to 6",
+        "opening": true,
+        "photos": true,
+        "countdown": true,
+        "maps": true,
+        "rsvp": true,
+        "letter": false,
+        "wishes": false,
+        "music": true,
+        "language": "বাংলা or English headings",
+        "preview": true,
+        "updates": true,
+        "online": "6 months"
+      }
+    },
+    {
+      "id": "birthday",
+      "tag": "Birthday",
+      "name": "Birthday Invitation",
+      "tagline": "One joyful page for one special person",
+      "price": 800,
+      "advance": 300,
+      "accent": "#f6d27a",
+      "soft": "#fff7dc",
+      "features": [
+        "Your photos as die-cut sticker cut-outs.",
+        "A long letter and six tappable memories.",
+        "Countdown to the big day.",
+        "Wishes from friends and family.",
+        "Bangla and English, soft music.",
+        "Guest RSVP so you know who is coming."
+      ],
+      "compare": {
+        "events": "1",
+        "opening": true,
+        "photos": true,
+        "countdown": true,
+        "maps": false,
+        "rsvp": true,
+        "letter": true,
+        "wishes": true,
+        "music": true,
+        "language": "বাংলা and English",
+        "preview": true,
+        "updates": true,
+        "online": "6 months"
+      }
+    },
+    {
+      "id": "anniversary",
+      "tag": "Anniversary",
+      "name": "Anniversary Invitation",
+      "tagline": "For the years together",
+      "price": 950,
+      "advance": 300,
+      "accent": "#7fd3cc",
+      "soft": "#e6f7f5",
+      "features": [
+        "A design made for the two of you.",
+        "Your photos, a letter, and memories.",
+        "Countdown to your day.",
+        "Bangla and English, soft music.",
+        "Guest RSVP so you know who is coming."
+      ],
+      "compare": {
+        "events": "1",
+        "opening": true,
+        "photos": true,
+        "countdown": true,
+        "maps": false,
+        "rsvp": true,
+        "letter": true,
+        "wishes": false,
+        "music": true,
+        "language": "বাংলা and English",
+        "preview": true,
+        "updates": true,
+        "online": "6 months"
+      }
+    },
+    {
+      "id": "custom",
+      "tag": "Custom design",
+      "name": "Custom Design",
+      "tagline": "Your own idea, made for you",
+      "price": null,
+      "advance": 300,
+      "accent": "#b9e0a0",
+      "soft": "#eef8e8",
+      "features": [
+        "Any occasion or theme.",
+        "Your colours and motifs.",
+        "We plan it with you on WhatsApp.",
+        "Bangla and English.",
+        "Guest RSVP if you want it."
+      ],
+      "compare": {
+        "events": "As planned",
+        "opening": "On request",
+        "photos": "On request",
+        "countdown": "On request",
+        "maps": "On request",
+        "rsvp": "On request",
+        "letter": "On request",
+        "wishes": "On request",
+        "music": "On request",
+        "language": "বাংলা and English",
+        "preview": true,
+        "updates": true,
+        "online": "6 months"
+      }
+    }
+  ],
+  "compareRows": [
+    {
+      "key": "language",
+      "label": "Language",
+      "highlight": true
+    },
+    {
+      "key": "events",
+      "label": "Events on one invitation"
+    },
+    {
+      "key": "opening",
+      "label": "Animated tap-to-open cover"
+    },
+    {
+      "key": "photos",
+      "label": "Your photos"
+    },
+    {
+      "key": "countdown",
+      "label": "Countdown to the day"
+    },
+    {
+      "key": "maps",
+      "label": "Venue in Google Maps, add to calendar"
+    },
+    {
+      "key": "rsvp",
+      "label": "Guest RSVP: who is coming and how many"
+    },
+    {
+      "key": "letter",
+      "label": "A letter and tappable memories"
+    },
+    {
+      "key": "wishes",
+      "label": "Wishes from family and friends"
+    },
+    {
+      "key": "music",
+      "label": "Soft music (optional)"
+    },
+    {
+      "key": "preview",
+      "label": "Private preview before sharing"
+    },
+    {
+      "key": "updates",
+      "label": "Changes after sharing, same link"
+    },
+    {
+      "key": "online",
+      "label": "Link stays online"
+    }
+  ]
+}
