@@ -390,4 +390,10 @@
     reception: { enabled: true, date: day(W + 1), time: "20:00", place: "Ruposhi Bangla Ballroom", dress: "Formal", note: "Walima" },
     photos: photos(["Brothers", "Dhol beats", "Yellow day", "The groom", "Celebrate"]),
   });
+
+  // Every demo shows the RSVP form, so visitors see the whole invitation. In a demo the
+  // form answers locally and never posts (core.js treats a missing slug as a demo).
+  for (const k of Object.keys(S)) {
+    S[k].rsvp = Object.assign({ enabled: true, deadline: day(W - 14), maxGuests: 6, askEvents: (S[k].events || []).length > 1 }, S[k].rsvp);
+  }
 })();

@@ -1,14 +1,66 @@
-/* Holud Utshov — marigold, turmeric & magenta. Envelope + wax seal, scratch-to-reveal date. */
+/* Holud Utshov — marigold, turmeric & magenta. Envelope + wax seal, scratch-to-reveal date.
+ *
+ * Real-photo slots (optional). Drop these into  templates/holud-utsav/assets/
+ * and the theme picks them up; any file that is missing falls back to the
+ * built-in drawn/procedural version, so nothing breaks.
+ *   paper.jpg   warm handmade or cotton paper (page background, cards)
+ *   silk.jpg    magenta raw silk or Benarasi texture, close up (envelope, reception card)
+ * Colour palettes (Leaf Green, Violet) recolour the drawn version only, so pick
+ * photos that suit every colourway you sell, or leave silk.jpg out.
+ */
 (function () {
   "use strict";
   const { h, L: labels } = IC;
   const MARI = [IC.art.marigold("#f59e0b", "#ea580c"), IC.art.marigold("#fbbf24", "#d97706"), IC.art.marigold("#fb7185", "#be123c")];
   const flower = (i, cls, style) => IC.img(MARI[i % 3], { class: cls, style });
 
+  // Marigolds and petals only, no confetti.
+  const FALL = ["#f59e0b", "#ea580c", "#fbbf24", "#e11d74"];
+
+  let uid = 0;
+
+  // Mango leaf: shaded blade with a midrib and side veins (a Gaye Holud staple).
+  const LEAF = () => {
+    const g = "lf" + ++uid;
+    return `<svg viewBox="0 0 40 100" aria-hidden="true"><defs>
+        <linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#2f5d1e"/><stop offset=".45" stop-color="#5f9a32"/><stop offset=".55" stop-color="#4f8a2a"/><stop offset="1" stop-color="#244a17"/></linearGradient></defs>
+      <path d="M20 2C33 20 37 52 30 76 26 88 22 95 20 98 18 95 14 88 10 76 3 52 7 20 20 2z" fill="url(#${g})"/>
+      <path d="M20 6V96" stroke="#c9dc8a" stroke-width=".9" opacity=".7"/>
+      <path d="M20 26l9-7M20 40l11-7M20 54l11-6M20 68l9-5M20 26l-9-7M20 40l-11-7M20 54l-11-6M20 68l-9-5" stroke="#c9dc8a" stroke-width=".5" fill="none" opacity=".45"/></svg>`;
+  };
+  const leaf = (cls, style) => h("span", { class: `leaf ${cls}`, svg: LEAF(), style, "aria-hidden": "true" });
+
+  // Alpana motif: a lotus of rice-paste petals with dots, between dotted rules. Static.
+  const ALPANA = () => `<svg viewBox="0 0 220 40" aria-hidden="true">
+      <g fill="#b0154f" opacity=".85">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path transform="rotate(${i * 45} 110 20)" d="M110 4c3 4 3 8 0 11-3-3-3-7 0-11z"/>`).join("")}</g>
+      <circle cx="110" cy="20" r="4" fill="#e09a00"/><circle cx="110" cy="20" r="1.6" fill="#fff7e3"/>
+      <g fill="#e09a00">${Array.from({ length: 9 }, (_, i) => `<circle cx="${14 + i * 8}" cy="20" r="${i % 2 ? 1 : 1.7}"/><circle cx="${206 - i * 8}" cy="20" r="${i % 2 ? 1 : 1.7}"/>`).join("")}</g>
+      <path d="M82 20c4-6 8-6 10 0-2 6-6 6-10 0zM138 20c-4-6-8-6-10 0 2 6 6 6 10 0z" fill="#b0154f" opacity=".7"/></svg>`;
+  const alpana = (cls = "") => h("div", { class: `alpana ${cls}`, svg: ALPANA(), "aria-hidden": "true" });
+
+  // Wax seal: an irregular poured edge, a pressed inner ring.
+  const SEAL = () => {
+    const g = "sw" + ++uid;
+    const pts = Array.from({ length: 22 }, (_, i) => {
+      const a = (i / 22) * Math.PI * 2, r = 46 + [3, -2, 4, 0, -3, 2, 5, -1, 1, -2, 3, 0, 4, -3, 1, 2, -1, 4, 0, -2, 3, 1][i];
+      return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r];
+    });
+    const d = pts.map((p, i) => {
+      const n = pts[(i + 1) % pts.length], mx = (p[0] + n[0]) / 2, my = (p[1] + n[1]) / 2;
+      return (i ? "" : `M${((pts[pts.length - 1][0] + p[0]) / 2).toFixed(1)} ${((pts[pts.length - 1][1] + p[1]) / 2).toFixed(1)}`) + `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    }).join("") + "Z";
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+        <radialGradient id="${g}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".35" stop-color="#e9a514"/><stop offset=".75" stop-color="#b86f00"/><stop offset="1" stop-color="#7a4300"/></radialGradient></defs>
+      <path d="${d}" fill="url(#${g})"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#8a5200" stroke-opacity=".55" stroke-width="2.2"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#fff2c4" stroke-opacity=".45" stroke-width="1" transform="translate(.8 1)"/>
+      <ellipse cx="36" cy="30" rx="12" ry="6" fill="#fff" opacity=".22" transform="rotate(-30 36 30)"/></svg>`;
+  };
+
   function bunting(n = 11) {
     const cols = ["#c2185b", "#f59e0b", "#2e7d32", "#ea580c", "#7b1fa2"];
     return h("div", { class: "bunting anim", "aria-hidden": "true" },
-      Array.from({ length: n }, (_, i) => h("i", { style: { "--c": cols[i % cols.length], "--i": i } }))
+      Array.from({ length: n }, (_, i) => h("i", { style: { "--c": cols[i % cols.length], "--i": i, "--sag": `${Math.round(Math.sin((i / (n - 1)) * Math.PI) * 10)}px` } }))
     );
   }
 
@@ -17,7 +69,9 @@
     const L = labels(d);
     const [a, b] = IC.initials(d);
     const [p1, p2] = IC.people(d);
-    const seal = h("button", { class: "seal", type: "button", "aria-label": L.tapSeal }, h("span", null, a, h("i", null, "&"), b));
+    const seal = h("button", { class: "seal", type: "button", "aria-label": L.tapSeal },
+      h("span", { class: "seal-wax", svg: SEAL(), "aria-hidden": "true" }),
+      h("span", { class: "seal-mark" }, a, h("i", null, "&"), b));
     const scene = h("div", { class: "env-scene" },
       bunting(13),
       h("div", { class: "env-garland", "aria-hidden": "true" }, Array.from({ length: 16 }, (_, i) => flower(i, "eg", { "--i": i }))),
@@ -25,7 +79,8 @@
         h("div", { class: "env-back" }),
         h("div", { class: "env-card" },
           h("p", { class: "ec-kicker" }, d.wedding.title || "Wedding"),
-          h("p", { class: "ec-names" }, p1.name, h("i", null, "&"), p2.name)
+          h("p", { class: "ec-names" }, p1.name, h("i", null, "&"), p2.name),
+          alpana("ec-alpana")
         ),
         h("div", { class: "env-front" }),
         h("div", { class: "env-flap" }),
@@ -39,11 +94,12 @@
       done = true;
       scene.classList.add("opening");
       const r = seal.getBoundingClientRect();
-      IC.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 40, kinds: ["marigold", "petal"], colors: ["#f59e0b", "#ea580c", "#fbbf24", "#c2185b"] });
+      IC.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 22, kinds: ["marigold", "petal"], colors: FALL });
       setTimeout(() => scene.classList.add("rise"), 700);
       setTimeout(() => {
         open();
-        IC.fx.rain({ count: 55, kinds: ["marigold", "petal"], colors: ["#f59e0b", "#ea580c", "#fbbf24", "#e11d74"] });
+        document.dispatchEvent(new Event("hu:open"));
+        IC.fx.rain({ count: 30, kinds: ["marigold", "petal"], colors: FALL });
       }, 1500);
       setTimeout(() => scene.classList.add("gone"), 2200);
     };
@@ -56,12 +112,14 @@
   function hero(d) {
     const L = labels(d);
     const [p1, p2] = IC.people(d);
+    // Still wreath: marigolds on a bed of mango leaves (no spinning).
     const ring = h("div", { class: "wreath", "aria-hidden": "true" },
-      Array.from({ length: 22 }, (_, i) => flower(i, "wf", { "--a": `${(i / 22) * 360}deg` }))
+      Array.from({ length: 12 }, (_, i) => leaf("wl", { "--a": `${(i / 12) * 360 + 15}deg` })),
+      Array.from({ length: 22 }, (_, i) => flower(i, "wf", { "--a": `${(i / 22) * 360}deg`, "--t": `${(i * 37) % 30 - 15}deg` }))
     );
-    return h("section", { class: "hero" },
+    const sec = h("section", { class: "hero" },
       bunting(11),
-      h("div", { class: "hang anim", "aria-hidden": "true" }, [6, 9, 5, 8, 6].map((n, i) => IC.img(IC.art.marigoldString(n, true), { class: "hang-s", style: { "--i": i } }))),
+      h("div", { class: "hang", "aria-hidden": "true" }, [6, 9, 5, 8, 6].map((n, i) => IC.img(IC.art.marigoldString(n, true), { class: "hang-s", style: { "--i": i } }))),
       h("div", { class: "hero-inner" },
         IC.emblem(d, "rv small"),
         h("p", { class: "together rv" }, L.together),
@@ -69,14 +127,22 @@
           ring,
           h("div", { class: "frame-photo" }, d.cover ? h("img", { src: d.cover.src, alt: "" }) : null)
         ),
-        h("h1", { class: "names rv d2" }, h("span", null, p1.name), h("i", null, "&"), h("span", null, p2.name)),
+        h("h1", { class: "names" }, h("span", { class: "n1" }, p1.name), h("i", null, "&"), h("span", { class: "n2" }, p2.name)),
         h("div", { class: "parents rv d3" },
           p1.parents ? h("p", null, IC.fill(p1.rel, p1.parents)) : null,
           p2.parents ? h("p", null, IC.fill(p2.rel, p2.parents)) : null
         ),
+        alpana("rv d3"),
         h("p", { class: "invite-line rv d3" }, d.inviteLine || L.invite)
       )
     );
+    // Names come into focus once the envelope opens.
+    const reveal = () => sec.classList.add("names-in");
+    document.addEventListener("hu:open", reveal, { once: true });
+    // Also covers ?open links and the builder preview, where the intro is skipped (core marks body.opened).
+    const whenOpen = () => (document.body.classList.contains("opened") ? reveal() : setTimeout(whenOpen, 250));
+    IC.onShow(sec, whenOpen);
+    return sec;
   }
 
   // ------------------------------------------------------------ scratch to reveal
@@ -95,6 +161,7 @@
     const ticket = h("div", { class: "ticket" }, panel, canvas);
 
     let ctx, w, hgt, done = false, moves = 0, last = null;
+    // Brushed turmeric-gold foil: a metallic sweep, fine brush lines, one soft highlight.
     const paint = () => {
       const r = ticket.getBoundingClientRect();
       if (!r.width) return;
@@ -104,14 +171,23 @@
       ctx = canvas.getContext("2d", { willReadFrequently: true });
       ctx.scale(dpr, dpr);
       const g = ctx.createLinearGradient(0, 0, w, hgt);
-      g.addColorStop(0, "#f7d774"); g.addColorStop(0.45, "#d9a520"); g.addColorStop(0.55, "#fbe7a1"); g.addColorStop(1, "#c98a12");
+      g.addColorStop(0, "#b9790c"); g.addColorStop(0.22, "#f3cf6a"); g.addColorStop(0.4, "#c98a12");
+      g.addColorStop(0.58, "#fbe39a"); g.addColorStop(0.78, "#b4740a"); g.addColorStop(1, "#e7b847");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, hgt);
-      ctx.globalAlpha = 0.25;
-      for (let i = 0; i < 260; i++) { ctx.fillStyle = i % 2 ? "#fff" : "#8a5a00"; ctx.fillRect(Math.random() * w, Math.random() * hgt, 1.5, 1.5); }
+      for (let y = 0; y < hgt; y += 1.2) {
+        ctx.globalAlpha = 0.05 + Math.random() * 0.08;
+        ctx.fillStyle = Math.random() > 0.5 ? "#fff6d6" : "#6e4300";
+        ctx.fillRect(0, y, w, 0.6);
+      }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#7a2e00"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.font = "600 15px Montserrat, 'Hind Siliguri', sans-serif";
-      ctx.fillText("✦  " + L.scratchHint + "  ✦", w / 2, hgt / 2);
+      const hl = ctx.createRadialGradient(w * 0.3, hgt * 0.25, 0, w * 0.3, hgt * 0.25, w * 0.6);
+      hl.addColorStop(0, "rgba(255,250,225,.45)"); hl.addColorStop(1, "rgba(255,250,225,0)");
+      ctx.fillStyle = hl; ctx.fillRect(0, 0, w, hgt);
+      ctx.fillStyle = "rgba(255,244,205,.55)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "600 14px Montserrat, 'Hind Siliguri', sans-serif";
+      ctx.fillText(L.scratchHint, w / 2, hgt / 2 + 1);
+      ctx.fillStyle = "#6a3a00";
+      ctx.fillText(L.scratchHint, w / 2, hgt / 2);
       ctx.globalCompositeOperation = "destination-out";
     };
     const finish = () => {
@@ -120,7 +196,7 @@
       canvas.classList.add("cleared");
       revealBtn.hidden = true;
       const r = ticket.getBoundingClientRect();
-      IC.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 90, kinds: ["marigold", "confetti", "petal"], colors: ["#f59e0b", "#ea580c", "#c2185b", "#2e7d32", "#fbbf24"] });
+      IC.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 36, kinds: ["marigold", "petal"], colors: FALL });
     };
     const scratch = (x, y) => {
       if (!ctx || done) return;
@@ -148,7 +224,7 @@
 
     return h("section", { class: "sec std" },
       h("h2", { class: "sec-title rv" }, L.saveDate),
-      h("div", { class: "divider rv" }),
+      alpana("rv"),
       h("div", { class: "rv" }, ticket),
       revealBtn,
       h("div", { class: "rv" }, IC.countdown(d)),
@@ -161,7 +237,7 @@
     const L = labels(d);
     return h("section", { class: "sec fest" },
       h("h2", { class: "sec-title rv" }, L.festivities),
-      h("div", { class: "divider rv" }),
+      alpana("rv"),
       h("div", { class: "rv" }, IC.carousel(d.events.map((e) => IC.eventCard(e, d)), { variant: "events", tilt: 18, depth: 100, spread: 0.7 }))
     );
   }
@@ -171,7 +247,7 @@
     const L = labels(d);
     return h("section", { class: "sec story" },
       h("h2", { class: "sec-title rv" }, L.story),
-      h("div", { class: "divider rv" }),
+      alpana("rv"),
       h("div", { class: "rv" }, IC.carousel(d.photos.map((p, i) => h("div", { class: "polaroid", style: { "--r": `${[-3, 2, -1.5, 3, -2][i % 5]}deg` } }, IC.photo(p))), { variant: "photos", tilt: 0, depth: 160, spread: 0.6 }))
     );
   }
@@ -180,10 +256,12 @@
     const r = d.reception;
     if (!r.enabled) return null;
     const L = labels(d);
-    const card = h("div", { class: "reception-card anim" },
-      h("div", { class: "rc-garland", "aria-hidden": "true" }, Array.from({ length: 9 }, (_, i) => flower(i, "rg", { "--i": i }))),
+    const card = h("div", { class: "reception-card foil-frame anim" },
+      h("div", { class: "rc-garland", "aria-hidden": "true" },
+        Array.from({ length: 6 }, (_, i) => leaf("rl", { "--i": i })),
+        Array.from({ length: 9 }, (_, i) => flower(i, "rg", { "--i": i }))),
       r.note ? h("p", { class: "rc-note" }, r.note) : null,
-      h("h2", { class: "rc-title" }, L.reception),
+      h("h2", { class: "rc-title foil-text" }, L.reception),
       r.date ? h("p", { class: "rc-date" }, IC.fmtDate(r.date, d)) : null,
       r.time ? h("p", { class: "rc-time" }, IC.fmtTime(r.time, d)) : null,
       r.place ? h("p", { class: "rc-place" }, r.place) : null,
@@ -198,7 +276,7 @@
     const L = labels(d);
     return h("section", { class: "sec" },
       h("h2", { class: "sec-title rv" }, L.location),
-      h("div", { class: "divider rv" }),
+      alpana("rv"),
       h("div", { class: "rv" }, IC.mapCard(d, { palette: { bg: "#fff3d6", block: "#fde2a7", park: "#cde8b5", water: "#a7dbe0", route: "#c2185b", pin: "#c2185b" } }))
     );
   }
@@ -207,10 +285,12 @@
     const L = labels(d);
     const [a, b] = IC.initials(d);
     return h("section", { class: "sec closing" },
-      h("div", { class: "closing-flowers", "aria-hidden": "true" }, [0, 1, 2, 1, 0].map((k, i) => flower(k, "cf", { "--i": i }))),
+      h("div", { class: "closing-flowers", "aria-hidden": "true" },
+        leaf("cl l1"), leaf("cl l2"), leaf("cl l3"), leaf("cl l4"),
+        [0, 1, 2, 1, 0].map((k, i) => flower(k, "cf", { "--i": i }))),
       h("p", { class: "closing-msg rv" }, L.closing),
       d.closingLine ? h("p", { class: "families rv d1" }, d.closingLine) : null,
-      h("p", { class: "initials rv d2" }, a, h("i", null, "&"), b)
+      h("p", { class: "initials rv d2" }, h("span", { class: "foil-text" }, a), h("i", { class: "foil-text" }, "&"), h("span", { class: "foil-text" }, b))
     );
   }
 
@@ -218,11 +298,11 @@
     root.append(...[hero(d), saveTheDate(d), festivities(d), story(d), reception(d), locationSec(d), closing(d)].filter(Boolean));
   }
 
-  // Garland swing with scroll speed
+  // Garlands swing with scroll speed only.
   let swing = 0, target = 0, raf = 0;
-  IC.onScroll((y, v) => { target = Math.max(-12, Math.min(12, v * 0.5)); if (!raf) raf = requestAnimationFrame(step); });
+  IC.onScroll((y, v) => { target = Math.max(-10, Math.min(10, v * 0.4)); if (!raf) raf = requestAnimationFrame(step); });
   function step() {
-    swing += (target - swing) * 0.15; target *= 0.9;
+    swing += (target - swing) * 0.12; target *= 0.9;
     const g = document.querySelector(".hang");
     if (g) g.style.setProperty("--swing", swing.toFixed(2) + "deg");
     raf = Math.abs(swing) > 0.05 || Math.abs(target) > 0.05 ? requestAnimationFrame(step) : 0;
