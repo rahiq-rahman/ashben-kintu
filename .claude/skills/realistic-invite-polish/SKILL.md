@@ -66,14 +66,14 @@ preview/
   templates/orig/               # untouched originals
   templates/<theme>/            # new files (+ assets/ for slot tests)
 ```
-Serve with `python3 -m http.server 8765` from `preview/`, then run `python3 scripts/shoot.py shots orig new`. It clicks the intro gate and reveal buttons, captures intro, opening, hero and each `#app > section`, and writes `shots/<name>-*.png`. Combine before/after with PIL for review and for the user.
+Serve with `python3 -m http.server 8765` from `preview/`, then run `python3 scripts/shoot.py shots orig new`. If Playwright is missing, use `scripts/shoot_cdp.mjs` (Node + a headless Chrome on a debugging port; setup is in its header). It clicks the intro gate and reveal buttons, captures intro, opening, hero and each `#app > section`, and writes `shots/<name>-*.png`. Combine before/after with PIL for review and for the user.
 
 The stub's boot dispatches `en:open` when `#nointro` is in the URL; the theme's intro should dispatch the same event when the doors/gate open (use it to gate name reveals).
 
 ## Textures
 
 `python3 scripts/textures.py style.src.css style.css [--gold #c9a34e] [--tint .3,.62,.5]` replaces these placeholders with encoded SVG data URIs:
-`{{GRAIN_DARK}}` paper grain · `{{GRAIN_LIGHT}}` velvet grain · `{{CLOUD}}` soft marble/velvet clouds (tint = RGB 0–1) · `{{WOOD}}` vertical wood grain · `{{GIRIH}}` faint 8-point lattice · `{{GIRIH_SOFT}}` medium · `{{GIRIH_BOLD}}` carved-panel strength · `{{DAMASK}}` faint floral diamond lattice (for non-Islamic themes).
+`{{GRAIN_DARK}}` paper grain · `{{GRAIN_LIGHT}}` velvet grain · `{{CLOUD}}` soft marble/velvet clouds (tint = RGB 0–1) · `{{WOOD}}` vertical wood grain · `{{GIRIH}}` faint 8-point lattice · `{{GIRIH_SOFT}}` medium · `{{GIRIH_BOLD}}` carved-panel strength · `{{DAMASK}}` faint floral diamond lattice (for non-Islamic themes). `{{VELVET}}` crushed velvet with sheen (600px) · `{{DAMASK_WALL}}` embossed ogee wallpaper (112px) · `{{DAMASK_OGEE}}` / `{{DAMASK_OGEE_BOLD}}` flat gold ogee damask for paper and endpapers.
 Tile sizes that look right: grain 180px, girih 64px (46px on cards, 30px in carved panels), wood 220px, cloud `cover`.
 
 ## References

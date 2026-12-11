@@ -13,7 +13,7 @@
   --btn-ink: #fbf5e6;
   --red: #b8322a;
   --leaf: #3f7a3a;
-  --font-display: "Fraunces", "Tiro Bangla", Georgia, serif;
+  --font-display: "Mayukh", "Fraunces", "Tiro Bangla", Georgia, serif;
 
   --grain-dark: url("{{GRAIN_DARK}}");
   --grain-light: url("{{GRAIN_LIGHT}}");
@@ -29,7 +29,7 @@
   background: var(--grain-dark) 0 0 / 180px, url("assets/cotton.jpg") center / 800px, var(--weave), var(--paper);
 }
 .t-kantha #loader { background: var(--paper); }
-body[data-lang="bn"] { --font-display: "Tiro Bangla", "Fraunces", serif; }
+body[data-lang="bn"] { --font-display: "Mayukh", "Tiro Bangla", "Fraunces", serif; }
 
 /* stitches are raised thread: a hairline shadow under every motif */
 .motif svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 .8px 0 var(--thread)); }

@@ -10,7 +10,7 @@
   --card: #fffafa;
   --btn-bg: #c45d7c;
   --btn-ink: #fffafa;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   background: radial-gradient(90% 60% at 50% 20%, #fffafa, #f8eeee 60%, #efdcdd) fixed, #f8eeee;
 }
 .t-gulabi #loader { background: #f8eeee; }

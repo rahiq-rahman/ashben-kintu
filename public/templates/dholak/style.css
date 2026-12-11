@@ -10,7 +10,7 @@
   --card: #143a22;
   --btn-bg: #f6c21c;
   --btn-ink: #10301c;
-  --font-script: "Dancing Script", "Great Vibes", cursive;
+  --font-script: "Mayukh", "Dancing Script", "Great Vibes", cursive;
   --bg: radial-gradient(60% 45% at 50% 40%, #1d4a2c, #12331f 60%, #0b2414);
   background: var(--bg) fixed, #10301c;
 }

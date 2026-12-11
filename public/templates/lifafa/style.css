@@ -10,7 +10,7 @@
   --card: #fffaf0;
   --btn-bg: #8e1420;
   --btn-ink: #fff6ea;
-  --font-script: "Pinyon Script", "Great Vibes", cursive;
+  --font-script: "Mayukh", "Pinyon Script", "Great Vibes", cursive;
   background: radial-gradient(90% 60% at 50% 20%, #fffaf0, #f8f1e4 60%, #efe2cb) fixed, #f8f1e4;
 }
 .t-lifafa #loader { background: #7a1420; }

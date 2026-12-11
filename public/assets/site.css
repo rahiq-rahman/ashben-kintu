@@ -250,6 +250,8 @@ code { font-family: var(--body); font-weight: 700; background: var(--paper-2); p
 .foot-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(217,185,138,.35);
   color: #f6ead7; text-decoration: none; font-size: 14px; transition: background .2s, border-color .2s, color .2s; }
 .foot-links a:hover, .foot-links a:focus-visible { background: rgba(217,185,138,.14); border-color: var(--gold); color: #fff; }
+.foot-credit { margin-top: 16px !important; font-size: 12px; opacity: .6; }
+.foot-credit a { color: inherit; }
 .foot-links svg { width: 18px; height: 18px; flex: none; color: var(--gold); }
 
 /* ---------- toast ---------- */

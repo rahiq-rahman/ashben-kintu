@@ -10,7 +10,7 @@
   --card: #1b2442;
   --btn-bg: #ec3f86;
   --btn-ink: #fff6ec;
-  --font-script: "Kaushan Script", "Great Vibes", cursive;
+  --font-script: "Mayukh", "Kaushan Script", "Great Vibes", cursive;
   --wash: radial-gradient(60% 40% at 20% 30%, rgba(60,80,140,.35), transparent 70%), radial-gradient(50% 35% at 80% 60%, rgba(40,50,100,.45), transparent 70%), radial-gradient(70% 50% at 50% 100%, rgba(10,12,30,.6), transparent 70%), linear-gradient(180deg, #1a2444 0%, #121a32 60%, #0d1328 100%);
   background: var(--wash) fixed, #141c33;
 }
@@ -59,7 +59,7 @@
 .sm-props { inset: 0; z-index: 6; }
 .sm-stage[data-step="info"] .sm-props, .sm-stage[data-step="await"] .sm-props { opacity: 1; }
 .sm-sign { left: 5%; bottom: 23%; width: 96px; }
-.sm-sign .ma-sp-board { font-family: "Kaushan Script", cursive; }
+.sm-sign .ma-sp-board { font-family: "Mayukh", "Kaushan Script", cursive; }
 .sm-easel { right: 6%; bottom: 23%; }
 .sm-stage[data-step="zoom"], .sm-stage[data-step="bride"] { --copy-top: 20%; }
 .sm-stage[data-step="info"], .sm-stage[data-step="await"] { --copy-top: 27%; }

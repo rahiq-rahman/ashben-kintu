@@ -10,7 +10,7 @@
   --card: #fffaea;
   --btn-bg: #c99a1c;
   --btn-ink: #fffaea;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   --sky: radial-gradient(45% 35% at 50% 45%, #fff9e6, transparent 70%), radial-gradient(60% 50% at 15% 30%, #ffe8a8, transparent 70%), radial-gradient(60% 50% at 85% 70%, #ffe2a0, transparent 70%), linear-gradient(180deg, #fbefc8, #f8e4b0 60%, #f3d796);
   background: var(--sky) fixed, #fbf1d2;
 }

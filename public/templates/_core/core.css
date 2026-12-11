@@ -1,4 +1,11 @@
 /* Invite Core — shared base styles. Templates override the custom properties. */
+/* Li Mayukh (Lipighor) for all Bangla text. unicode-range keeps it to Bangla characters, so
+   Latin text still uses each design's own fonts. Web-font use needs Lipighor's permission and
+   the "Web font- lipighor.com" credit in the showcase footer (public/index.html). */
+@font-face { font-family: "Mayukh"; src: url("fonts/mayukh.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Mayukh"; src: url("fonts/mayukh-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC; }
 :root {
   --paper: #fbf4ee;
   --paper-2: #f6e6df;
@@ -16,9 +23,9 @@
   --btn-ink: #fff8ef;
   --card: #fffaf5;
   --radius: 18px;
-  --font-display: "Playfair Display", "Noto Serif Bengali", "Noto Serif Devanagari", Georgia, serif;
-  --font-body: "Montserrat", "Hind Siliguri", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-script: "Great Vibes", "Playfair Display", cursive;
+  --font-display: "Mayukh", "Playfair Display", "Noto Serif Bengali", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Mayukh", "Montserrat", "Hind Siliguri", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-script: "Mayukh", "Great Vibes", "Playfair Display", cursive;
   --max: 480px;
   color-scheme: light;
 }
@@ -189,9 +196,9 @@ body:not(.opened) .tw { animation-play-state: paused; }
 .emblem img { width: 84px; height: 84px; object-fit: contain; }
 .medallion { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
 .medallion .med-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 40s linear infinite; }
-.medallion .om { position: relative; font-family: "Noto Serif Devanagari", serif; font-size: 40px; line-height: 1; margin-top: -4px; }
-.mantra { font-family: "Noto Serif Devanagari", serif; font-size: 13px; letter-spacing: .06em; }
-.emblem-bismillah .arabic { font-family: "Amiri", serif; font-size: 26px; line-height: 1.6; }
+.medallion .om { position: relative; font-family: "Mayukh", "Noto Serif Devanagari", serif; font-size: 40px; line-height: 1; margin-top: -4px; }
+.mantra { font-family: "Mayukh", "Noto Serif Devanagari", serif; font-size: 13px; letter-spacing: .06em; }
+.emblem-bismillah .arabic { font-family: "Mayukh", "Amiri", serif; font-size: 26px; line-height: 1.6; }
 .mono { position: relative; font-family: var(--font-display); font-size: 28px; display: flex; align-items: baseline; gap: 2px; }
 .mono i { font-family: var(--font-script); font-style: normal; font-size: 20px; opacity: .8; }
 

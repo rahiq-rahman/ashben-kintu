@@ -17,9 +17,9 @@
   --mint: #7ed6b2;
   --sky: #8fb8ff;
   --pink: #f49ac1;
-  --font-display: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
-  --font-body: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
-  --hand: "Caveat", "Baloo Da 2", cursive;
+  --font-display: "Mayukh", "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Mayukh", "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --hand: "Mayukh", "Caveat", "Baloo Da 2", cursive;
 
   --grain-dark: url("{{GRAIN_DARK}}");
   /* a few pieces of paper confetti, scattered and turned, very faint */

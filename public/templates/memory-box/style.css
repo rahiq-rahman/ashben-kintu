@@ -14,8 +14,8 @@
   --kraft-d: #b39672;
   --blush: #e59a9a;
   --sage: #9db39a;
-  --font-display: "DM Serif Display", "Noto Serif Bengali", Georgia, serif;
-  --hand: "Caveat", "Hind Siliguri", cursive;
+  --font-display: "Mayukh", "DM Serif Display", "Noto Serif Bengali", Georgia, serif;
+  --hand: "Mayukh", "Caveat", "Hind Siliguri", cursive;
   --kraft-tex: repeating-linear-gradient(115deg, rgba(90,60,20,.05) 0 2px, transparent 2px 7px), repeating-linear-gradient(25deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px);
 }
 .t-memory #loader { background: var(--paper); }

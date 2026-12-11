@@ -11,7 +11,7 @@
   --btn-bg: #6e5a86;
   --btn-ink: #fbf7ff;
   --lilac: #b9a3d8;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   background: radial-gradient(100% 50% at 50% 0%, #f3edf9 0%, var(--paper) 70%) fixed, var(--paper);
 }
 .t-banafsha #loader { background: var(--paper); }

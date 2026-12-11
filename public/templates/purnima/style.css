@@ -13,7 +13,7 @@
   --btn-ink: #121a36;
   --night: #0c1230;
   --pond: #16244d;
-  --font-display: "Bodoni Moda", "Noto Serif Bengali", Georgia, serif;
+  --font-display: "Mayukh", "Bodoni Moda", "Noto Serif Bengali", Georgia, serif;
   background: radial-gradient(1200px 700px at 50% -10%, #223066 0%, transparent 60%), var(--paper);
   color: var(--ink);
 }

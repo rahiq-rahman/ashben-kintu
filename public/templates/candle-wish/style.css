@@ -17,9 +17,9 @@
   --mint: #7ed6b2;
   --sky: #8fb8ff;
   --pink: #f49ac1;
-  --font-display: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
-  --font-body: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
-  --hand: "Caveat", "Baloo Da 2", cursive;
+  --font-display: "Mayukh", "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Mayukh", "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --hand: "Mayukh", "Caveat", "Baloo Da 2", cursive;
 
   --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* a few pieces of paper confetti, scattered and turned, very faint */

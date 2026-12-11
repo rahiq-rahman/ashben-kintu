@@ -10,7 +10,7 @@
   --card: #4d1019;
   --btn-bg: #d4ae62;
   --btn-ink: #3d0a13;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   --velvet: radial-gradient(120% 70% at 50% 30%, #7c1828 0%, #5a0f1c 45%, #34070f 100%);
   background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 22px, rgba(255,255,255,.025) 22px 24px, transparent 24px 46px), var(--velvet) fixed, #3d0a13;
 }

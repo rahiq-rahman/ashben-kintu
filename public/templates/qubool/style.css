@@ -10,7 +10,7 @@
   --card: #fbf1e1;
   --btn-bg: #9c8262;
   --btn-ink: #fffaf1;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   background: radial-gradient(90% 60% at 50% 20%, #fbf0dd, #f3e0c4 60%, #ead2b0) fixed, #f6e6cf;
 }
 .t-qubool #loader { background: #f6e6cf; }
@@ -90,5 +90,5 @@ body[data-lang="bn"] .qb-cname, body[data-lang="hi"] .qb-cname { font-family: va
 .t-qubool .sec-title { color: #7a5f3e; }
 .t-qubool .na-reception { --rc-bg: linear-gradient(180deg, #fbf1e1, #f1dfc2); --rc-ink: #4d3c28; --rc-edge: #f6e6cf; }
 .qb-rc { bottom: -10px; width: 90px; } .qb-rc.l { left: -10px; } .qb-rc.r { right: -10px; }
-.qb-jazak { margin: 0 0 4px; font-family: "Amiri", var(--font-script); font-size: 34px; color: #7a5f3e; }
+.qb-jazak { margin: 0 0 4px; font-family: "Mayukh", "Amiri", var(--font-script); font-size: 34px; color: #7a5f3e; }
 .qb-duas { margin: 0 0 20px; font-style: italic; color: #86704f; }

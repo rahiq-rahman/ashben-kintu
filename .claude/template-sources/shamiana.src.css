@@ -15,7 +15,7 @@
   --teal: #0e5e63;
   --teal-d: #083a3d;
   --rose: #c8536b;
-  --font-display: "Marcellus", "Noto Serif Bengali", Georgia, serif;
+  --font-display: "Mayukh", "Marcellus", "Noto Serif Bengali", Georgia, serif;
 
   --grain-dark: url("{{GRAIN_DARK}}");
   --grain-light: url("{{GRAIN_LIGHT}}");

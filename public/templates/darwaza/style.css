@@ -11,7 +11,7 @@
   --btn-bg: #6b1a2b;
   --btn-ink: #fbf3e6;
   --wall: #d9cfc2;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   background: linear-gradient(180deg, #f6f1ea, var(--paper)) fixed, var(--paper);
 }
 .t-darwaza #loader { background: var(--paper); }

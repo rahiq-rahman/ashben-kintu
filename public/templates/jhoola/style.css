@@ -11,7 +11,7 @@
   --btn-bg: #8f9a72;
   --btn-ink: #fffdf6;
   --sage: #8f9a72;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Mayukh", "Great Vibes", cursive;
   background: radial-gradient(90% 60% at 50% 30%, #fffdf4, #fbf5e6 60%, #f3e7d2) fixed, #fbf5e6;
 }
 .t-jhoola #loader { background: #fbf5e6; }
