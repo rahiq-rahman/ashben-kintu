@@ -1,8 +1,8 @@
 [build]
-  publish = "public"
+  publish = "dist"
   functions = "netlify/functions"
-  # No build step needed: the site is plain HTML/CSS/JS.
-  command = "echo 'No build step'"
+  # The homepage is a React app (web/); Vite builds it and copies public/ into dist/.
+  command = "npm run build"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -11,7 +11,9 @@
   node_bundler = "esbuild"
 
 [dev]
-  publish = "public"
+  # Vite serves the app and public/ on 5173; netlify dev proxies to it and runs the /api functions.
+  command = "npx vite"
+  targetPort = 5173
   port = 8888
 
 # ---------- Security headers for every page ----------

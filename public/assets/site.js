@@ -121,38 +121,34 @@
     return el;
   }
 
+  // A card in the collection row: the closed cover and the opened invitation side by side,
+  // each in a small phone frame, then the name, a tag, a short description and two links.
   function card(t) {
     const open = () => openDesign(t.id);
-    const thumbBtn = h("button", { class: "dthumb", type: "button", "aria-label": `Preview ${t.name}`, onclick: open },
-      thumb(t, "intro"),
-      h("span", { class: "dthumb-hover", "aria-hidden": "true" }, "Try it"),
-      t.offer ? h("span", { class: "dbadge offer" }, offerShort(t.offer))
-        : t.id === POPULAR.design ? h("span", { class: "dbadge popular" }, "Most popular") : isNew(t) ? h("span", { class: "dbadge" }, "New") : null);
-    // The second screenshot is fetched only when someone shows interest in the card.
-    const swapIn = () => {
-      if (thumbBtn.dataset.hero) return;
-      thumbBtn.dataset.hero = "1";
-      const alt = thumb(t, "hero"); alt.className = "alt";
-      thumbBtn.insertBefore(alt, thumbBtn.children[1]);
-    };
-    thumbBtn.addEventListener("pointerenter", swapIn);
-    thumbBtn.addEventListener("focus", swapIn);
+    const screen = (mode) => h("span", { class: "cphone" }, h("span", { class: "cphone-screen" }, thumb(t, mode)));
+    const badge = t.offer ? h("span", { class: "dbadge offer" }, offerShort(t.offer))
+      : t.id === POPULAR.design ? h("span", { class: "dbadge popular" }, "Most popular") : isNew(t) ? h("span", { class: "dbadge" }, "New") : null;
+    const tag = t.category || (t.pack && t.pack.tag) || "";
 
-    return h("article", { class: "dcard", style: `--c1:${t.colors[0]};--c2:${t.colors[1]};--c3:${t.colors[2]}` },
-      thumbBtn,
+    return h("article", { class: "dcard", "aria-label": t.name, style: `--c1:${t.colors[0]};--c2:${t.colors[1]};--c3:${t.colors[2]}` },
+      h("button", { class: "cpanel", type: "button", "aria-label": `Preview ${t.name}`, onclick: open },
+        screen("intro"), screen("hero"), badge),
       h("div", { class: "dbody" },
         h("div", { class: "dhead" },
           h("h3", null, h("button", { type: "button", class: "dname", onclick: open }, t.name)),
-          h("button", { class: "code", type: "button", "aria-label": `Copy design code ${t.code}`, onclick: async () => { await copy(t.code); toast(`Copied ${t.code}`); } }, t.code)),
-        h("p", { class: "dmeta" }, metaLine(t)),
-        t.orders > 0 ? h("p", { class: "dstat" }, ordersLine(t.orders)) : null,
-        h("div", { class: "dfoot" },
+          tag ? h("span", { class: "ctag" }, tag) : null),
+        h("p", { class: "cdesc" }, t.description || t.tagline || metaLine(t)),
+        h("div", { class: "cmeta" },
           h("b", { class: "dprice" }, shortPrice(t)),
+          h("button", { class: "code", type: "button", "aria-label": `Copy design code ${t.code}`, onclick: async () => { await copy(t.code); toast(`Copied ${t.code}`); } }, t.code),
           palettesOf(t).length > 1
             ? h("span", { class: "palettes", role: "group", "aria-label": `${t.name} colours` }, palettesOf(t).map((p) =>
                 h("button", { type: "button", class: "pbtn", title: p.name, "aria-label": `See ${t.name} in ${p.name}`, onclick: () => openDesign(t.id, palId(p)) }, dot(p))))
-            : h("span", { class: "swatches", "aria-hidden": "true" }, t.colors.slice(0, 4).map((c) => h("i", { style: `background:${c}` }))),
-          chooseLink(h("a", { class: "btn btn-small dchoose" }, "Choose"), t))
+            : null),
+        t.orders > 0 ? h("p", { class: "dstat" }, ordersLine(t.orders)) : null,
+        h("div", { class: "clinks" },
+          h("button", { type: "button", class: "clink-main", onclick: open }, "Watch it open"),
+          chooseLink(h("a", { class: "clink" }, "Choose this design"), t))
       ));
   }
 
@@ -214,7 +210,7 @@
       return;
     }
     const next = Math.min(VIEW.length, Math.max(shown, PAGE));
-    if (shown === 0) list.replaceChildren(...VIEW.slice(0, next).map(card));
+    if (shown === 0) { list.replaceChildren(...VIEW.slice(0, next).map(card)); $("#gallery-scroll").scrollLeft = 0; }
     else if (next > list.children.length) list.append(...VIEW.slice(list.children.length, next).map(card));
     shown = next;
     const line = $("#result-line");
@@ -230,8 +226,21 @@
     shown = Math.min(VIEW.length, shown + PAGE);
     render();
     const el = $("#template-list").children[first];
-    if (el) el.querySelector("button").focus({ preventScroll: true });
+    if (el) { el.querySelector("button").focus({ preventScroll: true }); el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" }); }
   });
+
+  // Arrow buttons beside the heading slide the row by roughly one screen of cards.
+  const row = $("#gallery-scroll");
+  const slide = (dir) => row.scrollBy({ left: dir * Math.max(320, row.clientWidth * 0.8), behavior: "smooth" });
+  $("#browse-prev").addEventListener("click", () => slide(-1));
+  $("#browse-next").addEventListener("click", () => slide(1));
+  const arrows = () => {
+    $("#browse-prev").disabled = row.scrollLeft < 4;
+    $("#browse-next").disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+  };
+  row.addEventListener("scroll", arrows, { passive: true });
+  window.addEventListener("resize", arrows);
+  new MutationObserver(arrows).observe($("#template-list"), { childList: true });
 
   function clearFilters() {
     Object.assign(F, { occasion: "", q: "", ceremony: "", style: "" });
@@ -369,33 +378,9 @@
     if (all.length > list.length) wrap.append(h("a", { class: "chip chip-all", href: "#templates" }, `See all ${all.length} designs`));
   }
 
-  // ---------------------------------------------------------------- the collection reel
-  // A full-width row of tall cards, alternately raised and lowered, drifting slowly in a loop.
-  // The list is repeated until one half is wider than any screen, then doubled so the
-  // CSS animation (translateX -50%) wraps seamlessly. Only the first copy is focusable.
-  function collection(all, packages) {
-    const list = all.slice().sort(SORTS.featured);
-    const n = list.length;
-    $("#col-n").textContent = String(n);
-    $("#cat-n").textContent = String(n);
-    const parts = packages.map((p) => [p.tag, all.filter((t) => t.package === p.id).length]).filter((x) => x[1] > 0);
-    $("#col-count").textContent = parts.map(([tag, c]) => `${c} ${tag}`).join(" · ");
-    if (!n) return;
-
-    let half = list.slice();
-    if (n % 2) half = half.concat(list); // keep the up/down rhythm unbroken across the seam
-    while (half.length * 216 < 2600) half = half.concat(half);
-
-    const reelCard = (t, i, copy) => {
-      const hidden = copy || i >= n;
-      return h("button", { type: "button", class: `reel-card${i % 2 ? " low" : ""}`, onclick: () => openDesign(t.id),
-          "aria-label": hidden ? null : `Preview ${t.name}`, "aria-hidden": hidden ? "true" : null, tabindex: hidden ? "-1" : null },
-        h("span", { class: "reel-img" }, thumb(t, "intro")),
-        h("span", { class: "reel-name" }, t.name));
-    };
-    const track = $("#reel-track");
-    track.replaceChildren(...half.map((t, i) => reelCard(t, i, false)), ...half.map((t, i) => reelCard(t, i, true)));
-    track.style.setProperty("--reel-time", `${Math.round(half.length * 4.5)}s`);
+  // ---------------------------------------------------------------- design count
+  function collection(all) {
+    $("#cat-n").textContent = String(all.length);
   }
 
   // ---------------------------------------------------------------- packages
@@ -440,13 +425,13 @@
     const row = (label, cells, cls) => h("tr", { class: cls || null }, h("th", { scope: "row" }, label), ...cells);
     $("#compare-table").replaceChildren(
       h("thead", null, h("tr", null, h("th", { scope: "col" }, h("span", { class: "sr" }, "Feature")),
-        ...list.map((p) => h("th", { scope: "col", class: p.id === POPULAR.pack ? "cmp-popular" : null },
-          p.id === POPULAR.pack ? h("span", { class: "cmp-flag" }, "Most popular") : h("span", { class: "cmp-tag" }, p.tag),
+        ...list.map((p) => h("th", { scope: "col" },
+          h("span", { class: "cmp-tag" }, p.tag),
           h("span", { class: "cmp-name" }, p.name))))),
       h("tbody", null,
         row("Price", list.map(priceCell), "cmp-price-row"),
         row("Advance to book (bKash)", list.map(advCell)),
-        ...rows.map((r) => row(r.label, list.map((p) => cell(p.compare[r.key])), r.highlight ? "cmp-highlight" : null)),
+        ...rows.map((r) => row(r.label, list.map((p) => cell(p.compare[r.key])))),
         list.some((p) => p.orders > 0) ? row("Orders to date", list.map((p) => h("td", null, p.orders > 0 ? p.orders.toLocaleString("en-IN") : "—"))) : null,
         row(h("span", { class: "sr" }, "Book"), list.map(bookCell), "cmp-book-row")));
     $("#compare").hidden = false;
@@ -484,7 +469,7 @@
       const openId = readUrl();
       apply(false);
       heroSwitch(templates);
-      collection(templates, packages);
+      collection(templates);
       if (openId) openDesign(openId, new URLSearchParams(location.search).get("palette"));
       $("#package-list").replaceChildren(...packages.map(packageCard));
       const fileCompare = Object.fromEntries((file.packages || []).map((p) => [p.id, p.compare]));

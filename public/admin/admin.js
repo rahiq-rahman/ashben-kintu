@@ -933,14 +933,14 @@ ${url}`)}` }, "Send on WhatsApp"),
     const grad = g.createLinearGradient(0, H * 0.35, 0, H);
     grad.addColorStop(0, "rgba(20,8,14,0)"); grad.addColorStop(1, "rgba(20,8,14,.82)");
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
-    try { await document.fonts.load('500 64px "Playfair Display"'); } catch {}
+    try { await Promise.all([document.fonts.load('500 64px "Playfair Display"'), document.fonts.load('400 64px "Mayukh"', "\u09AC")]); } catch {}
     g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.font = '500 66px "Playfair Display", "Noto Serif Bengali", Georgia, serif';
+    g.font = '500 66px "Mayukh", "Playfair Display", Georgia, serif';
     g.fillText(titleOf(), W / 2, H - 120, W - 120);
     if (state.wedding.date) {
       const [y, m, d] = state.wedding.date.split("-").map(Number);
       const loc = { en: "en-GB", bn: "bn-BD", hi: "hi-IN" }[state.lang] || "en-GB";
-      g.font = '500 30px "Hind Siliguri", system-ui, sans-serif';
+      g.font = '400 30px "Mayukh", system-ui, sans-serif';
       g.fillStyle = "#f4e2a8";
       g.fillText(new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(Date.UTC(y, m - 1, d)), W / 2, H - 66);
     }

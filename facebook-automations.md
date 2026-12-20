@@ -1,7 +1,7 @@
 # Facebook & Instagram automations: Ashben Kintu
 
 Ready to paste into Meta Business Suite → Inbox → Automations.
-Facts match the website: Wedding ৳1,250 (৳500 advance), Birthday ৳800 and Anniversary ৳950 (৳300 advance), bKash, delivery within 24 hours, link online for 6 months.
+Facts match the website: Wedding ৳1,250 (৳500 advance), Custom design on request (৳300 advance), bKash, delivery within 24 hours, link online for 6 months.
 Replace **[website link]** with your Netlify address before saving.
 
 Each reply is in Bangla and English, because many families write in either.
@@ -16,10 +16,10 @@ Each reply is in Bangla and English, because many families write in either.
 আসসালামু আলাইকুম! 🌸 Ashben Kintu-তে স্বাগতম।
 Assalamu alaikum, and welcome to Ashben Kintu!
 
-We make animated digital invitations for weddings, Holud, Mehndi, Nikah, birthdays and anniversaries. They open straight from WhatsApp or Messenger, with nothing to install.
+We make animated digital invitations for weddings: Holud, Mehndi, Nikah, Biye and Walima. They open straight from WhatsApp or Messenger, with nothing to install.
 
 ✨ See every design: [website link]
-💍 Wedding ৳1,250 · 🎂 Birthday ৳800 · 💞 Anniversary ৳950
+💍 Wedding ৳1,250 · ✨ Custom design on request
 
 Tell us your occasion and date, and the design code if you've chosen one (e.g. GB-19). We'll reply shortly. 🤍
 ```
@@ -50,10 +50,9 @@ Meta shows these as buttons when someone opens a new chat. Keep the questions sh
 **Q1. 💰 Price koto? / What's the price?**
 ```
 💍 Wedding invitation: ৳1,250 (up to 6 events: Holud, Biye, Bou-bhat and more)
-🎂 Birthday: ৳800
-💞 Anniversary: ৳950
+✨ Custom design: price on request
 
-Book with an advance by bKash: ৳500 for weddings, ৳300 for the others. The rest is paid when you're happy with the final invitation.
+Book with an advance by bKash: ৳500 for weddings, ৳300 for a custom design. The rest is paid when you're happy with the final invitation.
 
 See the designs: [website link]
 ```
@@ -91,7 +90,7 @@ It's simple:
 **Keyword set A: price**
 Keywords: `price`, `dam`, `daam`, `koto`, `cost`, `rate`, `দাম`, `কত`
 ```
-💍 Wedding ৳1,250 · 🎂 Birthday ৳800 · 💞 Anniversary ৳950
+💍 Wedding ৳1,250 · ✨ Custom design on request
 Advance by bKash: ৳500 (wedding) / ৳300 (others).
 
 Designs and live demos 👉 [website link]
@@ -100,7 +99,7 @@ Designs and live demos 👉 [website link]
 **Keyword set B: payment / bKash**
 Keywords: `bkash`, `payment`, `pay`, `advance`, `বিকাশ`, `পেমেন্ট`
 ```
-We take the advance by bKash: ৳500 for a wedding invitation, ৳300 for birthday or anniversary. 🤍
+We take the advance by bKash: ৳500 for a wedding invitation, ৳300 for a custom design. 🤍
 
 Please tell us your design code and event date first. We'll then send you the bKash number and confirm your booking.
 ```
@@ -157,7 +156,7 @@ Sent you the details in your inbox! 💌
 ```
 আসসালামু আলাইকুম! 🌸 Thanks for your comment.
 
-💍 Wedding ৳1,250 · 🎂 Birthday ৳800 · 💞 Anniversary ৳950
+💍 Wedding ৳1,250 · ✨ Custom design on request
 ✨ All designs with live demos: [website link]
 
 Tell us your occasion and date, and we'll help you pick the perfect design. 🤍

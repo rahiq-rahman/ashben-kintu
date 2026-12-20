@@ -1,9 +1,16 @@
+/* Li Mayukh (Lipighor) for every Bangla letter; Latin text keeps the fonts below.
+   The same files the invitation templates use, limited to the Bangla block. */
+@font-face { font-family: "Mayukh"; src: url("/templates/_core/fonts/mayukh.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Mayukh"; src: url("/templates/_core/fonts/mayukh-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC; }
+[lang="bn"] { font-synthesis: none; }
 /* Invitation builder — same palette as the website, tuned for a work tool. */
 :root {
   --ink: #5c1a22; --ink-2: #6b2131; --soft: #8a6f72; --line: #e2d9cf; --paper: #fbf7f2; --white: #fff;
   --accent: #5c1a22; --gold: #d9b98a; --leaf: #2f5d3a;
-  --body: "Cantarell", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Baumans", "Hind Siliguri", system-ui, sans-serif;
+  --body: "Mayukh", "Cantarell", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Mayukh", "Baumans", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }

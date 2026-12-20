@@ -5,3 +5,5 @@ node_modules/
 
 # Raw song sources (the site uses public/music)
 songs/
+
+dist/

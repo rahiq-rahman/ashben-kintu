@@ -238,7 +238,7 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
   margin: 5px 0 2px;
   padding: 2px 10px;
   border-radius: 99px;
-  font-family: "Tiro Bangla", "Noto Serif Bengali", serif;
+  font-family: "Mayukh", "Tiro Bangla", "Noto Serif Bengali", serif;
   font-size: 13px;
   color: var(--accent);
   background: rgba(224, 154, 0, 0.14);
@@ -319,7 +319,7 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
 }
 .dc-active {
   margin: 6px 0 0;
-  font-family: "Tiro Bangla", var(--font-display), serif;
+  font-family: "Mayukh", "Tiro Bangla", var(--font-display), serif;
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
@@ -421,7 +421,7 @@ body[data-lang="bn"] .polaroid figcaption { font-family: "Mayukh", "Tiro Bangla"
   border: 1.5px solid var(--gold-2);
   background: var(--foil);
   color: var(--ink);
-  font-family: "Hind Siliguri", sans-serif;
+  font-family: "Mayukh", "Hind Siliguri", sans-serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;

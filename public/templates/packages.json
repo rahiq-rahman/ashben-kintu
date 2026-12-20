@@ -24,75 +24,8 @@
         "countdown": true,
         "maps": true,
         "rsvp": true,
-        "letter": false,
-        "wishes": false,
         "music": true,
         "language": "বাংলা or English headings",
-        "preview": true,
-        "updates": true,
-        "online": "6 months"
-      }
-    },
-    {
-      "id": "birthday",
-      "tag": "Birthday",
-      "name": "Birthday Invitation",
-      "tagline": "One joyful page for one special person",
-      "price": 800,
-      "advance": 300,
-      "accent": "#f6d27a",
-      "soft": "#fff7dc",
-      "features": [
-        "Your photos as die-cut sticker cut-outs.",
-        "A long letter and six tappable memories.",
-        "Countdown to the big day.",
-        "Wishes from friends and family.",
-        "Bangla and English, soft music.",
-        "Guest RSVP so you know who is coming."
-      ],
-      "compare": {
-        "events": "1",
-        "opening": true,
-        "photos": true,
-        "countdown": true,
-        "maps": false,
-        "rsvp": true,
-        "letter": true,
-        "wishes": true,
-        "music": true,
-        "language": "বাংলা and English",
-        "preview": true,
-        "updates": true,
-        "online": "6 months"
-      }
-    },
-    {
-      "id": "anniversary",
-      "tag": "Anniversary",
-      "name": "Anniversary Invitation",
-      "tagline": "For the years together",
-      "price": 950,
-      "advance": 300,
-      "accent": "#7fd3cc",
-      "soft": "#e6f7f5",
-      "features": [
-        "A design made for the two of you.",
-        "Your photos, a letter, and memories.",
-        "Countdown to your day.",
-        "Bangla and English, soft music.",
-        "Guest RSVP so you know who is coming."
-      ],
-      "compare": {
-        "events": "1",
-        "opening": true,
-        "photos": true,
-        "countdown": true,
-        "maps": false,
-        "rsvp": true,
-        "letter": true,
-        "wishes": false,
-        "music": true,
-        "language": "বাংলা and English",
         "preview": true,
         "updates": true,
         "online": "6 months"
@@ -121,8 +54,6 @@
         "countdown": "On request",
         "maps": "On request",
         "rsvp": "On request",
-        "letter": "On request",
-        "wishes": "On request",
         "music": "On request",
         "language": "বাংলা and English",
         "preview": true,
@@ -134,8 +65,7 @@
   "compareRows": [
     {
       "key": "language",
-      "label": "Language",
-      "highlight": true
+      "label": "Language"
     },
     {
       "key": "events",
@@ -160,14 +90,6 @@
     {
       "key": "rsvp",
       "label": "Guest RSVP: who is coming and how many"
-    },
-    {
-      "key": "letter",
-      "label": "A letter and tappable memories"
-    },
-    {
-      "key": "wishes",
-      "label": "Wishes from family and friends"
     },
     {
       "key": "music",

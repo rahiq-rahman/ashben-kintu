@@ -86,20 +86,6 @@ When do you need the invitation by?:
 Anything else we should know:
 ```
 
-### Birthday version (swap in for "THE COUPLE")
-
-```
-━━━━━━━━━━━━━━━━
-🎂 BIRTHDAY PERSON
-━━━━━━━━━━━━━━━━
-Name:
-Age they're turning (optional):
-A short line under the name (optional):
-A letter to them (optional):
-Wishes from family (one per line, Name: message):
-Sign-off (e.g. Love, Ammu and Abbu):
-```
-
 ---
 
 ## 2. Order confirmed

@@ -82,7 +82,7 @@ RSVP is off by default. To use it, open the invitation's **RSVP** section and ti
 
 Sign in at `/admin/` with username **admin** and your `ADMIN_PASSWORD`. That's the owner account.
 
-- **Prices**: edit the four **packages** shown in the website's Prices section (Wedding ৳1,250 with ৳500 advance, Birthday ৳800, Anniversary ৳950, Custom on request; ৳300 advance each). Defaults live in `public/templates/packages.json`. Below them, set a price for each design (defaults in `templates.json`, all ৳1,250 = Wedding package). Every new invitation takes its design's price automatically, and it counts as revenue. Changing a price later doesn't touch invitations already made. The website shows these prices too (empty = "Message us for price").
+- **Prices**: edit the two **packages** shown in the website's Prices section (Wedding ৳1,250 with ৳500 advance, Custom on request with ৳300 advance). Defaults live in `public/templates/packages.json`. Below them, set a price for each design (defaults in `templates.json`, all ৳1,250 = Wedding package). Every new invitation takes its design's price automatically, and it counts as revenue. Changing a price later doesn't touch invitations already made. The website shows these prices too (empty = "Message us for price").
 - **Offers and discounts** (also on the Prices page): add an offer with a name, % or amount off, what it covers (everything, whole packages or chosen designs) and optional start/end dates. **Public** offers show on the website (crossed-out price, offer badge) and apply automatically to new invitations while they run; if two apply, the bigger saving wins. **Private** offers (e.g. friends & family) are only used when an admin picks one. On a single invitation, admins choose **No discount**, any offer, or **Custom discount** (% or amount, with a reason only the team sees). The invitation stores the price before discount and the discount as given, so editing or deleting an offer later never changes it. Revenue counts what the customer pays; the dashboard shows the total given in discounts.
 - **Dashboard**: revenue, collected vs. payment due, average price, revenue by month (last 12 months), and breakdowns by design and by team member. Filter by this month, 3 months, this year or all time.
 - **Invitations**: search and filter by who made it, status (live, draft, paid, due) and sort. Click **Due** or **Paid** on a row to change payment status. On an invitation, admins can change the price (discounts, extras) and tick **Paid in full**.
@@ -100,7 +100,7 @@ Sign in at `/admin/` with username **admin** and your `ADMIN_PASSWORD`. That's t
 
 These rules are enforced on the server, not just hidden in the page. Deleting an account signs that person out immediately; the invitations they made, and their revenue, stay. Accounts, prices and the invitation index are stored in Netlify Blobs (`meta` store) and are updated with conflict-safe writes, so several people can save at the same time.
 
-**Occasions:** each design belongs to a package (`package` in `templates.json`), and that decides the form in the builder. Wedding designs ask for the bride and groom and their parents. Anniversary designs (Memory Box) ask for husband and wife. Birthday designs (Candle Wish) ask for one birthday person (name, age, a line under the name), an optional letter, and wishes from family typed one per line as `Name: message`. Event presets, link names (`ayaan-weds-ayesha`, `kamal-and-shirin-anniversary`, `ayra-turns-5`) and titles follow the occasion.
+**Occasions:** each design belongs to a package (`package` in `templates.json`), and that decides the form in the builder. Wedding designs ask for the bride and groom and their parents. The website now sells weddings only: the birthday (Candle Wish) and anniversary (Memory Box) designs are out of the catalogue, but their template folders and the builder's birthday/anniversary forms are kept so invitations already made with them keep working.
 
 ## 5. Project structure
 
@@ -143,7 +143,7 @@ public/
 3. In `app.js`, change the id in `IC.boot({ id: "my-design", ... })` and redesign `intro()` and the sections. The shared engine (`_core/core.js`) gives you countdown, calendar, map, music, 3D carousel, petals, emblems, typing effect and translations.
 4. Add sample data for the demo under the same id in `_core/sample.js`.
 5. Add an entry to `templates.json`. Besides name, code and description, these fields drive the website's design gallery:
-   - `package`: which package it belongs to (`wedding`, `birthday`, `anniversary`, `custom`). This sets the occasion tabs and the bKash advance shown.
+   - `package`: which package it belongs to (`wedding` or `custom`). This sets the occasion tabs and the bKash advance shown.
    - `category`: one short style word (Elegant, Classic, Festive…). This is the Style filter.
    - `ceremonies`: e.g. `["Nikah", "Walima"]`. This is the Ceremony filter.
    - `featured`: `true` puts it first in the gallery; the first 3 featured designs are the ones you can switch between in the top phone.
