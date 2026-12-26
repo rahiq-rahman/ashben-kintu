@@ -13,7 +13,17 @@ function servePublicPages(): Plugin {
     apply: "serve",
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = (req.url ?? "").split("?")[0];
+        const [url, query] = (req.url ?? "").split("?");
+        // "/admin" or "/templates/gulnar" without the slash: send the browser to the folder, as Netlify does,
+        // instead of letting Vite answer with the homepage.
+        if (/^\/(templates|admin|replies)(\/[^/.]+)*$/.test(url)) {
+          const index = fileURLToPath(new URL(`.${url}/index.html`, `file://${publicDir}/`));
+          if (index.startsWith(publicDir) && existsSync(index)) {
+            res.statusCode = 301;
+            res.setHeader("Location", `${url}/${query ? `?${query}` : ""}`);
+            return res.end();
+          }
+        }
         if (!/^\/(templates|admin|replies)\//.test(url) && url !== "/404.html") return next();
         const file = fileURLToPath(new URL(`.${url.endsWith("/") ? `${url}index.html` : url}`, `file://${publicDir}/`));
         if (!file.startsWith(publicDir) || !file.endsWith(".html") || !existsSync(file)) return next();

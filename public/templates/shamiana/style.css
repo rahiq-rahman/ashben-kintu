@@ -212,3 +212,7 @@ body[data-lang="bn"] .together { letter-spacing: .04em; text-transform: none; fo
   .tuberose i, .rope, .lights .bulb .glow, .bd-photo img { animation: none !important; }
   .hero .name { opacity: 1; filter: none; letter-spacing: 0; transition: none; }
 }
+
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: radial-gradient(120% 75% at 50% 0%, #0e5e63 0%, #073236 100%); color: #f7f1e3; }
+.sec.story .sec-title { color: #f6e3b0; }

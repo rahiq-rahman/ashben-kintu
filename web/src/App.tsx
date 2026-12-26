@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { enrich, findPal, palId, type Catalog } from "./catalog";
 import { DesignDialog, type DialogState } from "./DesignDialog";
 import { Designs, type Status } from "./Designs";
-import { Footer, Closing, Faq, Guests, How, Versus } from "./Sections";
+import { Footer, Faq, How, Reviews, type Review, Versus } from "./Sections";
 import { Hero } from "./Hero";
 import { Packages } from "./Packages";
 import { glideTo, installGlide } from "./glide";
@@ -26,7 +26,7 @@ function useCatalog(): { status: Status; data: Catalog | null } {
       .catch(() => ({ packages: [] }));
     Promise.all([fetch("/templates/templates.json").then((r) => r.json()), pricing, packagesFile])
       .then(([tj, live, file]) => {
-        if (alive) setState({ status: "ready", data: enrich(tj.templates, live, file) });
+        if (alive) setState({ status: "ready", data: enrich(tj.templates.filter((t: { hidden?: boolean }) => !t.hidden), live, file) });
       })
       .catch(() => {
         if (alive) setState({ status: "error", data: null });
@@ -50,7 +50,7 @@ function useToastState() {
 }
 
 // ---------------------------------------------------------------- header
-function Header({ brand }: { brand: string }) {
+function Header({ brand, hasReviews }: { brand: string; hasReviews: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
@@ -71,11 +71,11 @@ function Header({ brand }: { brand: string }) {
       <nav className="nav" aria-label="Main">
         <a href="#templates">Designs</a>
         <a href="#packages">Prices</a>
-        <a href="#guests">Who it's for</a>
         <a href="#how">How it works</a>
+        {hasReviews ? <a href="#reviews">Reviews</a> : null}
         <a href="#faq">Questions</a>
       </nav>
-      <MessengerLink className="btn btn-small" text={MSG.ask}>
+      <MessengerLink className="btn-small" origin="ink" text={MSG.ask}>
         Message us
       </MessengerLink>
     </header>
@@ -86,7 +86,7 @@ function Header({ brand }: { brand: string }) {
 function FloatActions({ show }: { show: boolean }) {
   return createPortal(
     <div className={`float-actions${show ? " show" : ""}`} id="float-actions" inert={!show}>
-      <MessengerLink className="btn float-order" text={MSG.order}>
+      <MessengerLink className="float-order" origin="ink" text={MSG.order}>
         Order now
       </MessengerLink>
       <button
@@ -110,6 +110,13 @@ function FloatActions({ show }: { show: boolean }) {
 
 // ---------------------------------------------------------------- app
 export default function App() {
+  const [reviews, setReviews] = useState<Review[]>([]);
+  useEffect(() => {
+    fetch("/api/reviews")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: unknown) => setReviews(Array.isArray(list) ? (list as Review[]) : []))
+      .catch(() => setReviews([]));
+  }, []);
   const { status, data } = useCatalog();
   const { toast, show } = useToastState();
   const [dlg, setDlg] = useState<DialogState | null>(null);
@@ -213,7 +220,7 @@ export default function App() {
       <a className="skip" href="#templates">
         Skip to the designs
       </a>
-      <Header brand={brand} />
+      <Header brand={brand} hasReviews={reviews.length > 0} />
       <main>
         <Hero all={all} />
         <Designs
@@ -234,11 +241,10 @@ export default function App() {
           onClose={closeDialog}
         />
         <Packages packages={data?.packages ?? []} compareRows={data?.compareRows ?? []} popularPack={data?.popularPack ?? ""} />
-        <Guests />
         <Versus />
         <How />
+        <Reviews reviews={reviews} />
         <Faq packages={data?.packages ?? []} />
-        <Closing />
       </main>
       <Footer brand={brand} />
       <FloatActions show={past} />

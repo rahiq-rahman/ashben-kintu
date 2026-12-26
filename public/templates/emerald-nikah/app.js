@@ -75,14 +75,8 @@
     <path d="M29.5 9.2l1.05 2.6 2.8.2-2.15 1.8.68 2.72-2.38-1.48-2.38 1.48.68-2.72-2.15-1.8 2.8-.2z" fill="url(#cf)"/></svg>`;
 
   // Khatam (8-point star) ornament with flanking rules — static, no spin.
-  const KHATAM = `<svg viewBox="0 0 220 40" aria-hidden="true"><defs>${foilDef("kf")}</defs>
-    <g fill="none" stroke="url(#kf)">
-      <path d="M8 20h76M136 20h76" stroke-width="1"/><path d="M70 16l6 4-6 4M150 16l-6 4 6 4" stroke-width="1"/>
-      <g transform="translate(90 0) scale(.4)" stroke-width="2.6">
-        <path d="M50 6L62.89 18.89H81.11V37.11L94 50 81.11 62.89V81.11H62.89L50 94 37.11 81.11H18.89V62.89L6 50 18.89 37.11V18.89H37.11z"/>
-        <path d="M50 20L58.79 28.79H71.21V41.21L80 50 71.21 58.79V71.21H58.79L50 80 41.21 71.21H28.79V58.79L20 50 28.79 41.21V28.79H41.21z" stroke-width="1.6"/>
-      </g>
-    </g><circle cx="110" cy="20" r="2.6" fill="url(#kf)"/></svg>`;
+  // Gold mandala ornament (ornament.png), used in place of the old SVG divider.
+  const KHATAM = `<img class="ornament-img" src="${BASE}ornament.png" alt="" decoding="async">`;
 
   function foilDef(id) {
     return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">

@@ -142,9 +142,37 @@ export function Designs({ status, all, packages, popularDesign, gallery, onOpen 
     if (!row) return;
     setArrows({ prev: row.scrollLeft < 4, next: row.scrollLeft + row.clientWidth > row.scrollWidth - 4 });
   };
+  // Smooth glide to the nearest card. The browser's own smooth scroll fights the row's snap points,
+  // so snapping is switched off for the glide and restored at the end, landing on a card.
+  const glideRef = useRef<number>(0);
   const slide = (dir: number) => {
     const row = rowRef.current;
-    row?.scrollBy({ left: dir * Math.max(320, (row.clientWidth || 0) * 0.8), behavior: "smooth" });
+    if (!row) return;
+    const gallery = row.querySelector(".gallery");
+    const cards = Array.from(gallery?.children ?? []) as HTMLElement[];
+    const rowLeft = row.getBoundingClientRect().left;
+    const pad = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0;
+    const from = row.scrollLeft;
+    const want = from + dir * Math.max(320, (row.clientWidth || 0) * 0.8);
+    let to = want;
+    let best = Infinity;
+    for (const c of cards) {
+      const at = c.getBoundingClientRect().left - rowLeft + from - pad;
+      if (Math.abs(at - want) < best) { best = Math.abs(at - want); to = at; }
+    }
+    to = Math.max(0, Math.min(to, row.scrollWidth - row.clientWidth));
+    cancelAnimationFrame(glideRef.current);
+    const dur = 600;
+    const t0 = performance.now();
+    row.style.scrollSnapType = "none";
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      row.scrollLeft = from + (to - from) * e;
+      if (k < 1) glideRef.current = requestAnimationFrame(step);
+      else row.style.scrollSnapType = "";
+    };
+    glideRef.current = requestAnimationFrame(step);
   };
 
   useEffect(() => {
@@ -205,9 +233,9 @@ export function Designs({ status, all, packages, popularDesign, gallery, onOpen 
       <div className="browse-head">
         <div className="browse-copy">
           <h2 id="designs-title">
-            Our designs <span className="count-pill" id="cat-n">{ready ? String(all.length) : ""}</span>
+            Choose your design
           </h2>
-          <p className="browse-sub">Closed, opened, and made yours by hand</p>
+          {/* <p className="browse-sub">Closed, opened, and made yours by hand</p> */}
           <p>
             Every design begins as a cover your guests tap to open, then unfolds onto your own page. Slide through the collection, try any one of them, then send us its code.
           </p>

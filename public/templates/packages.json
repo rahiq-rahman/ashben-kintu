@@ -28,7 +28,7 @@
         "language": "বাংলা or English headings",
         "preview": true,
         "updates": true,
-        "online": "6 months"
+        "online": "24 months"
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "Custom Design",
       "tagline": "Your own idea, made for you",
       "price": null,
-      "advance": 300,
+      "advance": null,
       "accent": "#b9e0a0",
       "soft": "#eef8e8",
       "features": [
@@ -58,7 +58,7 @@
         "language": "বাংলা and English",
         "preview": true,
         "updates": true,
-        "online": "6 months"
+        "online": "24 months"
       }
     }
   ],

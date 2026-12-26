@@ -343,6 +343,7 @@
     },
     {
       "id": "shamiana",
+      "hidden": true,
       "code": "SH-04",
       "name": "Shamiana",
       "tagline": "Pull the rope and the canopy curtains part",
@@ -423,6 +424,7 @@
     },
     {
       "id": "nakshi-kantha",
+      "hidden": true,
       "code": "NK-05",
       "name": "Nakshi Kantha",
       "tagline": "A hand-stitched quilt that unfolds",
@@ -503,6 +505,7 @@
     },
     {
       "id": "jharokha",
+      "hidden": true,
       "code": "JH-08",
       "name": "Jharokha",
       "tagline": "A haveli's carved windows open one by one",
@@ -586,6 +589,7 @@
     },
     {
       "id": "purnima",
+      "hidden": true,
       "code": "PU-09",
       "name": "Purnima",
       "tagline": "Clouds part and the full moon rises",
@@ -827,6 +831,7 @@
     },
     {
       "id": "banafsha",
+      "hidden": true,
       "code": "BF-12",
       "name": "Banafsha",
       "tagline": "Wisteria, lilac and a palace sketched in ink",
@@ -907,6 +912,7 @@
     },
     {
       "id": "darwaza",
+      "hidden": true,
       "code": "DZ-13",
       "name": "Darwaza",
       "tagline": "Ivory doors open onto candlelight",
@@ -989,6 +995,7 @@
     },
     {
       "id": "shaam-e-mehndi",
+      "hidden": true,
       "code": "SM-14",
       "name": "Shaam-e-Mehndi",
       "tagline": "A watercolour Mehndi night that plays like a film",
@@ -1115,6 +1122,7 @@
     },
     {
       "id": "jhoola",
+      "hidden": true,
       "code": "JL-16",
       "name": "Jhoola",
       "tagline": "Sage, rose and a couple on a swing",
@@ -1176,6 +1184,7 @@
     },
     {
       "id": "qubool",
+      "hidden": true,
       "code": "QB-17",
       "name": "Qubool",
       "tagline": "A carved arch, two hands and \"Qubool hai\"",
@@ -1221,6 +1230,7 @@
     },
     {
       "id": "lifafa",
+      "hidden": true,
       "code": "LF-18",
       "name": "Lifafa",
       "tagline": "A red damask envelope with a wax seal",
@@ -1302,6 +1312,7 @@
     },
     {
       "id": "gulabi",
+      "hidden": true,
       "code": "GB-19",
       "name": "Gulabi",
       "tagline": "Blush voile, candles and a ribboned card",
@@ -1364,6 +1375,7 @@
     },
     {
       "id": "dholak",
+      "hidden": true,
       "code": "DK-20",
       "name": "Dholak",
       "tagline": "Yellow curtains, dhols and a glitter ring",
@@ -1426,6 +1438,7 @@
     },
     {
       "id": "mayoon",
+      "hidden": true,
       "code": "MY-21",
       "name": "Mayoon",
       "tagline": "Golden hour, lanterns and a flower swing",
@@ -1471,6 +1484,7 @@
     },
     {
       "id": "dulha",
+      "hidden": true,
       "code": "DL-22",
       "name": "Dulha",
       "tagline": "The groom's Mehndi, with dhol and marigolds",

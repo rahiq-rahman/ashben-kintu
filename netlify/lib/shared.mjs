@@ -497,7 +497,7 @@ export const REPLIES_KEY_RE = /^[a-f0-9]{32}$/;
 // A guest link stays open for LINK_MONTHS from the first time it is published
 // (drafts don't use up time). Admins can extend it. After that, guests see an
 // "invitation has ended" page; the invitation itself and its revenue are kept.
-export const LINK_MONTHS = 6;
+export const LINK_MONTHS = 24;
 
 /** Same day-of-month N months later, clamped (31 Aug + 6 months = 28/29 Feb). */
 export function addMonths(iso, n) {

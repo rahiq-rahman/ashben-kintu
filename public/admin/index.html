@@ -39,6 +39,7 @@
         <a href="#/cards" data-tab="cards">Invitations</a>
         <a href="#/team" data-tab="team" class="admin-only">Team</a>
         <a href="#/prices" data-tab="prices" class="admin-only">Prices</a>
+        <a href="#/reviews" data-tab="reviews" class="admin-only">Reviews</a>
       </nav>
       <span class="who" id="who"></span>
       <a class="bar-link hide-sm" href="/" target="_blank" rel="noopener">Website</a>
@@ -115,6 +116,20 @@
         <p class="lead muted"><b>Public</b> offers show on the website, crossed-out price and all, and apply automatically to new invitations while they run. <b>Private</b> offers (e.g. friends &amp; family) are only used when an admin picks one on an invitation. For a one-off discount, open the invitation and choose <b>Custom discount</b> under Price. Editing an offer never changes invitations already made.</p>
         <div id="offer-list" class="offer-list"></div>
         <div class="row-end"><p class="save-status" id="prices-status" role="status"></p><button class="btn" type="submit">Save prices</button></div>
+      </form>
+    </main>
+
+    <!-- Reviews (admins) -->
+    <main id="view-reviews" class="page" hidden>
+      <div class="list-head"><h1>Reviews</h1></div>
+      <form id="reviews-form">
+        <p class="lead muted">Reviews shown on the website's Reviews section. Only add reviews from customers who agreed to be shown, and type them exactly as the customer wrote them. The section hides itself when the list is empty.</p>
+        <div id="review-list" class="review-edit-list"></div>
+        <div class="row-end">
+          <button class="btn btn-small btn-line" type="button" id="add-review">Add a review</button>
+          <p class="save-status" id="reviews-status" role="status"></p>
+          <button class="btn" type="submit">Save reviews</button>
+        </div>
       </form>
     </main>
 

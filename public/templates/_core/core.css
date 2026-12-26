@@ -75,7 +75,7 @@ a { color: inherit; }
 /* ---------- intro layer ---------- */
 #intro { position: fixed; inset: 0; z-index: 500; }
 body.opened #intro { pointer-events: none; }
-#app { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; overflow-x: hidden; overflow-x: clip; }
+#app { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; }
 body:not(.opened) #app { visibility: hidden; }
 /* Opening: the invitation fades up under the intro and the first scene settles from a slight zoom. */
 #app { transition: opacity 1.6s var(--ease-soft); }
@@ -86,6 +86,10 @@ body:not(.opened) #app { opacity: 0; }
 
 /* ---------- sections & type ---------- */
 .sec { position: relative; padding: 72px 24px; text-align: center; }
+/* Section backgrounds run the full width of a laptop screen, not only the phone column:
+   the section paints a full-width copy of its own background behind the column. */
+.sec { isolation: isolate; }
+.sec::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: inherit; z-index: -1; pointer-events: none; }
 .sec-title { font-family: var(--font-display); font-weight: 500; color: var(--accent); font-size: clamp(28px, 8vw, 36px); line-height: 1.15; margin: 0 0 8px; }
 .sec-kicker { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; font-weight: 600; }
 .divider { width: 140px; height: 14px; margin: 14px auto 26px; background:
@@ -116,6 +120,12 @@ body:not(.opened) .tw { animation-play-state: paused; }
   transition: transform .2s, box-shadow .2s;
 }
 .btn:active { transform: scale(.97); }
+/* origin hover (IC.origin): the fill grows from the pointer and shrinks back toward where it left */
+.origin-btn { position: relative; overflow: hidden; isolation: isolate; }
+.origin-btn .ob-fill { position: absolute; z-index: -1; left: var(--ob-x, 50%); top: var(--ob-y, 50%); width: var(--ob-size, 0px); height: var(--ob-size, 0px);
+  border-radius: 50%; background: var(--btn-ink); pointer-events: none; transform: translate(-50%, -50%) scale(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.origin-btn:hover .ob-fill, .origin-btn:focus-visible .ob-fill { transform: translate(-50%, -50%) scale(1); }
+.origin-btn:hover, .origin-btn:focus-visible { color: var(--btn-bg); }
 .btn-ghost { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
 .ico { display: inline-flex; width: 18px; height: 18px; flex: none; }
@@ -207,8 +217,8 @@ body:not(.opened) .tw { animation-play-state: paused; }
   box-shadow: 0 20px 36px -24px rgba(0,0,0,.45); }
 .map-card svg { width: 100%; height: 100%; display: block; }
 .map-card .route { animation: dash 1.4s linear infinite; }
-.map-card .pin { animation: pin-bounce 1.6s ease-in-out infinite; transform-origin: 248px 64px; }
-.map-card .pin-shadow { animation: pin-shadow 1.6s ease-in-out infinite; transform-origin: 248px 66px; }
+.map-card .pin { animation: pin-bounce 1.6s ease-in-out infinite; transform-origin: 248px 94px; }
+.map-card .pin-shadow { animation: pin-shadow 1.6s ease-in-out infinite; transform-origin: 248px 96px; }
 @keyframes dash { to { stroke-dashoffset: -32; } }
 @keyframes pin-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes pin-shadow { 0%,100% { transform: scale(1); opacity: .2; } 50% { transform: scale(.7); opacity: .1; } }
@@ -255,3 +265,9 @@ textarea.rsvp-in { resize: vertical; min-height: 84px; }
 .rsvp-demo { margin: 10px 0 0; font-size: 12px; color: var(--muted); font-style: italic; }
 .rsvp-done .btn { margin-top: 14px; }
 .rsvp-closed { margin: 0; color: var(--muted); }
+
+/* Demo pages: large "Ashben Kintu Preview" watermark across the design (added by IC.boot on the showcase demos only). */
+.demo-badge { position: fixed; top: 50%; left: 50%; z-index: 2000; transform: translate(-50%, -50%) rotate(-28deg);
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 6.5vw, 96px); line-height: 1; letter-spacing: .06em;
+  color: rgba(40, 30, 20, .16); text-shadow: 0 0 1px rgba(255, 255, 255, .35), 0 0 18px rgba(255, 255, 255, .18);
+  white-space: nowrap; pointer-events: none; user-select: none; }

@@ -447,6 +447,29 @@
     clearTimeout(t._t);
     t._t = setTimeout(() => t.classList.remove("show"), 2200);
   };
+  // Hover motion for a button (same as the website's origin buttons): the fill grows from the pointer.
+  IC.origin = function (el) {
+    el.classList.add("origin-btn");
+    const fill = document.createElement("span");
+    fill.className = "ob-fill";
+    fill.setAttribute("aria-hidden", "true");
+    el.prepend(fill);
+    const place = (x, y) => {
+      const r = el.getBoundingClientRect();
+      const size = Math.ceil(2 * Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y)));
+      el.style.setProperty("--ob-x", x + "px");
+      el.style.setProperty("--ob-y", y + "px");
+      el.style.setProperty("--ob-size", size + "px");
+    };
+    const fromPointer = (e) => {
+      const r = el.getBoundingClientRect();
+      place(e.clientX - r.left, e.clientY - r.top);
+    };
+    el.addEventListener("pointerenter", fromPointer);
+    el.addEventListener("pointerleave", fromPointer);
+    return el;
+  };
+
   IC.copy = async function (text, msg) {
     try {
       await navigator.clipboard.writeText(text);
@@ -475,7 +498,7 @@
       d.wedding.venue ? h("h3", { class: "venue" }, d.wedding.venue) : null,
       d.wedding.address ? h("p", { class: "address" }, d.wedding.address) : null,
       h("div", { class: "btn-row" },
-        link ? h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, h("span", { class: "ico", svg: ICONS.pin, "aria-hidden": "true" }), L.directions) : null,
+        link ? IC.origin(h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, h("span", { class: "ico", svg: ICONS.pin, "aria-hidden": "true" }), L.directions)) : null,
         addr ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => IC.copy(addr, L.copied) }, h("span", { class: "ico", svg: ICONS.copy, "aria-hidden": "true" }), L.copyAddr) : null
       )
     );
@@ -930,17 +953,41 @@
   /** Illustrated map with an animated route and pin. Palette optional. */
   ART.map = function (p = {}) {
     const bg = p.bg || "#f3e9dc", road = p.road || "#ffffff", block = p.block || "#e6d6c3", water = p.water || "#bcd7dc", park = p.park || "#cfe0bf", route = p.route || "#6e1f2f", pin = p.pin || "#6e1f2f";
+    // Seeded random so every render of a palette draws the same streets.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const parts = [];
+    // City blocks on a loose grid, with some parks and tree shading.
+    const cell = 40;
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 9; c++) {
+        const x = c * cell + 4 + rnd() * 6, y = r * cell - 6 + rnd() * 6;
+        const w = 26 + rnd() * 8, h = 26 + rnd() * 8;
+        const isPark = rnd() < 0.14;
+        parts.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(2 + rnd() * 3).toFixed(1)}" fill="${isPark ? park : block}"/>`);
+        if (isPark) {
+          for (let t = 0; t < 4; t++) {
+            parts.push(`<circle cx="${(x + 4 + rnd() * (w - 8)).toFixed(1)}" cy="${(y + 4 + rnd() * (h - 8)).toFixed(1)}" r="${(2 + rnd() * 1.5).toFixed(1)}" fill="#000" opacity=".1"/>`);
+          }
+        }
+      }
+    }
+    const blocks = parts.join("\n      ");
     return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="320" height="200" fill="${bg}"/>
+      ${blocks}
       <path d="M-10 150 C 60 130 110 175 180 160 S 290 120 340 140 L340 210 L-10 210Z" fill="${water}"/>
-      <rect x="20" y="20" width="60" height="40" rx="6" fill="${block}"/><rect x="96" y="14" width="48" height="56" rx="6" fill="${block}"/>
-      <rect x="200" y="26" width="90" height="34" rx="6" fill="${block}"/><rect x="216" y="76" width="56" height="40" rx="6" fill="${park}"/>
-      <rect x="30" y="80" width="70" height="44" rx="6" fill="${park}"/><rect x="120" y="90" width="64" height="36" rx="6" fill="${block}"/>
+      <path d="M200 -10 C 190 30 230 60 215 96 S 250 130 262 150" stroke="${water}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+      <g stroke="${road}" stroke-width="2.5" fill="none" opacity=".9">
+        <path d="M0 40 H320 M0 100 H320 M0 170 H320 M40 0 V200 M120 0 V200 M280 0 V200"/>
+        <path d="M0 15 L80 60 M250 0 L320 40 M0 190 L110 120 M180 200 L320 110"/>
+      </g>
       <path d="M0 74 H320 M160 0 V200 M0 134 C 80 128 120 140 320 120 M190 0 L300 200" stroke="${road}" stroke-width="9" fill="none"/>
-      <path class="route" d="M30 180 C 60 140 110 150 160 120 S 230 90 248 64" stroke="${route}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
+      <path d="M160 0 V200 M0 74 H320" stroke="${road}" stroke-width="2" fill="none" opacity=".5" stroke-dasharray="3 5"/>
+      <path class="route" d="M30 180 C 60 140 110 150 160 120 S 230 120 248 94" stroke="${route}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
       <circle cx="30" cy="180" r="6" fill="#fff" stroke="${route}" stroke-width="3"/>
-      <g class="pin"><path d="M248 64 c -12 -14 -16 -20 -16 -28 a16 16 0 0 1 32 0 c 0 8 -4 14 -16 28z" fill="${pin}"/><circle cx="248" cy="36" r="6" fill="#fff"/></g>
-      <ellipse class="pin-shadow" cx="248" cy="66" rx="9" ry="3" fill="#000" opacity=".2"/>
+      <g class="pin"><path d="M248 94 c -12 -14 -16 -20 -16 -28 a16 16 0 0 1 32 0 c 0 8 -4 14 -16 28z" fill="${pin}"/><circle cx="248" cy="66" r="6" fill="#fff"/></g>
+      <ellipse class="pin-shadow" cx="248" cy="96" rx="9" ry="3" fill="#000" opacity=".2"/>
     </svg>`;
   };
 
@@ -1238,6 +1285,8 @@
     if (window.__INVITE__) return start(window.__INVITE__);
     // Live demos play the song chosen for the design (templates.json "song").
     const sample = JSON.parse(JSON.stringify((window.IC_SAMPLE && window.IC_SAMPLE[tpl.id]) || {}));
+    // Demo pages carry a "preview" label so they are never mistaken for a real invite.
+    document.body.append(h("div", { class: "demo-badge", "aria-hidden": "true" }, "Ashben Kintu Preview"));
     const songOf = fetch("/templates/templates.json")
       .then((r) => r.json())
       .then((j) => {

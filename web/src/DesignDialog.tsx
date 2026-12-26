@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { demoUrl, findPal, chooseText, offerLine, palettesOf, palId, type Pack, type Template } from "./catalog";
 import { money } from "./config";
-import { copyText, MessengerLink, priceNodes, useToast } from "./ui";
+import { copyText, MessengerLink, OriginButton, priceNodes, useToast } from "./ui";
 
 export interface DialogState {
   list: Template[];
@@ -184,12 +184,12 @@ export function DesignDialog({ state, packages, more, onStep, onPalette, onToggl
               ) : null}
             </div>
             <div className="dlg-actions">
-              <MessengerLink className="btn" text={chooseText(t, pal)}>
+              <MessengerLink origin="ink" text={chooseText(t, pal)}>
                 {pals.length > 1 ? "Choose this design and colour" : "Choose this design"}
               </MessengerLink>
-              <a className="btn btn-line" href={demoUrl(t, pal)} target="_blank" rel="noopener">
+              <OriginButton className="btn-origin-line" href={demoUrl(t, pal)} target="_blank" rel="noopener">
                 Open full screen
-              </a>
+              </OriginButton>
             </div>
             <p className="dlg-tip muted">It feels best in your hand: open this page on your phone to try it there.</p>
           </div>

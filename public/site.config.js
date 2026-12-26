@@ -24,5 +24,5 @@ window.SITE = {
 
   // Currency symbol for prices set in /templates/templates.json ("price": 2500).
   // Templates with "price": null show "Message us for price".
-  currency: "৳",
+  currency: "BDT ",
 };

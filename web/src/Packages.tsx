@@ -32,9 +32,13 @@ function PackageCard({ p, popularId }: { p: Pack; popularId: string }) {
       </ul>
       <div className="pk-foot">
         <p className="pk-advance">
-          {typeof p.advance === "number" && p.advance > 0 ? `Book with a ${money(p.advance)} advance by bKash.` : "No advance needed to book."}
+          {typeof p.advance === "number" && p.advance > 0
+            ? `Book with a ${money(p.advance)} advance by bKash.`
+            : p.price == null
+              ? "Advance on request."
+              : "No advance needed to book."}
         </p>
-        <MessengerLink className="btn pk-btn" text={`Assalamu alaikum! We'd like to book the ${p.name} package.`}>
+        <MessengerLink className="pk-btn" origin="ink" text={`Assalamu alaikum! We'd like to book the ${p.name} package.`}>
           Book this pack
         </MessengerLink>
       </div>
@@ -128,7 +132,7 @@ export function Packages({ packages, compareRows, popularPack }: { packages: Pac
                   <span className="sr">Book</span>,
                   list.map((p) => (
                     <td key={p.id}>
-                      <MessengerLink className="btn btn-small btn-line" text={`Assalamu alaikum! We'd like to book the ${p.name} package.`}>
+                      <MessengerLink className="btn-small" origin="line" text={`Assalamu alaikum! We'd like to book the ${p.name} package.`}>
                         Book
                       </MessengerLink>
                     </td>

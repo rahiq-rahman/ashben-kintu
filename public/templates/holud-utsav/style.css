@@ -463,3 +463,6 @@ body[data-lang="bn"] .polaroid figcaption { font-family: "Mayukh", "Tiro Bangla"
   .bunting i, .env-scene .hint, .frame-photo img, .wreath .wl, .audio-pill.is-playing .ap-disc i { animation: none !important; }
   .names .n1, .names .n2, .names i { opacity: 1; filter: none; letter-spacing: 0; transition: none; }
 }
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: radial-gradient(120% 75% at 50% 0%, #b0154f 0%, #6d0c30 100%); color: #fff6e6; }
+.sec.story .sec-title { color: #ffe39a; }

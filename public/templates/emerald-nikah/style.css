@@ -97,8 +97,8 @@
 .fl-closing { width: min(320px, 86vw); height: 120px; margin: -30px auto 6px; }
 
 /* ------------------------------------------------ ornaments */
-.ornament { width: 220px; max-width: 68%; margin: 12px auto 30px; }
-.ornament svg { width: 100%; height: auto; display: block; }
+.ornament { width: 140px; max-width: 45%; margin: 12px auto 30px; }
+.ornament svg, .ornament-img { width: 100%; height: auto; display: block; }
 .crescent { width: 30px; height: 30px; margin: 4px 0; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
 .crescent svg { width: 100%; height: 100%; display: block; }
 .crescent.big { width: 56px; height: 56px; margin: 0 auto 12px; }
@@ -145,7 +145,7 @@
 .door-scene.opening .door.right { transform: rotateY(106deg); }
 .door-panel { position: absolute; inset: 0;
   background:
-    url("assets/doors.jpg") left center / 200% 100% no-repeat,
+    var(--doors-img, url("doors.jpg")) left center / 200% 100% no-repeat,
     linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, 0) 18%, rgba(255, 255, 255, .05) 50%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, .3)),
     var(--wood) 0 0 / 220px 220px,
     linear-gradient(180deg, #0e4a3a, #0b3d30 60%, #08301f);
@@ -154,6 +154,7 @@
 .door.left .door-panel { border-right: 1px solid #051c16; }
 .door.right .door-panel { border-left: 1px solid rgba(255, 220, 150, .12); }
 /* raised, carved panels */
+.door .panel { display: none; }
 .door .panel { position: absolute; left: 15%; right: 15%;
   background: var(--girih-bold) center / 30px 30px, linear-gradient(160deg, #0f5040, #0a3a2e);
   box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, .07), inset -2px -2px 0 rgba(0, 0, 0, .45), inset 0 0 18px rgba(0, 0, 0, .5),
@@ -212,7 +213,7 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
 /* ------------------------------------------------ dark sections */
 .sec.dark { background: var(--dark-bg); color: #e6eee8; }
 .sec.dark .sec-title { color: #f6e9c4; }
-.sec.dark .cd-cell { background: rgba(255, 255, 255, .035); border-color: rgba(201, 163, 78, .4); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .08); }
+.sec.dark .cd-cell { background: rgba(255, 255, 255, .035); border: 0; box-shadow: none; }
 .sec.dark .cd-cell b { color: #f6e9c4; font-family: var(--font-display); font-weight: 500; }
 .sec.dark .cd-cell span { color: #b4c6bc; }
 .sec.dark .btn { background: var(--foil); color: #1f1606; border: 0; }
@@ -226,7 +227,7 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
 .rays { position: absolute; top: 40px; left: 50%; width: 380px; height: 380px; margin-left: -190px; border-radius: 50%; opacity: 0; transition: opacity 1.4s ease;
   background: radial-gradient(circle, rgba(255, 210, 120, .26) 0%, rgba(255, 210, 120, .08) 38%, rgba(255, 210, 120, 0) 66%); pointer-events: none; }
 .lamp-wrap.lit .rays { opacity: 1; }
-.date-arch { position: relative; z-index: 1; margin-top: 18px; width: min(78vw, 290px); padding: 46px 20px 30px; border-radius: 50% 50% 16px 16px / 30% 30% 16px 16px;
+.date-arch { position: relative; z-index: 1; margin-top: 18px; width: min(78vw, 290px); padding: 46px 20px 30px; border-radius: 50%;
   background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); text-align: center;
   box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .7);
   opacity: .14; filter: blur(4px); transform: translateY(10px); --ff-w: 1.5px; --ff-gap: 6px;
@@ -247,6 +248,8 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
 .c3d.arched .event-card {
   background: var(--grain-dark) 0 0 / 180px, url("assets/paper.jpg") center / 600px, linear-gradient(180deg, #fffdf6, #f8f1e0);
   box-shadow: 0 24px 40px -22px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(176, 138, 66, .55), inset 0 0 0 7px var(--card), inset 0 0 0 8px rgba(176, 138, 66, .35); }
+/* Festivities cards are rectangular (the arch stays on the photos and the reception card). */
+.c3d.events.arched .event-card { border-radius: 18px; }
 
 /* ------------------------------------------------ reception */
 .reception-card { position: relative; overflow: hidden; border-radius: 50% 50% 22px 22px / 22% 22% 22px 22px; padding: 98px 26px 52px; color: #f1e6c8;
@@ -276,3 +279,11 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
   .lantern.hang, .lamp-btn, .stars i, .rc-stars i, .m-photo img, .lantern .flame { animation: none !important; }
   .hero .name { opacity: 1; filter: none; letter-spacing: .01em; transition: none; }
 }
+
+/* Colourways with their own door photo (the palette sets body[data-palette]). */
+body[data-palette="midnight"] { --doors-img: url("doors-midnight.jpg"); }
+body[data-palette="maroon"] { --doors-img: url("doors-maroon.jpg"); }
+
+/* Our story: the same dark emerald band as Save the date. */
+.sec.story { background: var(--emerald-bg); color: #e6eee8; }
+.sec.story .sec-title { color: #f6e9c4; }

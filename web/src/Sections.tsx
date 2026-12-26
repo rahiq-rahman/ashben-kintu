@@ -4,55 +4,6 @@ import { BrandMark, MessengerLink } from "./ui";
 
 // Static sections of the showcase page: the guest list, paper vs digital, steps, questions, closing.
 
-export function Guests() {
-  return (
-    <section className="guests" id="guests" aria-labelledby="guests-title">
-      <div className="guests-intro">
-        <p className="eyebrow">Who it's for</p>
-        <h2 id="guests-title">Made for everyone on your list</h2>
-        <p>A printed card reaches the people you can visit. A link reaches everyone. Here's what it does for each of them.</p>
-      </div>
-      <ol className="guest-list">
-        <li>
-          <div className="guest-who">
-            <h3>Nanu and Dada</h3>
-            <p lang="bn">নানু-দাদু</p>
-          </div>
-          <p>Headings in Bangla if you like, and nothing to download: it opens straight from WhatsApp. One tap shows the venue to whoever is driving them.</p>
-        </li>
-        <li>
-          <div className="guest-who">
-            <h3>The cousins in London, Dubai and Toronto</h3>
-            <p lang="bn">বিদেশে থাকা কাজিনরা</p>
-          </div>
-          <p>The countdown and the calendar reminder show the right time where they live. They see your photos and every event, even if they can only join the Nikah on a video call.</p>
-        </li>
-        <li>
-          <div className="guest-who">
-            <h3>Your friends</h3>
-            <p lang="bn">বন্ধুরা</p>
-          </div>
-          <p>Each event gets its own card with the time, the place and what colour to wear for the Holud. The venue opens in Google Maps, and the date goes into their calendar in one tap.</p>
-        </li>
-        <li>
-          <div className="guest-who">
-            <h3>Your parents' colleagues and neighbours</h3>
-            <p lang="bn">আব্বু-আম্মুর সহকর্মী ও প্রতিবেশী</p>
-          </div>
-          <p>When the link is shared, WhatsApp and Facebook show your names, the date and your photo, so it arrives looking as considered as a card in an envelope.</p>
-        </li>
-        <li>
-          <div className="guest-who">
-            <h3>The two of you, two days before the Walima</h3>
-            <p lang="bn">আপনারা দুজন</p>
-          </div>
-          <p>The venue moves, or the time changes. Tell us, and we update the same link. Everyone who opens it sees the new details: no reprints, no second round of phone calls.</p>
-        </li>
-      </ol>
-    </section>
-  );
-}
-
 export function Versus() {
   return (
     <section className="versus" id="paper-vs-digital" aria-labelledby="versus-title">
@@ -220,40 +171,15 @@ export function Faq({ packages }: { packages: Pack[] }) {
       <details>
         <summary>How do we pay?</summary>
         <p>
-          Book with an advance by bKash: <span>{advance("wedding", "৳500")}</span> for a wedding invitation, <span>{advance("custom", "৳300")}</span> for a custom design. The advance confirms your booking, and we send the payment details on Messenger.
+          Book with an advance by bKash: <span>{advance("wedding", "BDT 500")}</span> for a wedding invitation, <span>{advance("custom", "on request")}</span> for a custom design. The advance confirms your booking, and we send the payment details on Messenger.
         </p>
       </details>
       <details>
         <summary>How long does the link stay online?</summary>
         <p>
-          Six months from the day you first share it. That covers every event from the Holud to the Walima, and leaves time for guests to look back at the photos afterwards. If you'd like it to stay open longer, ask us.
+          Two years from the day you first share it. That covers every event from the Holud to the Walima, and leaves time for guests to look back at the photos afterwards. If you'd like it to stay open longer, ask us.
         </p>
       </details>
-    </section>
-  );
-}
-
-export function Closing() {
-  const wa = whatsappUrl(MSG.ask);
-  return (
-    <section className="closing-cta">
-      <p className="eyebrow" style={{ color: "var(--gold)" }}>
-        Begin
-      </p>
-      <h2>
-        Let's make your <em>invitation</em>
-      </h2>
-      <p>Send us the design code and the date of your occasion. We'll reply on Messenger with the few things we need from you.</p>
-      <div className="hero-actions">
-        <MessengerLink className="btn btn-light" text={MSG.ask}>
-          Message us on Facebook
-        </MessengerLink>
-        {wa ? (
-          <a className="btn btn-line-light" href={wa} target="_blank" rel="noopener">
-            WhatsApp
-          </a>
-        ) : null}
-      </div>
     </section>
   );
 }
@@ -298,5 +224,57 @@ export function Footer({ brand }: { brand: string }) {
         </a>
       </nav>
     </footer>
+  );
+}
+
+// Real customer reviews, read from public/reviews.json:
+// [{ "name": "...", "text": "...", "design": "optional", "rating": 1-5 optional }].
+// Shows nothing while the file is empty, so only real testimonials appear.
+export type Review = { name: string; text: string; design?: string; rating?: number };
+
+export function Reviews({ reviews }: { reviews: Review[] }) {
+  if (reviews.length === 0) return null;
+  const initials = (name: string) =>
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase();
+  return (
+    <section className="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div className="rule-head">
+        <p className="eyebrow">Reviews</p>
+      </div>
+      <h2 id="reviews-title">What our customers say</h2>
+      <ul className="review-list">
+        {reviews.map((r, i) => (
+          <li key={i} className="review">
+            <div className="review-by-row">
+              <div className="review-avatar" aria-hidden="true">
+                {initials(r.name)}
+              </div>
+              <p className="review-by">
+                <strong>{r.name}</strong>
+                {r.design ? (
+                  <>
+                    <br />
+                    <span>{r.design}</span>
+                  </>
+                ) : null}
+              </p>
+            </div>
+            {r.rating ? (
+              <p className="review-stars" aria-label={`${r.rating} out of 5 stars`}>
+                {"★".repeat(r.rating)}
+                {"☆".repeat(5 - r.rating)}
+              </p>
+            ) : null}
+            <p className="review-text">“{r.text}”</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

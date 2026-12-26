@@ -7,7 +7,15 @@
     return d.toISOString().slice(0, 10);
   };
   const W = 75;
-  const photos = (caps) => caps.map((c, i) => ({ src: `/templates/_demo/photo${i + 1}.svg`, caption: c }));
+  // photo4 is a real photo (.jpg); the others are the drawn .svg placeholders.
+  // Story photos for the named moments (used by every template's demo).
+  const STORY = {
+    "Our first meeting": "story-first-meet.jpg",
+    "Golden hour": "story-golden-hour.jpg",
+    "Under the stars": "story-under-the-stars.jpg",
+    "Our journey": "story-our-journey.jpg",
+  };
+  const photos = (caps) => caps.map((c, i) => ({ src: STORY[c] ? `/templates/_demo/${STORY[c]}` : `/templates/_demo/photo${i + 1}.${i === 3 ? "jpg" : "svg"}`, caption: c }));
 
   window.IC_SAMPLE = {
     "royal-velvet": {

@@ -147,3 +147,7 @@ body[data-lang="bn"] .together { letter-spacing: .04em; text-transform: none; fo
 .initials i { font-family: var(--font-script); font-style: normal; font-size: 26px; color: var(--teal); }
 
 @media (prefers-reduced-motion: reduce) { .chik { animation: none !important; } }
+
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: radial-gradient(120% 75% at 50% 0%, #7a3a2a 0%, #3f1a12 100%); color: #f8ecdf; }
+.sec.story .sec-title { color: #f6dcb0; }

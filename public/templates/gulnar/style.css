@@ -1048,3 +1048,7 @@ body[data-lang="bn"] .mughal-arch-cap, body[data-lang="hi"] .mughal-arch-cap {
   .gl-menu-item { opacity: 1; transform: none; transition: none; }
   .gl-cal-card .gl-day-ring path { stroke-dashoffset: 0; animation: none; }
 }
+
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: radial-gradient(120% 75% at 50% 0%, #7a2430 0%, #4e111b 100%); color: #f3e6dc; }
+.sec.story .sec-title { color: #f1dca6; }

@@ -151,3 +151,7 @@ body[data-lang="bn"] .invite-line { font-style: normal; }
 .closing-garden { height: 120px; }
 
 @media (prefers-reduced-motion: reduce) { .stem, .fcandle, .reflection, .stars i { animation: none !important; } }
+
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: radial-gradient(120% 75% at 50% 0%, #1c2650 0%, #0d1229 100%); color: #f6efd6; }
+.sec.story .sec-title { color: #e9d9a6; }

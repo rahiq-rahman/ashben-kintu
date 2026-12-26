@@ -1,9 +1,10 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { SORTS, type Template } from "./catalog";
 import { configured, messengerUrl, MSG, S } from "./config";
 import { OriginButton, useToast } from "./ui";
 
-// The hero: a live invitation in a phone, with up to three featured designs to switch between.
+// The hero: a live invitation in a phone, centred, with the copy on both sides and up to three designs to switch between.
 export function Hero({ all }: { all: Template[] }) {
   const [pick, setPick] = useState<string | null>(null);
   const toast = useToast();
@@ -23,15 +24,24 @@ export function Hero({ all }: { all: Template[] }) {
   const current = pick ?? items[0]?.id ?? null;
   const src = current ? `/templates/${current}/` : "/templates/royal-velvet/";
 
+  // The phone starts tilted back and straightens (rising a little) as the hero scrolls out of view.
+  // Straightens while the hero scrolls past, finishing early so the phone is flat while still on screen.
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const settle = [0, 0.35];
+  const rotateX = useTransform(scrollYProgress, settle, [22, 0]);
+  const scale = useTransform(scrollYProgress, settle, [0.94, 1]);
+  const y = useTransform(scrollYProgress, settle, [0, -40]);
+
   return (
-    <section className="hero">
-      <div className="hero-copy">
-        <h1>
-          One link, and the <em>whole family</em> is invited.
-        </h1>
+    <section className="hero" ref={heroRef}>
+      <div className="hero-side">
         <p className="hero-bn" lang="bn">
           এক লিংকেই পুরো পরিবারের দাওয়াত
         </p>
+        <h1>
+          One link, and the <em>whole family</em> is invited.
+        </h1>
         <p className="lede">
           An invitation your guests open on their phone, for a wedding from Holud to Walima, or an occasion of your own: your names, every event, the venue on the map and a countdown to the day. Send it on WhatsApp in a minute, to Dhanmondi or to Doha.
         </p>
@@ -52,15 +62,19 @@ export function Hero({ all }: { all: Template[] }) {
             Ask us a question
           </OriginButton>
         </div>
-        <p className="hero-note">The phone on this page holds a real invitation. Tap it to open it the way your guests will.</p>
+        {/* <p className="hero-note">The phone on this page holds a real invitation. Tap it to open it the way your guests will.</p> */}
       </div>
-
       <div className="hero-stage">
-        <div className="phone" aria-label="Live invitation preview">
-          <div className="phone-screen">
-            <iframe id="hero-frame" title="Live invitation demo" src={src} loading="eager" />
+        <motion.div
+          className="hero-phone"
+          style={{ rotateX, scale, y }}
+        >
+          <div className="phone" aria-label="Live invitation preview">
+            <div className="phone-screen">
+              <iframe id="hero-frame" title="Live invitation demo" src={src} loading="eager" />
+            </div>
           </div>
-        </div>
+        </motion.div>
         <div className="switch" role="tablist" aria-label="Choose a design to preview" id="hero-switch">
           {items.map((t) => (
             <button

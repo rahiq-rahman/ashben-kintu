@@ -124,6 +124,7 @@
 
   // ---------------------------------------------------------------- templates
   let TEMPLATES = [];
+  let SHOWN = [];          // designs still on sale (templates.json without "hidden"); lookups use TEMPLATES so old invitations keep working
   let SONGS = [];         // our song library (templates.json "songs")
   const tplName = (id) => (TEMPLATES.find((t) => t.id === id) || {}).name || id;
 
@@ -137,7 +138,7 @@
     route();
   });
   let lastHash = location.hash;
-  const PAGES = ["dash", "list", "team", "prices", "edit"];
+  const PAGES = ["dash", "list", "team", "prices", "reviews", "edit"];
   function showPage(name, tab) {
     PAGES.forEach((p) => ($(`#view-${p}`).hidden = p !== name));
     $$(".tabs a").forEach((a) => a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false"));
@@ -146,19 +147,20 @@
     lastHash = location.hash || "#/";
     let [, page, slug] = (location.hash || "#/").split("/");
     // Staff have no dashboard, team or prices: send them to their own list.
-    if (!isAdmin() && (page === "" || page === undefined || page === "team" || page === "prices")) page = "cards";
+    if (!isAdmin() && (page === "" || page === undefined || page === "team" || page === "prices" || page === "reviews")) page = "cards";
     if (page === "new") { showPage("edit", "cards"); openEditor(null); }
     else if (page === "edit" && slug) { showPage("edit", "cards"); openEditor(decodeURIComponent(slug)); }
     else if (page === "cards") { showPage("list", "cards"); loadList(); }
     else if (page === "team") { showPage("team", "team"); loadTeam(); }
     else if (page === "prices") { showPage("prices", "prices"); loadPriceForm(); }
+    else if (page === "reviews") { showPage("reviews", "reviews"); loadReviewForm(); }
     else { showPage("dash", "dash"); loadDash(); }
     window.scrollTo(0, 0);
   }
 
   // ---------------------------------------------------------------- list
-  // ---------------------------------------------------------------- link lifetime (6 months from first publish)
-  const LINK_MONTHS = 6, SOON_DAYS = 30, DAY = 86400000;
+  // ---------------------------------------------------------------- link lifetime (24 months from first publish)
+  const LINK_MONTHS = 24, SOON_DAYS = 30, DAY = 86400000;
   function addMonths(iso, n) {
     const d = new Date(iso), day = d.getUTCDate();
     d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n);
@@ -168,7 +170,7 @@
   const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka" });
   /** { state: "draft" | "active" | "soon" | "expired", days, text, short } for any invite or summary. */
   function expiry(inv) {
-    if (!inv.expiresAt) return { state: "draft", days: Infinity, text: "The 6 months start when it's first published", short: "Not started" };
+    if (!inv.expiresAt) return { state: "draft", days: Infinity, text: "The 24 months start when it's first published", short: "Not started" };
     const ms = Date.parse(inv.expiresAt) - Date.now();
     const days = Math.ceil(ms / DAY);
     const date = longDate(inv.expiresAt);
@@ -181,7 +183,7 @@
       ? { state: "soon", days, text: `Link ends on ${date}, ${left}`, short: left }
       : { state: "active", days, text: `Link open until ${date} (${left})`, short: `Until ${date}` };
   }
-  /** The next expiry when extending: 6 months on from today or from the current end, whichever is later. */
+  /** The next expiry when extending: 24 months on from today or from the current end, whichever is later. */
   const extendedExpiry = (inv) => addMonths(new Date(Math.max(Date.now(), Date.parse(inv.expiresAt || "") || 0)).toISOString(), LINK_MONTHS);
 
   async function quickExtend(inv, btn) {
@@ -264,7 +266,7 @@
         h("p", { class: "inv-link" }, `/i/${inv.slug}`),
         h("p", { class: `inv-exp exp-${expiry(inv).state}` }, expiry(inv).text,
           isAdmin() && ["soon", "expired"].includes(expiry(inv).state)
-            ? h("button", { type: "button", class: "btn-text small", onclick: async (e) => { await quickExtend(inv, e.currentTarget); renderList(); } }, "Extend 6 months")
+            ? h("button", { type: "button", class: "btn-text small", onclick: async (e) => { await quickExtend(inv, e.currentTarget); renderList(); } }, "Extend 24 months")
             : null)
       ),
       h("div", { class: "inv-money" },
@@ -692,14 +694,14 @@ ${url}`)}` }, "Send on WhatsApp"),
   $("#tpl-search").addEventListener("input", () => renderTemplates());
   function renderTemplates() {
     const words = $("#tpl-search").value.toLowerCase().split(/\s+/).filter(Boolean);
-    const match = TEMPLATES.filter((t) => words.every((w) => tplText(t).includes(w)));
+    const match = SHOWN.filter((t) => words.every((w) => tplText(t).includes(w)));
     let list = match.slice(0, PICK_LIMIT);
     const sel = TEMPLATES.find((t) => t.id === state.template);
     if (sel && !list.includes(sel)) list = [sel, ...list.slice(0, PICK_LIMIT - 1)];
-    $("#tpl-count").textContent = TEMPLATES.length > PICK_LIMIT || words.length
-      ? (match.length > PICK_LIMIT ? `Showing ${PICK_LIMIT} of ${match.length}. Search to narrow down.` : `${match.length} of ${TEMPLATES.length} designs`)
+    $("#tpl-count").textContent = SHOWN.length > PICK_LIMIT || words.length
+      ? (match.length > PICK_LIMIT ? `Showing ${PICK_LIMIT} of ${match.length}. Search to narrow down.` : `${match.length} of ${SHOWN.length} designs`)
       : "";
-    $(".pick-tools").hidden = TEMPLATES.length <= 6;
+    $(".pick-tools").hidden = SHOWN.length <= 6;
     $("#template-pick").replaceChildren(...list.map((t) =>
       h("label", { class: "tp" },
         h("input", { type: "radio", name: "template", value: t.id, checked: state.template === t.id, onchange: () => {
@@ -1195,7 +1197,7 @@ ${url}`)}` }, "Send on WhatsApp"),
     const item = (i) => h("li", null,
       h("div", null, h("a", { href: `#/edit/${i.slug}` }, i.title || i.slug), h("span", { class: "muted small" }, ` ${i.createdByName}`)),
       h("span", { class: `exp-pill exp-${expiry(i).state}` }, expiry(i).short),
-      h("button", { type: "button", class: "btn-text small", onclick: async (e) => { await quickExtend(i, e.currentTarget); renderDash(); } }, "Extend 6 months"));
+      h("button", { type: "button", class: "btn-text small", onclick: async (e) => { await quickExtend(i, e.currentTarget); renderDash(); } }, "Extend 24 months"));
     const seeAll = (status, label) => h("a", { class: "btn-text small", href: "#/cards", onclick: () => setTimeout(() => { $("#f-status").value = status; $("#f-sort").value = "expires"; renderList(); }) }, label);
     return h("div", { class: "panels" },
       h("section", { class: "panel" },
@@ -1226,7 +1228,7 @@ ${url}`)}` }, "Send on WhatsApp"),
   function websiteStats() {
     const real = {};
     INVITES.forEach((i) => (real[i.template] = (real[i.template] || 0) + 1));
-    const designs = TEMPLATES.map((t) => {
+    const designs = SHOWN.map((t) => {
       const start = startOf(t), made = real[t.id] || 0;
       return { id: t.id, name: t.name, pack: t.package, start, made, total: start + made, def: Number(t.ordersStart) || 0 };
     }).sort((a, b) => b.total - a.total);
@@ -1442,6 +1444,75 @@ ${url}`)}` }, "Send on WhatsApp"),
     } catch (ex) { err.textContent = ex.message; }
   });
 
+  // ---------------------------------------------------------------- reviews (admins)
+  let REVIEWS = [];
+  const STARS = ["", "1", "2", "3", "4", "5"];
+
+  // One editable row per review; the values are read back from the page when saving.
+  function reviewRow(r) {
+    return h("div", { class: "review-edit" },
+      h("div", { class: "review-edit-top" },
+        h("input", { type: "text", name: "name", maxlength: "80", placeholder: "Customer name", "aria-label": "Customer name", value: r.name || "" }),
+        h("input", { type: "text", name: "design", maxlength: "60", placeholder: "Design used (optional)", "aria-label": "Design used", value: r.design || "" }),
+        h("select", { name: "rating", "aria-label": "Stars" },
+          STARS.map((s) => h("option", { value: s, selected: String(r.rating || "") === s }, s ? s + (s === "1" ? " star" : " stars") : "No stars"))),
+        h("button", { type: "button", class: "btn-text small review-remove" }, "Remove")),
+      h("textarea", { name: "text", rows: "3", maxlength: "600", placeholder: "The review, exactly as the customer wrote it", "aria-label": "Review text" }, r.text || ""));
+  }
+
+  // Read the rows currently on the page, so edits survive adding or removing a row.
+  function readReviews() {
+    return $$(".review-edit").map((row) => {
+      const v = (n) => row.querySelector('[name="' + n + '"]').value.trim();
+      const out = { name: v("name"), text: v("text") };
+      if (v("design")) out.design = v("design");
+      if (v("rating")) out.rating = Number(v("rating"));
+      return out;
+    });
+  }
+
+  function drawReviews(list) {
+    const box = $("#review-list");
+    box.replaceChildren(...(list.length ? list.map(reviewRow) : [h("p", { class: "muted" }, "No reviews yet. Add one below.")]));
+  }
+
+  async function loadReviewForm() {
+    $("#reviews-status").textContent = "";
+    try { REVIEWS = (await api("/api/reviews")) || []; } catch (ex) { $("#reviews-status").textContent = ex.message; REVIEWS = []; }
+    drawReviews(REVIEWS);
+  }
+
+  $("#add-review").addEventListener("click", () => {
+    const current = readReviews();
+    current.push({ name: "", text: "" });
+    drawReviews(current);
+    const rows = $$(".review-edit");
+    if (rows.length) rows[rows.length - 1].querySelector('[name="name"]').focus();
+  });
+
+  $("#review-list").addEventListener("click", (e) => {
+    const btn = e.target.closest(".review-remove");
+    if (!btn) return;
+    const index = $$(".review-edit").indexOf(btn.closest(".review-edit"));
+    const current = readReviews();
+    current.splice(index, 1);
+    drawReviews(current);
+  });
+
+  $("#reviews-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const list = readReviews();
+    if (list.some((r) => !r.name || !r.text)) { $("#reviews-status").textContent = "Each review needs a name and the review text."; return; }
+    const btn = e.submitter || $("#reviews-form .btn");
+    btn.disabled = true;
+    try {
+      REVIEWS = (await api("/api/reviews", { method: "PUT", body: JSON.stringify({ reviews: list }) })) || [];
+      drawReviews(REVIEWS);
+      $("#reviews-status").textContent = "Saved. The website's Reviews section now shows these.";
+    } catch (ex) { $("#reviews-status").textContent = ex.message; }
+    finally { btn.disabled = false; }
+  });
+
   // ---------------------------------------------------------------- prices (admins)
   const packOf = (tplId) => { const t = TEMPLATES.find((x) => x.id === tplId); return t && PACKAGES.find((p) => p.id === t.package); };
   const moneyInput = (name, value, placeholder, label) =>
@@ -1458,7 +1529,7 @@ ${url}`)}` }, "Send on WhatsApp"),
         h("label", { class: "pack-field" }, h("small", { class: "muted" }, "Price"), moneyInput(`pk-price-${p.id}`, p.price, "On request", `${p.name} price`)),
         h("label", { class: "pack-field" }, h("small", { class: "muted" }, "Advance (bKash)"), moneyInput(`pk-adv-${p.id}`, p.advance, "None", `${p.name} advance`))
       )));
-    $("#price-list").replaceChildren(...TEMPLATES.map((t) => {
+    $("#price-list").replaceChildren(...SHOWN.map((t) => {
       const pk = packOf(t.id);
       return h("label", { class: "price-row", "data-text": tplText(t) },
         h("img", { src: `/assets/thumbs/${t.id}-intro.webp`, alt: "", loading: "lazy", decoding: "async" }),
@@ -1527,10 +1598,10 @@ ${url}`)}` }, "Send on WhatsApp"),
             h("label", { class: "check" }, h("input", { type: "checkbox", checked: o.active, onchange: (e) => set("active", e.target.checked) }), "Switched on"))),
         h("div", { class: "field" }, h("span", { class: "label" }, "Applies to"),
           h("p", { class: "hint" }, "Tick nothing to cover every design."),
-          h("div", { class: "chips" }, PACKAGES.filter((p) => TEMPLATES.some((t) => t.package === p.id)).map((p) => tick("packages", p.id, `All ${p.tag} designs`))),
+          h("div", { class: "chips" }, PACKAGES.filter((p) => SHOWN.some((t) => t.package === p.id)).map((p) => tick("packages", p.id, `All ${p.tag} designs`))),
           h("details", { class: "offer-designs", open: o.designs.length ? true : null },
             h("summary", null, "Specific designs"),
-            h("div", { class: "chips" }, TEMPLATES.map((t) => tick("designs", t.id, `${t.name} (${t.code})`)))))
+            h("div", { class: "chips" }, SHOWN.map((t) => tick("designs", t.id, `${t.name} (${t.code})`)))))
       );
     }));
   }
@@ -1561,6 +1632,7 @@ ${url}`)}` }, "Send on WhatsApp"),
   // ---------------------------------------------------------------- start
   (async function init() {
     try { const j = await (await fetch("/templates/templates.json")).json(); TEMPLATES = j.templates; SONGS = j.songs || []; } catch { TEMPLATES = []; SONGS = []; }
+    SHOWN = TEMPLATES.filter((t) => !t.hidden);
     let me = { admin: false, configured: true };
     try { me = await (await fetch("/api/me", { credentials: "same-origin" })).json(); } catch {}
     if (!me.configured) {

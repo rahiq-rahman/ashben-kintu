@@ -33,9 +33,31 @@ export async function copyText(text: string): Promise<void> {
 export function MessengerLink({
   text,
   children,
+  origin,
   ...rest
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { text?: string; children: ReactNode }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { text?: string; children: ReactNode; origin?: "ink" | "line" }) {
   const toast = useToast();
+  if (origin) {
+    // Same hover motion as the hero buttons; the variant class keeps this button's own colours.
+    return (
+      <OriginButton
+        href={messengerUrl(text)}
+        {...(configured ? { target: "_blank", rel: "noopener" } : {})}
+        onClick={
+          configured
+            ? undefined
+            : (e) => {
+                e.preventDefault();
+                toast("Set your Facebook Page in site.config.js");
+              }
+        }
+        {...rest}
+        className={`${rest.className ?? ""} btn-origin-${origin}`.trim()}
+      >
+        {children}
+      </OriginButton>
+    );
+  }
   return (
     <a
       href={messengerUrl(text)}

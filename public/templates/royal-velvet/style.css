@@ -446,9 +446,6 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
 .closing-roses { position: relative; height: 110px; }
 .closing-roses .cl { left: 50%; width: 210px; translate: -50% 0; top: 0; filter: drop-shadow(0 8px 10px rgba(110, 31, 47, .25)); }
 
-@media (min-width: 700px) {
-  .t-royal #app { box-shadow: 0 0 0 1px rgba(201, 163, 78, .25); background: rgba(255, 250, 246, .35); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .rv-scene .bq, .rays i, .motes i, .book, .book-halo, .sheen::before, .ribbon, .rv-scene .hint span, .foil-text.shine, .spark,
@@ -457,3 +454,7 @@ body[data-lang="bn"] .together, body[data-lang="hi"] .together { letter-spacing:
   .hero .name { opacity: 1; filter: none; letter-spacing: .01em; transition: none; }
   .crest .dr, .crest .lf, .crest-ini, .crest .beads { transition: none; }
 }
+
+/* Our story: a deep band in this template's colour, so the section reads as its own part of the page. */
+.sec.story { background: linear-gradient(160deg, #5e1828, #44101d); color: #f6e3de; }
+.sec.story .sec-title { color: #e8cf8a; }

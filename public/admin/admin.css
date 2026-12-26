@@ -415,3 +415,10 @@ table.site-stats input.start-in:focus { outline: 2px solid var(--accent); outlin
 .replies-link .share-link { margin: 8px 0; word-break: break-all; font-size: 14px; }
 .replies-link .hint { margin: 0; }
 .rl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* reviews editor */
+.review-edit-list { display: grid; gap: 14px; margin-top: 16px; }
+.review-edit { display: grid; gap: 10px; padding: 14px; border: 1px solid rgba(0,0,0,.1); border-radius: 8px; background: #fff; }
+.review-edit-top { display: grid; grid-template-columns: 1fr 1fr 130px auto; gap: 10px; align-items: center; }
+.review-edit textarea { width: 100%; font: inherit; resize: vertical; }
+@media (max-width: 640px) { .review-edit-top { grid-template-columns: 1fr; } }
